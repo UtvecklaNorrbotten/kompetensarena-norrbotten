@@ -336,7 +336,7 @@ export async function handleBatchFinalize(request: Request): Promise<Response> {
       })
       .eq("id", body.data.batch_id);
     return json(
-      { error: "Finalize failed", message: error.message },
+      { error: "Finalize failed", code: error.code },
       statusForPgError(error),
     );
   }
