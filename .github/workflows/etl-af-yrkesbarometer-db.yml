@@ -1,6 +1,13 @@
 name: 10 · Data · AF – Yrkesbarometern
 
 on:
+  pull_request:
+    paths:
+      - 'scripts/etl_af_yrkesbarometer_*.py'
+      - 'tests/test_af_yrkesbarometer*.py'
+      - 'src/lib/etl-batch.server.ts'
+      - 'drizzle/migrations/*af_yrkesbarometer*'
+      - '.github/workflows/etl-af-yrkesbarometer-db.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -34,15 +41,17 @@ jobs:
       - name: Syntaxkontroll
         run: python -m compileall -q scripts/etl_af_yrkesbarometer_publish.py
       - name: Testa datatransformering och versionskontroll
-        run: python -m unittest discover -s tests -p 'test_af_yrkesbarometer.py' -v
+        run: python -m unittest discover -s tests -p 'test_af_yrkesbarometer*.py' -v
       - name: Validera eller publicera Yrkesbarometern
+        if: github.event_name != 'pull_request'
         env:
+          YB_RELATIONS_READY: ${{ vars.YB_RELATIONS_READY }}
           ETL_BASE_URL: ${{ secrets.ETL_BASE_URL }}
           ETL_PUBLISH_KEY: ${{ secrets.ETL_PUBLISH_KEY }}
           YB_MODE: ${{ github.event.schedule == '45 5 1 1,4,7,10 *' && 'review' || github.event_name == 'schedule' && 'check' || inputs.mode }}
         run: python scripts/etl_af_yrkesbarometer_publish.py --mode "$YB_MODE"
       - name: Spara valideringsrapport
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: af-yrkesbarometer-import-${{ github.run_number }}
