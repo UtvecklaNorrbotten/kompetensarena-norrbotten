@@ -466,7 +466,7 @@ export async function handleAfrCheck(request: Request): Promise<Response> {
         : p.status === "no_change"
           ? { last_status: "no_change", last_error: null }
           : {}),
-      details: (merged ?? {}) as NonNullable<Json>,
+      details: merged,
       updated_at: now,
     },
     { onConflict: "source_id" },

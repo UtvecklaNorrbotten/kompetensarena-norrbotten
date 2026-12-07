@@ -70,7 +70,7 @@ export async function handleAfRevisions(request: Request): Promise<Response> {
       checksum: fp.checksum,
       row_count: fp.row_count,
       source_release_period: parsed.data.source_release_period ?? null,
-      source_manifest: (parsed.data.source_manifest ?? {}) as NonNullable<Json>,
+      source_manifest: (parsed.data.source_manifest ?? {}) as Json,
       checked_at: now,
     }));
 
