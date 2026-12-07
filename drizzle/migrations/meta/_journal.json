@@ -344,6 +344,13 @@
       "when": 1796638888518,
       "tag": "0048_af_yrkesbarometer_relations_v2",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796648334634,
+      "tag": "0049_af_yrkesbarometer_scoped_refresh_deletes",
+      "breakpoints": true
     }
   ]
 }
