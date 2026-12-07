@@ -1,0 +1,58 @@
+name: SCB AFR – kontroll av nya arbetsställefilter
+
+'on':
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/check-scb-afr-endpoints.yml
+      - scripts/afr_endpoint_check.R
+      - tests/test_afr_endpoint_check.R
+  schedule:
+    # 12.20 svensk vintertid den 9 december. Datumgrinden nedan begränsar
+    # den schemalagda källkontrollen till SCB:s släpp 2026.
+    - cron: "20 11 9 12 *"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && github.run_id || 'etl-scb-afr' }}
+      cancel-in-progress: false
+    steps:
+      - name: Kontrollera datum för engångskörning
+        id: date
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" != schedule || "$(TZ=Europe/Stockholm date +%F)" == 2026-12-09 ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.date.outputs.run == 'true'
+      - uses: r-lib/actions/setup-r@v2
+        if: steps.date.outputs.run == 'true'
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        if: steps.date.outputs.run == 'true'
+        with:
+          packages: |
+            any::httr2
+            any::jsonlite
+            any::openssl
+          install-pandoc: false
+          install-quarto: false
+      - name: Testa paginering och jämförelser med syntetiska exempel
+        if: steps.date.outputs.run == 'true'
+        run: Rscript tests/test_afr_endpoint_check.R
+      - name: Kontrollera SCB:s nya anrop och jämför med publicerat AFR
+        if: steps.date.outputs.run == 'true' && github.event_name != 'pull_request'
+        env:
+          SCB_AFR_API_KEY: ${{ secrets.SCB_AFR_API_KEY }}
+          ETL_BASE_URL: ${{ secrets.ETL_BASE_URL }}
+          ETL_PUBLISH_KEY: ${{ secrets.ETL_PUBLISH_KEY }}
+        run: Rscript scripts/afr_endpoint_check.R
