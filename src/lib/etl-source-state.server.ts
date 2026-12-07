@@ -99,7 +99,7 @@ export async function handleSourceStatePost(request: Request): Promise<Response>
   if (payload.latest_available_period !== undefined) {
     stateRow.latest_available_period = payload.latest_available_period;
   }
-  if (payload.details !== undefined) stateRow.details = payload.details as Json;
+  if (payload.details !== undefined) stateRow.details = (payload.details ?? {}) as NonNullable<Json>;
 
   if (payload.status === "succeeded") {
     const successfulPeriod =
