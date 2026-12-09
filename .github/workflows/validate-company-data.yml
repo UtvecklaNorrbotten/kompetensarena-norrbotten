@@ -13,6 +13,7 @@ on:
       - tests/test_gleif.py
       - tests/test_company_accounts.py
       - tests/test_company_inventory.py
+      - tests/test_company_contact_signals.py
       - tests/test_bolagsverket_api.py
       - tests/test_company_supplements.py
       - tests/test_quarantine_audit.py
@@ -87,6 +88,7 @@ jobs:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -p test_company_accounts.py
       - run: python -m unittest discover -s tests -p test_company_inventory.py
+      - run: python -m unittest discover -s tests -p test_company_contact_signals.py
       - run: python -m unittest discover -s tests -p test_gleif.py
       - run: python -m unittest discover -s tests -p test_bolagsverket_api.py
       - run: python -m unittest discover -s tests -p test_company_supplements.py
