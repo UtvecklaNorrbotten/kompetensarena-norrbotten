@@ -85,8 +85,10 @@ fullständig aktuell styrelse kan inte härledas ur underskrifterna.
 
 Regionens personuppgiftsansvarige behöver fastställa ändamål, rättslig grund
 och nödvändighet innan utvecklingen går vidare till behandling av identifierbara
-personer. För en myndighetsuppgift kan artikel 6.1 e vara relevant om det finns
-stöd för uppgiften i rättsordningen och matchningen är nödvändig för den.
+personer. Uppdraget att bedöma kompetensbehov följer av 5 § 2 lagen (2010:630).
+En eventuell tillämpning av GDPR artikel 6.1 e behöver visa varför just
+identifierbar personmatchning är nödvändig för den uppgiften. Bolagsrelationer
+och aggregerade mått är mindre ingripande underlag som ingår i bedömningen.
 Att öppen källdata är tillgänglig avgör varken lagringsrätt eller publiceringsrätt.
 Bedöm dataminimering, information enligt artikel 14, gallring och åtkomst samt
 om planerad systematisk samkörning kräver konsekvensbedömning enligt artikel 35.
@@ -97,8 +99,10 @@ rättsligt förankrat pilotprov behövs ett matchningsunderlag från en behörig
 auktoritativ källa, verifierad identitet och rollperiod, källreferens per
 observation och manuell hantering av tvetydiga fall. Om en auktoritativ
 identifierare saknas lämnas posterna olänkade. Person- eller samordningsnummer
-kräver en särskild prövning enligt svensk dataskyddslag, även om identifieraren
+kräver en särskild prövning enligt 3 kap. 10 § dataskyddslagen, även om identifieraren
 senare skulle ersättas med en pseudonym. Förstudien har inga personrelationer,
 personnycklar eller nya personregister i drift.
 
 - [IMY om rättslig grund](https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/rattslig-grund/) · [IMY om personnummer](https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/introduktion-till-gdpr/personuppgifter/personnummer/) · [IMY:s vägledning om konsekvensbedömning](https://www.imy.se/globalassets/dokument/vagledningar/en-praktisk-guide.pdf).
+
+- [Lag (2010:630) om regionalt utvecklingsansvar](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2010630-om-regionalt-utvecklingsansvar_sfs-2010-630/) · [Dataskyddslagen (2018:218)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2018218-med-kompletterande-bestammelser_sfs-2018-218/) · [Dataskyddsförordningen](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02016R0679-20160504).
