@@ -65,6 +65,31 @@ function checked<T>(result:{data:T;error:unknown}):T {
   return result.data;
 }
 
+const maxCompanyPackageSize = 40_000_000;
+
+async function readArchiveBytes(request:Request) {
+  const size=Number(request.headers.get('content-length'));
+  if(!request.body||!Number.isSafeInteger(size)||size<=0||size>maxCompanyPackageSize) return null;
+  const bytes=new Uint8Array(size);
+  const reader=request.body.getReader();
+  let offset=0;
+  try {
+    for(;;) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      if(offset+value.length>size) {
+        await reader.cancel();
+        return null;
+      }
+      bytes.set(value,offset);
+      offset+=value.length;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return offset===size?bytes:null;
+}
+
 export async function handleCompanyData(request:Request):Promise<Response> {
   const denied=await authorize(request); if(denied) { denied.headers.set('cache-control','no-store'); return denied; }
   if(rate()) return json({error:'Too many requests'},429);
@@ -189,6 +214,26 @@ export async function handleCompanyData(request:Request):Promise<Response> {
       if(action==='coverage') return json(checked(await client.rpc('company_data_coverage')),200);
       return json({error:'Unknown action'},400);
     }
+    if(request.method==='PUT') {
+      const url=new URL(request.url);
+      const digest=sha.safeParse(url.searchParams.get('sha256'));
+      if(url.searchParams.get('action')!=='source-package'||!digest.success||
+        request.headers.get('content-type')!=='application/zip') return json({error:'Invalid package request'},400);
+      const bytes=await readArchiveBytes(request);
+      if(!bytes) return json({error:'Invalid package size'},413);
+      const {createHash}=await import('node:crypto');
+      if(createHash('sha256').update(bytes).digest('hex')!==digest.data)
+        return json({error:'Package checksum mismatch'},409);
+      const path=`accounts/${digest.data}.zip`;
+      const bucket=client.storage.from('company-source-documents');
+      const upload=await bucket.upload(path,bytes,{contentType:'application/zip',upsert:false});
+      if(upload.error) {
+        // A retry can follow a successful upload whose response was lost.
+        const existing=await bucket.info(path);
+        if(existing.error) checked(upload);
+      }
+      return json({path},200);
+    }
     if(request.method!=='POST') return json({error:'Method not allowed'},405);
     const raw=await request.text(); if(new TextEncoder().encode(raw).length>5_800_000) return json({error:'Payload too large'},413);
     const parsed=postSchema.safeParse(JSON.parse(raw)); if(!parsed.success) return json({error:'Invalid payload',issues:parsed.error.issues.map(i=>({path:i.path,message:i.message})).slice(0,10)},400);
@@ -215,7 +260,7 @@ export async function handleCompanyData(request:Request):Promise<Response> {
     if(p.action==='account') {
       const bytes=checked(await client.storage.from('company-source-documents').download(p.document.storage_path));
       const {createHash}=await import('node:crypto');
-      if(!bytes||bytes.size>40_000_000||createHash('sha256').update(new Uint8Array(await bytes.arrayBuffer())).digest('hex')!==p.document.package_sha256)
+      if(!bytes||bytes.size>maxCompanyPackageSize||createHash('sha256').update(new Uint8Array(await bytes.arrayBuffer())).digest('hex')!==p.document.package_sha256)
         return json({error:'Archived source checksum mismatch'},409);
       return json(checked(await client.rpc('company_account_store',{p_je_id:p.je_id,p_document:p.document,p_allocations:p.allocations,p_structure:p.structure})),200);
     }
@@ -227,7 +272,7 @@ export async function handleCompanyData(request:Request):Promise<Response> {
       if(r.package_sha256) {
         const bytes=checked(await client.storage.from('company-source-documents').download(`accounts/${r.package_sha256}.zip`));
         const {createHash}=await import('node:crypto');
-        if(!bytes||bytes.size>40_000_000||createHash('sha256').update(new Uint8Array(await bytes.arrayBuffer())).digest('hex')!==r.package_sha256)
+        if(!bytes||bytes.size>maxCompanyPackageSize||createHash('sha256').update(new Uint8Array(await bytes.arrayBuffer())).digest('hex')!==r.package_sha256)
           return json({error:'Archived source checksum mismatch'},409);
       }
       return json(checked(await client.rpc('company_account_supplement_store',{p_je_id:p.je_id,p_result:r})),200);
