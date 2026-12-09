@@ -1,0 +1,47 @@
+{
+  "totals": {
+    "html_documents": 12600,
+    "identified_financial_documents": 10360,
+    "inline_documents": 12598,
+    "packages_with_identified_financial_document": 10360,
+    "packages_with_inline_facts": 10366,
+    "report_packages": 10368,
+    "unreadable_documents": 2
+  },
+  "sources": [
+    {
+      "afr_source_date": "2026-12-08T03:03:35.135Z",
+      "parser_v4_coverage": {
+        "accepted": 10180,
+        "company:long_term_liabilities": 4723,
+        "company:profit_after_financial_items": 10065,
+        "company:proposed_dividend": 4458,
+        "company:short_term_liabilities": 9769,
+        "company:staff_costs": 7093,
+        "relation:reported_group_holding": 230,
+        "relation:reported_nearest_parent": 134,
+        "relation:reported_parent": 75,
+        "relation:reported_parent_largest_group": 41,
+        "relation:reported_parent_unspecified": 11,
+        "share:capital_share_fraction": 91,
+        "share:voting_share_fraction": 56
+      },
+      "scope_entities": 47935,
+      "scope_entities_without_candidate": 37276,
+      "candidate_status": {
+        "imported": 10163,
+        "pending": 308,
+        "quarantined": 188
+      },
+      "candidates_without_stored_package": 291,
+      "snapshot_sha256": "b55ff06a3decd773fd3bbd24d5dd83083e224b293d23384578fc43d0ef96e353"
+    }
+  ],
+  "observed_at": "2026-12-09T10:24:42.402658+00:00",
+  "inventory_run_id": 48271263600,
+  "artifact_sha256": "5d49eb8533cafc277375268695394f88d13db7edd3a81680dfbc6e259dd3ad0a",
+  "concepts": {
+    "qualified_count": 2073,
+    "distinct_local_names": 1176
+  }
+}
