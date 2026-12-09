@@ -104,9 +104,12 @@ def consistent_duplicate(rows):
     return max(intervals, key=lambda r:r[2])[3]['value']
 
 
-def parse(data, expected_org, expected_end, *, allow_legacy_k2=False):
-    if len(data) > 40_000_000 or b'<!DOCTYPE' in data.upper() or b'<!ENTITY' in data.upper():
-        raise ValueError('oversized XML or DTD/entity declaration')
+def xml_document(data):
+    if len(data) > 40_000_000:
+        raise ValueError('oversized XML')
+    markup = data.replace(b'\0', b'').upper()
+    if b'<!DOCTYPE' in markup or b'<!ENTITY' in markup:
+        raise ValueError('DTD/entity declaration')
     # Capture the namespace scope at every element; prefixes are arbitrary.
     scopes, stack, pending = {}, [], {}
     root = None
@@ -127,6 +130,11 @@ def parse(data, expected_org, expected_end, *, allow_legacy_k2=False):
         prefix, sep, name = qname.partition(':')
         return scopes[id(element)].get(prefix if sep else '', ''), name if sep else prefix
 
+    return root, expanded
+
+
+def parse(data, expected_org, expected_end, *, allow_legacy_k2=False):
+    root, expanded = xml_document(data)
     facts = [e for e in root.iter() if e.tag.startswith('{') and e.tag[1:].split('}')[0] in IX]
     entrypoints = sorted({e.get('{http://www.w3.org/1999/xlink}href') for e in root.iter()
                           if local(e.tag) == 'schemaRef' and e.get('{http://www.w3.org/1999/xlink}href')})
