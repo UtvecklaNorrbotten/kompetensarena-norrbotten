@@ -58,20 +58,31 @@ def scan(archive, companies, scope_hash):
     return len(candidates), reader.bytes_downloaded
 
 
-def read_package(candidate):
-    if candidate.get('package_sha256'):
+def read_package(candidate, *, prefer_original=False):
+    expected_sha = candidate.get('package_sha256')
+    if expected_sha and not prefer_original:
         signed = api.call('package', je_id=candidate['je_id'])
-        with request(signed['signedUrl']) as response:
-            data = response.read(40_000_001)
-        if hashlib.sha256(data).hexdigest() != candidate['package_sha256']:
-            raise ValueError('Stored package checksum mismatch')
-        return data
+        try:
+            with request(signed['signedUrl']) as response:
+                data = response.read(40_000_001)
+        except urllib.error.HTTPError as error:
+            if error.code not in (403, 404):
+                raise
+            # The signed private copy may be inaccessible from a runner. The
+            # original supplier's public archive is pinned and checked below.
+        else:
+            if len(data) > 40_000_000 or hashlib.sha256(data).hexdigest() != expected_sha:
+                raise ValueError('Stored package checksum mismatch or size limit exceeded')
+            return data
     archive = dict(key=candidate['archive_key'], size=candidate['archive_size'], etag=candidate['archive_etag'])
     with POOL.acquire(archive) as z:
         matches = [i for i in z.infolist() if i.filename == candidate['member_name']]
         if len(matches) != 1 or matches[0].file_size > 40_000_000:
             raise ValueError('Missing, duplicate or oversized company package')
-        return z.read(matches[0])
+        data = z.read(matches[0])
+    if expected_sha and hashlib.sha256(data).hexdigest() != expected_sha:
+        raise ValueError('Original package differs from stored checksum')
+    return data
 
 
 def extract(package, candidate):

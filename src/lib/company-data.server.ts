@@ -147,11 +147,11 @@ export async function handleCompanyData(request:Request):Promise<Response> {
         return json(rows.map(r=>({...r,org_nr:orgs.get(r.je_id)})),200);
       }
       if(action==='inventory-candidates') {
-        // Read-only inventory of package references; no names, contacts or identity lookup.
+        // Read-only inventory of package references; no company names, contacts or identity lookup.
         const after=url.searchParams.get('after');
         if(after&&!uuid.safeParse(after).success) return json({error:'Invalid cursor'},400);
         let query=client.from('company_account_candidates')
-          .select('je_id,period_end,package_sha256,status').order('je_id').limit(1000);
+          .select('je_id,period_end,package_sha256,status,archive_key,archive_etag,archive_size,member_name').order('je_id').limit(1000);
         if(after) query=query.gt('je_id',after);
         return json(checked(await query)??[],200);
       }
