@@ -83,3 +83,11 @@ eller 404 kan inläsaren därför hämta samma paket från den oförändrade
 officiella ZIP-källan, med arkivets ETag och samma SHA256 som det sparade
 paketet. Saknad eller ändrad källa ger ett synligt fel. Reservvägen tillför
 ingen ny åtkomst till privat lagring eller skyddade uppgifter.
+
+Körning 48271092802 gick vidare från läsningen men fick samma HTTP 403 vid
+laddning av en tidigare osparad ZIP via signerad uppladdningsadress.
+Ordinarie import kan vid det källfelet lämna paketet via befintligt
+ETL-bearergränssnitt till samma privata bucket. Servern verifierar storlek
+och innehållshash före uppladdningen. Lagringen använder samma innehållsadress
+utan överskrivning. Bokslutsimporten verifierar paketet på nytt före lagring
+av de extraherade raderna.

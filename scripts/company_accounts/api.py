@@ -7,10 +7,16 @@ import urllib.parse
 import urllib.request
 
 
-def call(action, body=None, **params):
+def call(action, body=None, *, source_zip=None, **params):
     root = os.environ['ETL_BASE_URL'].rstrip('/') + '/api/public/jobs/company-data'
     headers = {'Authorization': 'Bearer ' + os.environ['ETL_PUBLISH_KEY'], 'Accept': 'application/json'}
-    if body is None:
+    method = None
+    if source_zip is not None:
+        url = root + '?' + urllib.parse.urlencode({'action': action, **params})
+        data = source_zip
+        method = 'PUT'
+        headers['Content-Type'] = 'application/zip'
+    elif body is None:
         url = root + '?' + urllib.parse.urlencode({'action': action, **params})
         data = None
     else:
@@ -19,7 +25,7 @@ def call(action, body=None, **params):
         headers['Content-Type'] = 'application/json'
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=180) as response:
+            with urllib.request.urlopen(urllib.request.Request(url, data, headers, method=method), timeout=180) as response:
                 return json.load(response)
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 5:
@@ -53,7 +59,11 @@ def upload(package, sha):
                 response.read()
         except urllib.error.HTTPError as exc:
             # A lost successful upload is safe to retry: the next call finds it.
-            if exc.code not in (400, 409):
+            if exc.code == 403:
+                stored = call('source-package', source_zip=package, sha256=sha)
+                if stored.get('path') != signed['path']:
+                    raise RuntimeError('Source archive upload path mismatch')
+            elif exc.code not in (400, 409):
                 raise RuntimeError(f'Source archive upload: HTTP {exc.code}') from None
     return signed['path']
 

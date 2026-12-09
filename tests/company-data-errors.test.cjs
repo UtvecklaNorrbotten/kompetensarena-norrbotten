@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const ts=require('typescript');
 const zod=require('zod');
 
-async function responseFor(error,action='scope',client=null) {
+async function responseFor(error,action='scope',client=null, options) {
   const logs=[];
   const source=fs.readFileSync('src/lib/company-data.server.ts','utf8')
     .replace("(await import('@/integrations/supabase/client.server')).supabaseAdmin",'globalThis.syntheticClient');
@@ -17,11 +17,12 @@ async function responseFor(error,action='scope',client=null) {
     syntheticClient:client??{rpc:async()=>({data:[],error})},
     require:(name)=>{
       if(name==='zod')return zod;
+      if(name==='node:crypto')return require('node:crypto');
       if(name==='./etl-auth.server')return {authorize:async()=>null,createRateLimiter:()=>()=>false,json:(body,status)=>new Response(JSON.stringify(body),{status})};
       throw new Error('Unexpected synthetic dependency');
     }};
   vm.runInNewContext(built.outputText,context);
-  const response=await exports.handleCompanyData(new Request('https://synthetic.example/api/public/jobs/company-data?action='+action));
+  const response=await exports.handleCompanyData(new Request('https://synthetic.example/api/public/jobs/company-data?action='+action, options));
   return {response,body:await response.json(),logs};
 }
 
@@ -109,4 +110,31 @@ test('GLEIF inventory validates cursor and uses protected RPC',async()=>{
   const coverage=await responseFor(null,'gleif-coverage',client);
   assert.equal(coverage.response.status,200);
   assert.equal(names.at(-1),'company_gleif_coverage');
+});
+
+
+test('protected upload verifies the bytes before storing by checksum',async()=>{
+  const {createHash}=require('node:crypto');
+  const bytes=Buffer.from('synthetic package');
+  const hash=createHash('sha256').update(bytes).digest('hex');
+  let uploaded=0;
+  const client={storage:{from(name){
+    assert.equal(name,'company-source-documents');
+    return {async upload(path,data,opts){
+      assert.equal(path,`accounts/${hash}.zip`);
+      assert.deepEqual(Buffer.from(data),bytes);
+      assert.equal(opts.upsert,false);
+      uploaded++;
+      return {data:{path},error:null};
+    }};
+  }}};
+  const request={method:'PUT',body:bytes,headers:{'content-type':'application/zip','content-length':String(bytes.length)}};
+  assert.equal((await responseFor(null,`source-package&sha256=${'0'.repeat(64)}`,client,request)).response.status,409);
+  assert.equal((await responseFor(null,`source-package&sha256=${hash}`,client,{
+    ...request,headers:{...request.headers,'content-length':'1'},
+  })).response.status,413);
+  const result=await responseFor(null,`source-package&sha256=${hash}`,client,request);
+  assert.equal(result.response.status,200);
+  assert.equal(result.body.path,`accounts/${hash}.zip`);
+  assert.equal(uploaded,1);
 });
