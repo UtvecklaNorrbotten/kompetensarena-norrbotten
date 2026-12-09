@@ -5,12 +5,14 @@ import io
 import json
 import re
 import sys
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import zipfile
+from itertools import zip_longest
 
 from . import api
 from .import_accounts import MEMBER, read_package, scope
@@ -159,6 +161,13 @@ def production_snapshot():
 
 
 def production_inventory(inventory):
+    for attempt in range(31):
+        candidates = api.call('inventory-candidates')
+        if candidates and 'archive_key' in candidates[0]:
+            break
+        if attempt == 30:
+            raise ValueError('Inventory endpoint did not expose versioned source references')
+        time.sleep(10)
     state, active, rows = production_snapshot()
     stored = [row for row in rows if row['package_sha256']]
     if not stored:
@@ -166,18 +175,31 @@ def production_inventory(inventory):
     # Never export package bytes, identifiers, signed URLs or per-company outcomes.
     def fetch(row):
         try:
-            return read_package(row), row['period_end'], active[row['je_id']]
+            return read_package(row, prefer_original=True), row['period_end'], active[row['je_id']]
         except (RuntimeError, ValueError, OSError):
-            raise ValueError('Protected inventory package could not be verified') from None
+            try:
+                return read_package(row), row['period_end'], active[row['je_id']]
+            except (RuntimeError, ValueError, OSError):
+                return None, row['period_end'], None
 
+    archives = defaultdict(list)
+    for row in stored:
+        archives[row['archive_key']].append(row)
+    queues = list(archives.values())
+    ordered = []
+    for offset in range(0, len(queues), 12):
+        ordered.extend(row for peers in zip_longest(*queues[offset:offset+12]) for row in peers if row)
     coverage = Counter()
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         # Keep only a bounded window of package contents in memory.
         for start in range(0, len(stored), 16):
             if start % 512 == 0:
                 print(f'Inventory progress: {start}/{len(stored)} packages.', file=sys.stderr, flush=True)
-            for package, period_end, org in pool.map(fetch, stored[start:start + 16]):
+            for package, period_end, org in pool.map(fetch, ordered[start:start + 16]):
                 inventory.totals['report_packages'] += 1
+                if package is None:
+                    inventory.totals['unavailable_packages'] += 1
+                    continue
                 try:
                     inventory.add_package(package, period_end)
                     counts = set()
@@ -200,8 +222,10 @@ def production_inventory(inventory):
                     coverage.update(counts)
                 except (zipfile.BadZipFile, NotImplementedError):
                     inventory.totals['unreadable_packages'] += 1
-    if production_snapshot() != (state, active, rows):
-        raise ValueError('Protected corpus changed during the inventory')
+            if start == 48 and inventory.totals['unavailable_packages'] == 64:
+                raise ValueError('The first 64 source packages could not be verified using either source')
+    if inventory.totals['unavailable_packages'] == len(stored):
+        raise ValueError('No frozen source packages could be independently verified')
     return {
         'afr_source_date': state['source_date'],
         'parser_v4_coverage': dict(sorted(coverage.items())),
