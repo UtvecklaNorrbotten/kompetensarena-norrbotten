@@ -73,3 +73,13 @@ Bolagsverkets katalog den 9 december innehöll 1 489 arkiv om totalt
 138 147 739 914 byte. Ett fullständigt historiskt, rikstäckande uttag
 kan delas upp per arkiv och räknas med samma metod. Källprovet omfattar
 samtliga iXBRL-begrepp i de angivna tio arkiven.
+
+## Reservväg för skyddade dokument
+
+GitHub-körningarna 48269634392 och 48270148495 stannade 2026-12-09 när en
+signerad privat dokumentadress inte kunde läsas från körningsmiljön. Den
+ordinarie bokslutsimporten registrerade HTTP 403 vid läsningen. Vid HTTP 403
+eller 404 kan inläsaren därför hämta samma paket från den oförändrade
+officiella ZIP-källan, med arkivets ETag och samma SHA256 som det sparade
+paketet. Saknad eller ändrad källa ger ett synligt fel. Reservvägen tillför
+ingen ny åtkomst till privat lagring eller skyddade uppgifter.

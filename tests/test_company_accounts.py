@@ -1,4 +1,5 @@
 """Synthetic examples. Integration smoke test reads real source files separately."""
+import hashlib
 import io
 import sys
 import unittest
@@ -13,7 +14,7 @@ from company_accounts.source import RangeReader
 from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 from company_accounts.archive_pool import ArchivePool
-from company_accounts.import_accounts import import_one
+from company_accounts.import_accounts import import_one, read_package
 from company_accounts import api
 from urllib.error import HTTPError
 
@@ -54,6 +55,27 @@ def report(extra='', revenue='1 234,5',scale='3',currency='SEK'):
     <ix:nonFraction name="g:Tillgangar" contextRef="b" unitRef="sek" format="ixt:numspacecomma">100</ix:nonFraction>
     {extra}</html>'''.encode()
 
+
+
+class StoredPackages(unittest.TestCase):
+    def test_denied_signed_object_uses_only_hash_equal_original_package(self):
+        data = b'synthetic public source package'
+        candidate = {'je_id': 'synthetic', 'archive_key': 'synthetic.zip', 'archive_size': 100,
+                     'archive_etag': 'synthetic-tag', 'member_name': 'synthetic-member.zip',
+                     'package_sha256': hashlib.sha256(data).hexdigest()}
+        outer = io.BytesIO()
+        with zipfile.ZipFile(outer, 'w') as archive:
+            archive.writestr(candidate['member_name'], data)
+        denied = HTTPError('https://synthetic.example', 403, 'synthetic error', {}, None)
+        with zipfile.ZipFile(outer) as archive, \
+             patch('company_accounts.import_accounts.api.call', return_value={'signedUrl': 'https://synthetic.example'}), \
+             patch('company_accounts.import_accounts.request', side_effect=denied), \
+             patch('company_accounts.import_accounts.POOL.acquire') as acquire:
+            acquire.return_value.__enter__.return_value = archive
+            self.assertEqual(read_package(candidate), data)
+            acquire.assert_called_once_with({'key': 'synthetic.zip', 'size': 100, 'etag': 'synthetic-tag'})
+            with self.assertRaisesRegex(ValueError, 'Original package differs'):
+                read_package({**candidate, 'package_sha256': '0' * 64}, prefer_original=True)
 
 class Accounts(unittest.TestCase):
     def test_scale_sign_missing_zero_and_period(self):
