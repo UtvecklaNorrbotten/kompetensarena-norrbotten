@@ -1,12 +1,18 @@
 name: 90 · Kontroll · AFR och digitala årsredovisningar
 on:
   workflow_dispatch:
+    inputs:
+      inventory_production_bulk:
+        description: Inventera de skyddade senaste bulkrapporterna och exportera enbart summeringar
+        type: boolean
+        default: false
   pull_request:
     paths:
       - scripts/company_accounts/**
       - scripts/gleif/**
       - tests/test_gleif.py
       - tests/test_company_accounts.py
+      - tests/test_company_inventory.py
       - tests/test_bolagsverket_api.py
       - tests/test_company_supplements.py
       - tests/test_quarantine_audit.py
@@ -50,6 +56,27 @@ jobs:
           Rscript tests/test_afr_publication.R
           Rscript -e "invisible(parse(file='R/etl/afr_sync.R')); invisible(parse(file='R/etl/afr_client.R'))"
 
+  inventory:
+    if: github.event_name == 'workflow_dispatch' && inputs.inventory_production_bulk
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Inventera skyddade bulkrapporter
+        env:
+          ETL_BASE_URL: ${{ secrets.ETL_BASE_URL }}
+          ETL_PUBLISH_KEY: ${{ secrets.ETL_PUBLISH_KEY }}
+          PYTHONPATH: scripts
+        run: python -m company_accounts.inventory --production-bulk > company-ixbrl-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: company-ixbrl-inventory
+          path: company-ixbrl-inventory.json
+          retention-days: 30
+
   tests:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -59,6 +86,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -p test_company_accounts.py
+      - run: python -m unittest discover -s tests -p test_company_inventory.py
       - run: python -m unittest discover -s tests -p test_gleif.py
       - run: python -m unittest discover -s tests -p test_bolagsverket_api.py
       - run: python -m unittest discover -s tests -p test_company_supplements.py

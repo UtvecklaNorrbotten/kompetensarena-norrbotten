@@ -1,0 +1,54 @@
+{
+  "totals": {
+    "html_documents": 1568,
+    "identified_financial_documents": 1470,
+    "inline_documents": 1559,
+    "packages_with_identified_financial_document": 1470,
+    "packages_with_inline_facts": 1474,
+    "report_packages": 1483,
+    "unreadable_documents": 9
+  },
+  "sources": [
+    {
+      "file": "2020-16_2.zip",
+      "sha256": "5ab7e4991ce3531d1178b22bf138cc34b7fe65307427d6593cbc14fd8255d5ba"
+    },
+    {
+      "file": "2021-25_5.zip",
+      "sha256": "30ca85c7f0dc4a1bbdea93ca986d6c9a09cff1afd310e8b7a32019d7b8704487"
+    },
+    {
+      "file": "2022-33_2.zip",
+      "sha256": "3d49a7ac93531ba2dbce23456a5563e8e6346c9e8bbc61173a3375aa9bc9bc73"
+    },
+    {
+      "file": "2023-05_4.zip",
+      "sha256": "d454524e1bbe2b05a213e7b2a7e93025614a045067be98454c400ef21ad539bd"
+    },
+    {
+      "file": "2024-25_9.zip",
+      "sha256": "187389a23fa28b8808f83c169588eb74d279c4bb0ac0e330e325f1edbdb6b1ae"
+    },
+    {
+      "file": "2025-26_19.zip",
+      "sha256": "5ebdeb4db68d1f53754fc2ce4d5d42496eaa1ec327d5334ef9d59afeaf925858"
+    },
+    {
+      "file": "2026-15_6.zip",
+      "sha256": "af8888675e7fa21f37cfcb801027b9baf55607656cda7d1e6f3c0ea90996086f"
+    },
+    {
+      "file": "2026-45_5.zip",
+      "sha256": "3ad93f349b14f9f49d0d7c469d6d0b2cee82a275d313c5b261466e10882c935d"
+    },
+    {
+      "file": "2026-46_4.zip",
+      "sha256": "768a5389e0dc074259be6d50d89c741d75aaccab732309c44e458d63916b19a2"
+    },
+    {
+      "file": "2026-48_6.zip",
+      "sha256": "18146874bc8367d0db19132b165649f9629a5efe3f58110170490649ddc1a199"
+    }
+  ],
+  "observed_at": "2026-12-09T09:00:34.321167+00:00"
+}
