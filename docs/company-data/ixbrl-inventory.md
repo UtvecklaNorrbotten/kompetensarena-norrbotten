@@ -45,6 +45,41 @@ Det fanns 11 paket med tuple för närmaste moderföretag, 19 med taggad
 kapitalandel i koncernföretag och 9 med taggad rösträttsandel. Förekomst
 är ett underlag för validering av varje begrepp och varje faktisk notrad.
 
+## Hela det sparade regionala bulkbeståndet vid körstart
+
+Körningen 9 december 2026 verifierade SHA-256 för samtliga **10 368 sparade
+senaste bulkpaket** i det valda AFR-uttaget. Den hittade 2 073 kombinationer
+av taxonomiversion och begrepp, motsvarande 1 176 olika lokala begreppsnamn.
+Rapportpaketen innehöll 12 600 HTML-handlingar, varav två var oläsbara.
+10 366 paket hade minst en iXBRL-tagg.
+
+| Juridisk persons ekonomi | Paket med tolkat värde | Andel av parsergodkända paket |
+| --- | ---: | ---: |
+| Resultat efter finansiella poster | 10 065 | 98,9 % |
+| Kortfristiga skulder | 9 769 | 96,0 % |
+| Personalkostnader | 7 093 | 69,7 % |
+| Långfristiga skulder | 4 723 | 46,4 % |
+| Föreslagen utdelning | 4 458 | 43,8 % |
+
+Nämnaren är 10 180 paket som kunde tolkas strikt med `bv-ixbrl-4`. För
+koncernnoterna gav 230 paket ett rapporterat innehav i koncernföretag, 134
+ett närmaste moderföretag, 75 ett moderföretag med uttrycklig typ, 41 ett
+moderföretag i den största koncernen och 11 ett moderföretag utan
+specificerad typ. 91 paket gav en användbar kapitalandel och 56 en användbar
+rösträttsandel. Mängderna överlappar. Det fanns inga värden som passerade
+parserns krav på uttrycklig koncerndimension för koncernekonomi i detta
+uttag. Koncernvärden ersätter inte företagets uppgifter.
+
+AFR-uttaget avser källdatum 8 december. Vid körstart hade 37 276 av 47 935
+enheter ingen kandidat och ytterligare 291 kandidater saknade sparat paket.
+Dessa grupper ingår inte i parserns nämnare. Beståndet frystes före
+återstarten som kom upp i 10 470 strikt importerade bokslut. Äldre rapportår,
+API-supplement och övriga rikstäckande arkiv ligger utanför denna mätning.
+
+[Katalog över begrepp och täckningstal](ixbrl-regional-2026-12-09.csv) ·
+[Körningsmetadata och SHA-256](ixbrl-regional-2026-12-09.json) ·
+[Genomförd Actions-körning](https://github.com/UtvecklaNorrbotten/kompetensarena-norrbotten/actions/runs/48271263600).
+
 ## Körning
 
 Från repots rot, med `PYTHONPATH=scripts`:
