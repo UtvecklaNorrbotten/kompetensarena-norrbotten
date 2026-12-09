@@ -47,6 +47,24 @@ verifierade profilen har inget eget webbplatsfält. E-postdomän kan användas
 för en godkänd funktionsbrevlåda och företagens webbadresser kan valideras
 separat. Pilotverktyget är fristående från databas- och publiceringsflöden.
 
+## Täckning i befintliga AFR-profiler
+
+En [skrivskyddad summering](afr-contact-coverage.sql) den 9 december omfattade
+16 980 aktiebolag i det aktuella regionala urvalet, samtliga med AFR-profil.
+1 501 bolag (8,8 %) hade en e-postadress som matchade det konservativa mönstret
+för funktionsbrevlådor. Profildatumen sträckte sig från 13 november till
+8 december 2026.
+
+- 119 delade brevlådor gav 558 kandidatpar inom gränsen för vanligt värde.
+- 122 delade e-postdomäner gav 561 kandidatpar inom samma gräns.
+- En brevlåda och en domän återkom hos fler än 20 bolag och bildade inga
+  kandidatpar i kontrollen.
+
+Mönsterträffarna är automatiska och behöver bekräftas som verkliga
+organisationskontakter före användning på bolagsnivå. Paren från brevlåda
+och domän överlappar. Summeringen kördes på plats. Inga kontaktvärden,
+identifierare eller bolagspar lämnade den skyddade miljön.
+
 ## Bolagsfunktionärer och personmatchning
 
 I källprovet på 1 483 paket fanns taggar för för- och efternamn i
