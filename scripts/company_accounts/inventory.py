@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -21,6 +22,21 @@ INLINE_FACTS = {
     for kind in ('nonNumeric', 'nonFraction', 'fraction', 'tuple')
 }
 NIL = '{http://www.w3.org/2001/XMLSchema-instance}nil'
+
+STANDARD_QNAME_NAMESPACE = re.compile(
+    r'https?://www\.(?:taxonomier\.se/se/fr/(?:cd-base|gen-base|mem-base|misc-base|gaap/gaap-ext)'
+    r'|bolagsverket\.se/se/fr/comp-base|far\.se/se/fr/ar/base)/[0-9]{4}-[0-9]{2}-[0-9]{2}'
+)
+
+
+def aggregate_for_shared_output(result):
+    for row in result['concepts']:
+        namespace, name = row['namespace'], row['concept']
+        if not (STANDARD_QNAME_NAMESPACE.fullmatch(namespace) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,150}', name)):
+            # An extension QName can contain customer-specific or company-specific strings.
+            row['namespace'] = None
+            row['concept'] = hashlib.sha256(f'{namespace}\0{name}'.encode()).hexdigest()
+    return result
 
 
 def document_concepts(data, period_end):
@@ -211,6 +227,8 @@ def main():
                     inventory.add_archive(z)
             sources.append({'file': path.name, 'sha256': digest})
     result = inventory.result()
+    if args.production_bulk:
+        result = aggregate_for_shared_output(result)
     result.update(sources=sources, observed_at=datetime.now(timezone.utc).isoformat())
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from company_accounts.inventory import Inventory, document_concepts
+from company_accounts.inventory import Inventory, aggregate_for_shared_output, document_concepts
 
 
 def packet(files):
@@ -54,6 +54,18 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual((asset['facts'], asset['documents'], asset['packages']), (4, 2, 1))
         self.assertNotIn('Syntetiskt innehåll', str(result))
 
+
+    def test_protected_custom_qnames_are_fingerprinted_for_shared_output(self):
+        official = 'http://www.taxonomier.se/se/fr/gen-base/2020-12-01'
+        result = aggregate_for_shared_output({'concepts': [
+            {'namespace': 'urn:synthetic', 'concept': 'SyntheticName', 'packages': 2},
+            {'namespace': official, 'concept': 'Tillgangar', 'packages': 3},
+        ]})
+        first, second = result['concepts']
+        self.assertIsNone(first['namespace'])
+        self.assertEqual(len(first['concept']), 64)
+        self.assertEqual(first['packages'], 2)
+        self.assertEqual(second['concept'], 'Tillgangar')
     def test_utf16_dtd_is_rejected(self):
         data = '<!DOCTYPE x [<!ENTITY synthetic "value">]><x>&synthetic;</x>'.encode('utf-16')
         with self.assertRaisesRegex(ValueError, 'DTD'):

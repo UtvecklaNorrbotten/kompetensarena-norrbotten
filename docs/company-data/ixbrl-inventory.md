@@ -64,7 +64,10 @@ utanför kandidatuppsättningen.
 
 Vid källfel avbryts produktionskörningen utan en färdig resultatfil. Actions
 publicerar enbart JSON med ackumulerade mått. Paket, företagsidentifierare
-och signerade länkar stannar i det skyddade flödet.
+och signerade länkar stannar i det skyddade flödet. Den delade resultatfilen
+visar svenska standardbegrepp i klartext. Övriga begrepp har varsitt digitalt
+fingeravtryck med separata förekomsttal, eftersom anpassade taggar kan innehålla
+uppgifter om det enskilda företaget.
 
 Bolagsverkets katalog den 9 december innehöll 1 489 arkiv om totalt
 138 147 739 914 byte. Ett fullständigt historiskt, rikstäckande uttag
