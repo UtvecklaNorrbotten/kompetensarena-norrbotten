@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -13,7 +14,7 @@ import zipfile
 
 from . import api
 from .import_accounts import MEMBER, read_package, scope
-from .ixbrl import IX, TAXONOMY, XBRLI, xml_document
+from .ixbrl import IX, TAXONOMY, XBRLI, parse, xml_document
 from .source import ROOT, archives, request
 
 INLINE_FACTS = {
@@ -141,7 +142,7 @@ class Inventory:
 
 def production_snapshot():
     state_before = api.call('state')['sync']
-    active = {row['je_id'] for row in scope()}
+    active = {row['je_id']: row['org_nr'] for row in scope()}
     rows = []
     after = None
     while True:
@@ -165,23 +166,45 @@ def production_inventory(inventory):
     # Never export package bytes, identifiers, signed URLs or per-company outcomes.
     def fetch(row):
         try:
-            return read_package(row), row['period_end']
+            return read_package(row), row['period_end'], active[row['je_id']]
         except (RuntimeError, ValueError, OSError):
             raise ValueError('Protected inventory package could not be verified') from None
 
+    coverage = Counter()
     with ThreadPoolExecutor(max_workers=8) as pool:
         # Keep only a bounded window of package contents in memory.
         for start in range(0, len(stored), 16):
-            for package, period_end in pool.map(fetch, stored[start:start + 16]):
+            if start % 512 == 0:
+                print(f'Inventory progress: {start}/{len(stored)} packages.', file=sys.stderr, flush=True)
+            for package, period_end, org in pool.map(fetch, stored[start:start + 16]):
                 inventory.totals['report_packages'] += 1
                 try:
                     inventory.add_package(package, period_end)
+                    counts = set()
+                    with zipfile.ZipFile(io.BytesIO(package)) as z:
+                        for info in z.infolist():
+                            if info.file_size > 40_000_000 or not info.filename.lower().endswith(('.html', '.xhtml')):
+                                continue
+                            try:
+                                result = parse(z.read(info), org, period_end)
+                            except (ValueError, ET.ParseError, ArithmeticError):
+                                continue
+                            counts.add('accepted')
+                            extension = result['provenance']['_extensions']
+                            for company_scope, metrics in extension['financial'].items():
+                                counts.update(company_scope + ':' + name for name, fact in metrics.items()
+                                              if fact['value'] is not None)
+                            for link in extension['relations']:
+                                counts.add('relation:' + link['kind'])
+                                counts.update('share:' + name for name in link['shares'])
+                    coverage.update(counts)
                 except (zipfile.BadZipFile, NotImplementedError):
                     inventory.totals['unreadable_packages'] += 1
     if production_snapshot() != (state, active, rows):
         raise ValueError('Protected corpus changed during the inventory')
     return {
         'afr_source_date': state['source_date'],
+        'parser_v4_coverage': dict(sorted(coverage.items())),
         'scope_entities': len(active),
         'scope_entities_without_candidate': len(active) - len(rows),
         'candidate_status': dict(Counter(row['status'] for row in rows)),

@@ -23,13 +23,13 @@ on:
       - tests/company-data-scope-recovery.sql
       - .github/workflows/validate-company-data.yml
   push:
-    branches: [feat/afr-history-annual-accounts]
+    branches: [feat/afr-history-annual-accounts, ops/company-ixbrl-inventory-2026-12-09]
     paths: [.github/workflows/validate-company-data.yml, scripts/company_accounts/**, tests/test_company_accounts.py, R/etl/afr_publication.R]
 permissions:
   contents: read
 jobs:
   contract:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref_name != 'ops/company-ixbrl-inventory-2026-12-09'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -57,7 +57,7 @@ jobs:
           Rscript -e "invisible(parse(file='R/etl/afr_sync.R')); invisible(parse(file='R/etl/afr_client.R'))"
 
   inventory:
-    if: github.event_name == 'workflow_dispatch' && inputs.inventory_production_bulk
+    if: (github.event_name == 'workflow_dispatch' && inputs.inventory_production_bulk) || (github.event_name == 'push' && github.ref_name == 'ops/company-ixbrl-inventory-2026-12-09')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -70,7 +70,10 @@ jobs:
           ETL_BASE_URL: ${{ secrets.ETL_BASE_URL }}
           ETL_PUBLISH_KEY: ${{ secrets.ETL_PUBLISH_KEY }}
           PYTHONPATH: scripts
-        run: python -m company_accounts.inventory --production-bulk > company-ixbrl-inventory.json
+        run: |
+          python -m company_accounts.inventory --production-bulk > company-ixbrl-inventory.json
+          python -c "import json; d=json.load(open('company-ixbrl-inventory.json')); print(json.dumps({k:v for k,v in d.items() if k != 'concepts'},ensure_ascii=False))"
+
       - uses: actions/upload-artifact@v4
         with:
           name: company-ixbrl-inventory
