@@ -20,6 +20,21 @@ tolv entydiga träffar. RA999999 identifierar inget verifierat register och
 de 527 kontrollerade svenska posterna hade tomt registrerings-ID. Urvalsresultat
 från GLEIF är inte en skattning av regional täckning. Ingen namnmatchning körs.
 
+## Uppmätt utökning för Norrbotten
+
+Den 9 december 2026 kontrollerades 8 192 olika svenska organisationsnummer
+med minst en giltig LEI-post från de fyra nya registren mot ett och samma
+skyddade AFR-urval. Exakt 125 fanns i urvalet. Samtliga hade en entydig LEI i
+de nya registren och hade tidigare status `not_found` med Bolagsverkets
+registerkod. Inga tidigare matchningar blev tvetydiga i detta jämförelseuttag.
+
+Produktionskontrollen med den gamla regeln hade 1 768 entydiga träffar av
+26 320 juridiska enheter (6,72 %) och 204 enheter med minst en rapporterad
+moderrelation. De 125 nya träffarna är mätta mot samma urval och gamla
+identitetsposter. En förnyad körning av hela GLEIF-flödet kan ge ett annat
+slutantal om källan eller AFR-urvalet ändras. Jämförelseuttaget ändrade
+inga matchningar i produktion.
+
 ## Inkommande direkta konsolideringslänkar
 
 För varje entydigt matchat bolag söks även direkta barn i samma verifierade
@@ -45,7 +60,9 @@ en exakt träff med den utökade regeln.
 ## Införande
 
 Migration `0061_company_gleif_registry_match.sql` ersätter endast
-valideringsfunktionen för GLEIF-skrivningar. Kör den före den uppdaterade
+valideringsfunktionen för GLEIF-skrivningar. Funktionen verifierades lokalt
+mot Postgres med fem godkända registerkoder och tre avvisade format/register.
+Kör migrationen före den uppdaterade
 importen. Tidigare matchningar, tabellstruktur, rollbehörigheter och
 relationshistorik bevaras. Importen ger varje identitets- och relationskontroll
 en versionsmarkör som utlöser en ny kontroll när regeln ändras. Kontrollera
