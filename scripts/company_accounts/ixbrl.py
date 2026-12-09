@@ -1,6 +1,6 @@
 """Conservative iXBRL extraction. Never substitutes group or comparative facts.
 
-Only six explicitly mapped Swedish standard concepts are imported. Unknown
+Core accounting columns map six Swedish standard concepts. Unknown
 taxonomies, dimensions, transforms and conflicting duplicate facts are reported
 as gaps rather than guessed. Monetary facts retain original scale/unit/decimals
 and are normalized to currency units using Decimal.
@@ -12,7 +12,9 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 
-VERSION = 'bv-ixbrl-3'
+from .extended_facts import extract as extract_extended_facts
+
+VERSION = 'bv-ixbrl-4'
 XBRLI = 'http://www.xbrl.org/2003/instance'
 IX = {'http://www.xbrl.org/2013/inlineXBRL', 'http://www.xbrl.org/2008/inlineXBRL'}
 METRICS = {
@@ -280,9 +282,13 @@ def parse(data, expected_org, expected_end, *, allow_legacy_k2=False):
         raise ValueError('missing or conflicting reporting currency')
     if all(v is None for v in result.values()):
         raise ValueError('no company-level metrics in supported taxonomy')
+    currency = currencies.pop()
+    provenance['_extensions'] = extract_extended_facts(
+        facts, expanded, contexts, units, expected_org, period_start, expected_end, currency, has_group_declaration
+    )
     provenance['_report'] = dict(entrypoints=entrypoints, accounting_framework=framework, scope_declarations=sorted(set(report_types)),
         scope_basis='inferred_legacy_k2_with_reservation' if legacy_reservation else 'explicit_declaration')
-    return dict(period_start=period_start, period_end=expected_end, currency=currencies.pop(),
+    return dict(period_start=period_start, period_end=expected_end, currency=currency,
                 unit='currency_units', report_type=framework + ';' + (';'.join(sorted(set(report_types))) or 'annual_report'),
                 scope='company', metrics=result, provenance=provenance,
                 issues=sorted(set(issues)), parser_version=VERSION)

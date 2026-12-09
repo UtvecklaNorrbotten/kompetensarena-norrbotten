@@ -95,7 +95,12 @@ def extract(package, candidate):
     signatures = {json.dumps((r['period_start'], r['period_end'], r['currency'], r['metrics']), sort_keys=True) for _, _, r in documents}
     if len(signatures) != 1:
         raise ValueError('Conflicting company reports in one package')
-    return sorted(documents, key=lambda d: d[0])[0]
+    name, data, selected = min(documents, key=lambda d: d[0])
+    extensions = {json.dumps(r['provenance']['_extensions'], sort_keys=True) for _, _, r in documents}
+    if len(extensions) != 1:
+        selected['provenance']['_extensions'] = {'version': 1, 'quality': {'conflicting_documents': 1}}
+        selected['issues'] = sorted(set(selected['issues']) | {'conflicting_extension_documents'})
+    return name, data, selected
 
 
 def import_one(candidate):

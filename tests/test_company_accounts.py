@@ -295,4 +295,52 @@ class ConcurrentStructure(unittest.TestCase):
         self.run_import(False)
 
 
+
+
+class ExtendedFacts(unittest.TestCase):
+    def test_company_and_group_financials_stay_separate(self):
+        members = '''
+        <x:context id="group">
+          <x:entity><x:identifier scheme="http://www.bolagsverket.se">0000000000</x:identifier>
+          <x:segment><d:explicitMember xmlns:d="http://xbrl.org/2006/xbrldi" dimension="g:KoncernForetagAxis">g:KoncernMember</d:explicitMember></x:segment></x:entity>
+          <x:period><x:instant>2025-04-30</x:instant></x:period>
+        </x:context>
+        <ix:nonFraction name="g:KortfristigaSkulder" contextRef="b" unitRef="sek">22</ix:nonFraction>
+        <ix:nonFraction name="g:KortfristigaSkulder" contextRef="group" unitRef="sek">88</ix:nonFraction>
+        '''
+        data = report(members).replace(b'ArsredovisningMember', b'ArsredovisningMember KoncernredovisningMember')
+        for ctx in (b'p', b'b'):
+            old = b'<x:context id="'+ctx+b'"><x:entity><x:identifier scheme="http://www.bolagsverket.se">0000000000</x:identifier></x:entity>'
+            new = old.replace(b'</x:entity>', b'<x:segment><d:explicitMember xmlns:d="http://xbrl.org/2006/xbrldi" dimension="g:KoncernForetagAxis">g:ModerforetagMember</d:explicitMember></x:segment></x:entity>')
+            data = data.replace(old, new)
+        result = parse(data, ORG, '2025-04-30')
+        extension = result['provenance']['_extensions']['financial']
+        self.assertEqual(extension['company']['short_term_liabilities']['value'], '22')
+        self.assertEqual(extension['group']['short_term_liabilities']['value'], '88')
+        self.assertEqual(result['metrics']['total_assets'], '100')
+
+    def test_share_uses_only_same_tuple_and_separates_capital_and_votes(self):
+        extra = '''
+        <x:unit id="fraction"><x:measure>x:pure</x:measure></x:unit>
+        <ix:tuple xmlns:ga="http://www.taxonomier.se/se/fr/gaap/gaap-ext/2021-10-31"
+            name="ga:InnehavAndelarKoncernforetagInklusiveUppgiftForetagTuple" tupleID="valid"/>
+        <ix:nonNumeric name="cd:Organisationsnummer" contextRef="p" tupleRef="valid">992000-0008</ix:nonNumeric>
+        <ix:nonNumeric name="cd:ForetagetsNamn" contextRef="p" tupleRef="valid">Syntetiskt namn</ix:nonNumeric>
+        <ix:nonFraction name="g:InnehavAndelarKoncernforetagKapitalandel"
+          contextRef="b" unitRef="fraction" tupleRef="valid" scale="-2">60</ix:nonFraction>
+        <ix:nonFraction name="g:InnehavAndelarKoncernforetagRostrattsandel"
+          contextRef="b" unitRef="fraction" tupleRef="valid" scale="-2">75</ix:nonFraction>
+        <ix:nonFraction name="g:InnehavAndelarKoncernforetagKapitalandel"
+          contextRef="b" unitRef="fraction" tupleRef="unrelated" scale="-2">99</ix:nonFraction>
+        '''
+        result = parse(report(extra), ORG, '2025-04-30')['provenance']['_extensions']
+        [relation] = result['relations']
+        self.assertEqual(relation['other_org_number'], '9920000008')
+        self.assertEqual(relation['shares']['capital_share_fraction']['value'], '0.60')
+        self.assertEqual(relation['shares']['voting_share_fraction']['value'], '0.75')
+        self.assertNotIn('Syntetiskt namn', str(result))
+        broken = parse(report(extra.replace('992000-0008', '000101-0000')), ORG, '2025-04-30')
+        self.assertEqual(broken['provenance']['_extensions']['relations'], [])
+
+
 if __name__=='__main__':unittest.main()
