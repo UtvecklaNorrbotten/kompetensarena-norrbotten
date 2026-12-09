@@ -30,6 +30,15 @@ förslaget, inte utbetalning. Inget av provets godkända paket gav koncernvärde
 i de uttryckliga koncernkontexter som stöds. Åtskillnaden verifieras med ett
 syntetiskt regressionstest.
 
+Version 3 och 4 jämfördes på samma 1 483 verkliga paket. De godkände samma
+1 129 paket. För varje godkänt dokument hade de sex befintliga bokslutsfälten,
+rapportperioden, valutan och de befintliga kvalitetsmarkeringarna samma värden.
+
+Den ordinarie importen med befintlig tolkning slutförde omkörningen den
+9 december 2026 efter reservvägarna för dokumentläsning och uppladdning.
+Den verifierade 10 470 senaste bokslut, hade 0 väntande kandidater och 0
+viktsummefel. [Produktionskörning](https://github.com/UtvecklaNorrbotten/kompetensarena-norrbotten/actions/runs/48272579183).
+
 ## Rapporterade relationer
 
 - Fyra verifierade notstrukturer stöds: närmaste moderföretag, moderföretag
