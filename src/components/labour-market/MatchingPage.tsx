@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
@@ -22,7 +23,7 @@ const groups: Record<string, string[]> = catalog.groups;
 const control = "mt-2 w-full rounded-md border border-border bg-surface px-3 py-2 text-base";
 function Figure({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="min-w-0 rounded-xl border border-border bg-surface p-5 md:p-7">
+    <section className="min-w-0 rounded-xl border border-border bg-surface p-4 md:p-6">
       <h2 className="mb-6 text-2xl">{title}</h2>
       {children}
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
@@ -149,7 +150,7 @@ export function MatchingPage() {
   }));
   return (
     <>
-      <Section tone="light" className="py-12 md:py-16">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad"
           title="Hur väl matchar utbildningen arbetsmarknaden?"
@@ -158,18 +159,9 @@ export function MatchingPage() {
       </Section>
       <Section className="py-10">
         <div className="grid items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <aside className="space-y-5 rounded-xl border border-border bg-surface p-5">
+          <aside className="kan-filters lg:sticky lg:top-24 space-y-4 rounded-xl border border-border bg-surface p-5">
             <h2 className="text-xl">Välj urval</h2>
-            <label className="block">
-              Geografi
-              <select className={control} value={geo} onChange={(e) => changeGeo(e.target.value)}>
-                {Object.entries(regions).map(([code, label]) => (
-                  <option key={code} value={code}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <GeographyFilter regions={regions} value={geo} onChange={changeGeo} />
             <label className="block">
               År
               <select
@@ -233,19 +225,6 @@ export function MatchingPage() {
                 ))}
               </select>
             </label>
-            <MunicipalityMap
-              geo={geo}
-              onGeo={changeGeo}
-              values={Object.fromEntries(
-                comparisons
-                  .filter((r) => r.code.length === 4 && r.code.startsWith("25"))
-                  .map((r) => [
-                    r.code,
-                    { value: r.value, label: `${matchingNumber(r.value)} ${unit}` },
-                  ]),
-              )}
-              valueDescription={metricName}
-            />
           </aside>
           <div className="min-w-0 space-y-10">
             <p className="text-lg">
@@ -266,7 +245,7 @@ export function MatchingPage() {
                 </button>
               </p>
             )}
-            {query.isPending && <p role="status">Läser matchningsstatistik…</p>}
+            {query.isPending && <p role="status" className="kan-loading">Läser matchningsstatistik…</p>}
             {query.data && (
               <>
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -311,7 +290,7 @@ export function MatchingPage() {
                     </select>
                   </label>
                   {comparison.isPending ? (
-                    <p role="status">Läser jämförelsen…</p>
+                    <p role="status" className="kan-loading">Läser jämförelsen…</p>
                   ) : comparison.isError ? (
                     <p>Jämförelsen kunde inte läsas.</p>
                   ) : (
@@ -322,6 +301,21 @@ export function MatchingPage() {
                       onSelect={changeGeo}
                     />
                   )}
+                </Figure>
+                <Figure title="Hur ser det ut i Norrbottens kommuner?">
+            <MunicipalityMap
+              geo={geo}
+              onGeo={changeGeo}
+              values={Object.fromEntries(
+                comparisons
+                  .filter((r) => r.code.length === 4 && r.code.startsWith("25"))
+                  .map((r) => [
+                    r.code,
+                    { value: r.value, label: `${matchingNumber(r.value)} ${unit}` },
+                  ]),
+              )}
+              valueDescription={metricName}
+            />
                 </Figure>
                 <Figure title="I vilka branscher arbetar de utbildade?">
                   <label className="mb-5 block max-w-sm">

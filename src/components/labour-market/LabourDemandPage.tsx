@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { afSsykFour, afSsykNine } from "@/lib/af-ssyk";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -38,7 +39,7 @@ function Figure({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-6"
     >
       <h2 id={`${id}-title`} className="text-2xl">
         {title}
@@ -156,7 +157,7 @@ export function LabourDemandPage() {
   const currentPeriod = periods.includes(period);
   return (
     <>
-      <Section tone="light" className="py-12 md:py-16">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad"
           title="Var och inom vilka yrken efterfrågas arbetskraft?"
@@ -169,29 +170,10 @@ export function LabourDemandPage() {
       </Section>
       <Section className="py-10">
         <div className="grid items-start gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
-          <aside className="rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+          <aside className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-              <label className="text-sm">
-                Geografi
-                <select value={geo} onChange={(e) => changeGeo(e.target.value)} className={control}>
-                  {["riket", "län", "kommun"].map((l) => (
-                    <optgroup
-                      label={l === "riket" ? "Riket" : l === "län" ? "Län" : "Kommuner"}
-                      key={l}
-                    >
-                      {Object.entries(geos)
-                        .filter(([, g]) => g.level === l)
-                        .sort((a, b) => a[1].name.localeCompare(b[1].name, "sv"))
-                        .map(([c, g]) => (
-                          <option value={c} key={c}>
-                            {g.name}
-                          </option>
-                        ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </label>
+              <GeographyFilter regions={geos} value={geo} onChange={changeGeo} />
               <label className="text-sm">
                 Yrkesområde
                 <select
@@ -321,9 +303,7 @@ export function LabourDemandPage() {
                 </button>
               </p>
             ) : query.isPending ? (
-              <p role="status" className="p-8">
-                Läser arbetskraftsefterfrågan…
-              </p>
+              <p role="status" className="kan-loading">Läser arbetskraftsefterfrågan…</p>
             ) : (
               <>
                 {!currentPeriod && (
@@ -483,7 +463,7 @@ export function LabourDemandPage() {
                     <div>
                       <h3 className="text-lg">Norrbottens kommuner</h3>
                       {mapQuery.isPending ? (
-                        <p role="status">Läser kartvärden…</p>
+                        <p role="status" className="kan-loading">Läser kartvärden…</p>
                       ) : mapQuery.isError ? (
                         <p role="alert">
                           Kartvärden kunde inte läsas.{" "}
@@ -521,7 +501,7 @@ export function LabourDemandPage() {
                         </select>
                       </label>
                       {comparison.isPending ? (
-                        <p role="status">Läser jämförelse…</p>
+                        <p role="status" className="kan-loading">Läser jämförelse…</p>
                       ) : comparison.isError ? (
                         <p role="alert">
                           Geografijämförelsen kunde inte läsas.{" "}
@@ -555,7 +535,7 @@ export function LabourDemandPage() {
             />
             <section
               id="efterfragan-definitioner"
-              className="scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+              className="scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-6"
             >
               <h2 className="text-2xl">Vad mäter statistiken?</h2>
               <div className="mt-5 space-y-5 leading-relaxed text-ink-muted">

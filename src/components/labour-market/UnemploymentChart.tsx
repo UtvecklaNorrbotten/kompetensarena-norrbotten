@@ -84,13 +84,13 @@ export function UnemploymentChart({
               accessibilityLayer
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-              <XAxis
+              <XAxis tickMargin={10}
                 dataKey="period"
                 minTickGap={50}
                 tick={{ fontSize: 12 }}
                 tickFormatter={(v) => String(v).slice(0, 7)}
               />
-              <YAxis
+              <YAxis tickMargin={10}
                 domain={[axis.minimum, axis.maximum]}
                 ticks={axis.ticks}
                 width={65}

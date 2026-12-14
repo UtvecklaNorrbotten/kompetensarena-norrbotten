@@ -31,7 +31,7 @@ export function EducationFilters({
       className={
         compact
           ? "max-w-2xl p-3"
-          : "rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
+          : "kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
       }
     >
       <h2 className="text-lg">Filtrera sidan</h2>

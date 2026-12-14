@@ -22,7 +22,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 const btn =
-  "inline-flex w-full items-center justify-center rounded-md border px-4 py-2.5 font-semibold transition-colors focus-visible:outline-2 disabled:opacity-60";
+  "inline-flex w-full items-center justify-center rounded-md border px-4 py-2.5 font-normal transition-colors focus-visible:outline-2 disabled:opacity-60";
 
 function AuthPage() {
   const navigate = useNavigate();
@@ -76,10 +76,10 @@ function AuthPage() {
     <Section className="py-10 md:py-14">
       <PageHeader eyebrow="Intern" title="Logga in" intro="Inloggning för behöriga medarbetare. Konton skapas av administratör." />
       <div className="mt-8 max-w-sm space-y-4">
-        <button type="button" className={`${btn} border-border bg-surface hover:bg-neutral-surface`} onClick={() => oauth("microsoft")}>
+        <button type="button" className={`${btn} border-input bg-surface text-center font-normal hover:bg-neutral-surface`} onClick={() => oauth("microsoft")}>
           Logga in med Microsoft
         </button>
-        <button type="button" className={`${btn} border-border bg-surface hover:bg-neutral-surface`} onClick={() => oauth("google")}>
+        <button type="button" className={`${btn} border-input bg-surface text-center font-normal hover:bg-neutral-surface`} onClick={() => oauth("google")}>
           Logga in med Google
         </button>
         <p className="text-center text-sm text-ink-muted">eller med e-post</p>
@@ -90,7 +90,7 @@ function AuthPage() {
               <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 font-normal" />
             </label>
-            <button type="submit" disabled={busy} className={`${btn} border-brand-dark bg-brand-dark text-primary-foreground hover:opacity-90`}>
+            <button type="submit" disabled={busy} className={`${btn} kan-action border-brand-dark`}>
               {busy ? "Skickar…" : "Skicka återställningslänk"}
             </button>
             <button type="button" onClick={() => { setForgot(false); setError(null); setInfo(null); }}
@@ -110,7 +110,7 @@ function AuthPage() {
               <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
                 className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 font-normal" />
             </label>
-            <button type="submit" disabled={busy} className={`${btn} border-brand-dark bg-brand-dark text-primary-foreground hover:opacity-90`}>
+            <button type="submit" disabled={busy} className={`${btn} kan-action border-brand-dark`}>
               {busy ? "Loggar in…" : "Logga in"}
             </button>
             <button type="button" onClick={() => { setForgot(true); setError(null); setInfo(null); }}

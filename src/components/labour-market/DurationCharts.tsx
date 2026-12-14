@@ -68,10 +68,10 @@ export function DurationCharts({
         aria-label={`Utveckling över tid: ${durationLabels[measure]}. ${unit === "share" ? "Andel" : "Antal personer"}. Värden finns i tabellen nedan.`}
       >
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={history} margin={{ top: 12, right: 16, bottom: 4, left: 6 }}>
+          <LineChart data={history} margin={{ top: 12, right: 16, bottom: 12, left: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis dataKey="period" minTickGap={55} tickFormatter={(v) => String(v).slice(0, 4)} />
-            <YAxis
+            <XAxis tickMargin={10} dataKey="period" minTickGap={55} tickFormatter={(v) => String(v).slice(0, 4)} />
+            <YAxis tickMargin={10}
               domain={[0, axis.maximum]}
               ticks={axis.ticks}
               width={65}
@@ -128,14 +128,14 @@ export function DurationCharts({
           aria-label="Staplad utveckling av fyra ömsesidigt uteslutande längdintervall. Värden finns i tabellen nedan."
         >
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={stack} margin={{ top: 12, right: 16, bottom: 4, left: 6 }}>
+            <BarChart data={stack} margin={{ top: 12, right: 16, bottom: 12, left: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
-              <XAxis
+              <XAxis tickMargin={10}
                 dataKey="period"
                 minTickGap={55}
                 tickFormatter={(v) => String(v).slice(0, 4)}
               />
-              <YAxis
+              <YAxis tickMargin={10}
                 domain={[0, stackAxis.maximum]}
                 ticks={stackAxis.ticks}
                 width={65}

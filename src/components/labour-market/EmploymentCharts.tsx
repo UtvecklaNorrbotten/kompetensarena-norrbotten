@@ -102,13 +102,13 @@ export function EmploymentChart({
                 accessibilityLayer
               >
                 <CartesianGrid horizontal={false} stroke="var(--border)" />
-                <XAxis
+                <XAxis tickMargin={10}
                   type="number"
                   domain={[axis.minimum, axis.maximum]}
                   ticks={axis.ticks}
                   tickFormatter={(v) => employmentNumber(v, "", decimals)}
                 />
-                <YAxis
+                <YAxis tickMargin={10}
                   type="category"
                   dataKey="label"
                   width={150}
@@ -136,8 +136,8 @@ export function EmploymentChart({
                 accessibilityLayer
               >
                 <CartesianGrid vertical={false} stroke="var(--border)" />
-                <XAxis dataKey="label" minTickGap={50} />
-                <YAxis
+                <XAxis tickMargin={10} dataKey="label" minTickGap={50} />
+                <YAxis tickMargin={10}
                   domain={[axis.minimum, axis.maximum]}
                   ticks={axis.ticks}
                   width={75}

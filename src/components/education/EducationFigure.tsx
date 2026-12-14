@@ -364,7 +364,7 @@ export function EducationFigure({
       data={exportData}
       exportReady={!sliceLoading && !sliceError && hasValues && legend.length > 0}
       fullscreenFilters={fullscreenFilters}
-      className="rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="rounded-xl border border-border bg-surface p-4 md:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 pr-12">
         <div className="min-w-0 flex-1 basis-60">
@@ -489,7 +489,7 @@ export function EducationFigure({
           </button>
         </div>
       ) : sliceLoading ? (
-        <div className="mt-5 rounded-lg bg-neutral-surface p-6 text-sm" role="status">
+        <div className="kan-loading" role="status">
           Hämtar UKÄ-data…
         </div>
       ) : !hasValues ? (
@@ -541,7 +541,7 @@ export function EducationFigure({
                       margin={{ left: 16, right: 32, top: 16, bottom: 16 }}
                     >
                       <CartesianGrid stroke="var(--border)" horizontal={false} />
-                      <XAxis
+                      <XAxis tickMargin={10}
                         type="number"
                         height={50}
                         label={{
@@ -556,7 +556,7 @@ export function EducationFigure({
                         interval={0}
                         tick={{ fill: "var(--ink)", fontSize: 14 }}
                       />
-                      <YAxis
+                      <YAxis tickMargin={10}
                         type="category"
                         dataKey="category"
                         allowDuplicatedCategory

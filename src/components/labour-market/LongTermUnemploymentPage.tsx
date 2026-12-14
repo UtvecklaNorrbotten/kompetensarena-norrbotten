@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
@@ -39,7 +40,7 @@ function Figure({
   children: ReactNode;
 }) {
   return (
-    <section className="min-w-0 rounded-xl border border-border bg-surface p-5 md:p-7">
+    <section className="min-w-0 rounded-xl border border-border bg-surface p-4 md:p-6">
       <h2 className="text-2xl">{title}</h2>
       <div className="mt-7">{children}</div>
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
@@ -139,7 +140,7 @@ export function LongTermUnemploymentPage() {
     });
   return (
     <>
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad · Långtidsarbetslöshet"
           title="Hur många har varit utan arbete en längre tid?"
@@ -149,32 +150,11 @@ export function LongTermUnemploymentPage() {
       <div className="mx-auto grid max-w-(--container-content) items-start gap-6 px-4 py-8 md:px-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
         <aside
           aria-label="Filter för långtidsarbetslöshet"
-          className="rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24"
+          className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24"
         >
           <h2 className="text-lg">Filtrera sidan</h2>
           <div className="mt-5 space-y-5">
-            <label className="block">
-              Område
-              <select
-                className={selectClass}
-                aria-label="Område"
-                value={geo}
-                onChange={(e) => changeGeo(e.target.value)}
-              >
-                {!geographies.length && <option value="25">Norrbottens län</option>}
-                {[2, 4].map((length) => (
-                  <optgroup key={length} label={length === 2 ? "Riket och län" : "Kommuner"}>
-                    {geographies
-                      .filter((g) => g.code.length === length)
-                      .map((g) => (
-                        <option key={g.code} value={g.code}>
-                          {g.name}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
+            <GeographyFilter regions={names} value={geo} onChange={changeGeo} />
             <label className="block">
               Tid utan arbete
               <select
@@ -244,7 +224,7 @@ export function LongTermUnemploymentPage() {
             </p>
           )}
           {history.isPending || catalog.isPending ? (
-            <p role="status">Hämtar statistik …</p>
+            <p role="status" className="kan-loading">Hämtar statistik …</p>
           ) : !rows.length ? (
             <p role="status">Inga publicerade uppgifter finns för det valda området.</p>
           ) : (
@@ -317,7 +297,7 @@ export function LongTermUnemploymentPage() {
                   lång tid utan arbete är inom varje grupp. Uppdelningarna kan inte kombineras.
                 </p>
                 {groups.isPending ? (
-                  <p role="status">Hämtar grupper …</p>
+                  <p role="status" className="kan-loading">Hämtar grupper …</p>
                 ) : (
                   <DurationComparison
                     rows={groupRows}
@@ -346,7 +326,7 @@ export function LongTermUnemploymentPage() {
                   område för att följa dess utveckling.
                 </p>
                 {comparison.isPending ? (
-                  <p role="status">Hämtar jämförelsen …</p>
+                  <p role="status" className="kan-loading">Hämtar jämförelsen …</p>
                 ) : (
                   <DurationComparison
                     rows={comparisonRows}
@@ -360,7 +340,7 @@ export function LongTermUnemploymentPage() {
               </Figure>
             </>
           )}
-          <section className="rounded-xl border border-border bg-surface p-5 md:p-7">
+          <section className="rounded-xl border border-border bg-surface p-4 md:p-6">
             <h2 className="text-2xl">Vad mäter statistiken?</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
               <p>

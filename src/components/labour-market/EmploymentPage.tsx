@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { useState, type ReactNode } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -13,7 +14,6 @@ import {
 } from "@/lib/employment";
 import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { MunicipalityMap } from "@/components/geography/MunicipalityMap";
 import { EmploymentChart } from "./EmploymentCharts";
 const catalog = snapshot as EmploymentCatalog;
 const control = "mt-2 w-full rounded-md border border-border bg-surface p-2 text-base font-normal";
@@ -174,7 +174,7 @@ export function EmploymentPage() {
   const hasError = query.isError || national.isError;
   return (
     <div className="font-normal">
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad · Sysselsättning"
           title="Hur utvecklas sysselsättningen?"
@@ -204,7 +204,7 @@ export function EmploymentPage() {
       <Section className="py-9 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside
-            className="rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -223,26 +223,7 @@ export function EmploymentPage() {
                 </option>
               ))}
             </Select>
-            <Select label="Geografi" value={geo} onChange={changeGeo}>
-              {["Riket", "Län", "Kommuner"].map((label, i) => (
-                <optgroup label={label} key={label}>
-                  {Object.entries(catalog.geographies)
-                    .filter(([g]) =>
-                      i === 0
-                        ? g === "00"
-                        : i === 1
-                          ? g.length === 2 && g !== "00"
-                          : g.length === 4,
-                    )
-                    .sort((a, b) => a[1].localeCompare(b[1], "sv"))
-                    .map(([g, label]) => (
-                      <option key={g} value={g}>
-                        {label}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </Select>
+            <GeographyFilter regions={catalog.geographies} value={geo} onChange={changeGeo} />
             <Select label="Kön" value={sex} onChange={setSex}>
               {info.selection["Kon"]?.map((s) => (
                 <option key={s} value={s}>
@@ -293,9 +274,8 @@ export function EmploymentPage() {
                     ? "Sysselsatta som andel av befolkningen i samma grupp. SCB:s publicerade mått."
                     : ""}
             </p>
-            <MunicipalityMap geo={geo} onGeo={changeGeo} />
           </aside>
-          <div className="min-w-0 space-y-10 md:space-y-14">
+          <div className="min-w-0 space-y-8 md:space-y-12">
             {hasError ? (
               <p role="alert" className="rounded-xl border border-border p-6">
                 Statistiken kunde inte läsas.{" "}
@@ -310,9 +290,7 @@ export function EmploymentPage() {
                 </button>
               </p>
             ) : query.isPending ? (
-              <p role="status" className="p-6">
-                Hämtar sysselsättningsstatistik…
-              </p>
+              <p role="status" className="kan-loading">Hämtar sysselsättningsstatistik…</p>
             ) : (
               <>
                 <Figure
@@ -383,7 +361,7 @@ export function EmploymentPage() {
                   </button>
                 </p>
               ) : comparison.isPending ? (
-                <p role="status">Hämtar jämförelse…</p>
+                <p role="status" className="kan-loading">Hämtar jämförelse…</p>
               ) : (
                 <EmploymentChart rows={ranking} unit={unit} rank name={metricNames[metric]} />
               )}

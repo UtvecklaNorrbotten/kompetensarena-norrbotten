@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import shapes from "@/data/norrbotten-map.json";
 import { exportFilename, observation, type VisualizationExport } from "@/lib/visualization-export";
 import { UvasSection } from "./UvasSection";
@@ -49,7 +50,7 @@ function Figure({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-6"
     >
       <h2 id={`${id}-title`} className="text-2xl">
         {title}
@@ -270,32 +271,7 @@ export function UnemploymentPage() {
   function renderFilters(withHistory = false) {
     return (
       <>
-        <label className="mt-5 block text-sm font-semibold">
-          Geografi
-          <select className={selectClass} value={geo} onChange={(e) => changeGeo(e.target.value)}>
-            <option value="00">Riket</option>
-            <optgroup label="Län">
-              {Object.entries(geographies)
-                .filter(([, g]) => g.level === "län")
-                .sort((a, b) => a[1].name.localeCompare(b[1].name, "sv"))
-                .map(([c, g]) => (
-                  <option key={c} value={c}>
-                    {g.name}
-                  </option>
-                ))}
-            </optgroup>
-            <optgroup label="Kommuner">
-              {Object.entries(geographies)
-                .filter(([, g]) => g.level === "kommun")
-                .sort((a, b) => a[1].name.localeCompare(b[1].name, "sv"))
-                .map(([c, g]) => (
-                  <option key={c} value={c}>
-                    {g.name}
-                  </option>
-                ))}
-            </optgroup>
-          </select>
-        </label>
+        <GeographyFilter regions={geographies} value={geo} onChange={changeGeo} />
         <label className="mt-4 block text-sm font-semibold">
           Kön
           <select
@@ -365,7 +341,7 @@ export function UnemploymentPage() {
 
   return (
     <div className="font-normal">
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad · Arbetslöshet"
           title="Hur utvecklas arbetslösheten?"
@@ -396,7 +372,7 @@ export function UnemploymentPage() {
       <Section className="py-9 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[250px_minmax(0,1fr)]">
           <aside
-            className="rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -406,7 +382,7 @@ export function UnemploymentPage() {
             </p>
           </aside>
           <div
-            className="min-w-0 space-y-10 md:space-y-14"
+            className="min-w-0 space-y-8 md:space-y-12"
             aria-busy={query.isPending || national.isPending}
           >
             <div>
@@ -429,9 +405,7 @@ export function UnemploymentPage() {
                 </p>
               )}
               {query.isPending ? (
-                <p role="status" className="py-8">
-                  Hämtar statistik…
-                </p>
+                <p role="status" className="kan-loading">Hämtar statistik…</p>
               ) : (
                 <div className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
                   {[
@@ -574,9 +548,7 @@ export function UnemploymentPage() {
                 </p>
               )}
               {comparison.isPending && (
-                <p role="status" className="py-8">
-                  Hämtar jämförelse…
-                </p>
+                <p role="status" className="kan-loading">Hämtar jämförelse…</p>
               )}
               <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(180px,0.75fr)_minmax(0,1.5fr)]">
                 <MunicipalityMap
@@ -662,7 +634,7 @@ export function UnemploymentPage() {
               intro={`Andel av arbetskraften inom varje grupp i ${name}, ${sexNames[sex]!.toLowerCase()}. Grupperna överlappar och ska inte summeras. Klicka på en grupp för dess historik.`}
               period={period}
             >
-              {groupQuery.isPending && <p role="status">Hämtar gruppstatistik…</p>}
+              {groupQuery.isPending && <p role="status" className="kan-loading">Hämtar gruppstatistik…</p>}
               {groupQuery.isError && (
                 <p role="alert">
                   Gruppstatistiken kunde inte läsas.{" "}

@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { countAxis } from "@/lib/education-axis";
 import { GeographyFlow } from "./GeographyFlow";
 import { useEffect, useState, type ReactNode } from "react";
@@ -19,7 +20,6 @@ import { DEFAULT_GEO_CODE } from "@/config/geo";
 import catalog from "@/data/rmi/catalog.json";
 import { getRmiRows, getRmiComparison } from "@/lib/aggregates.functions";
 import { flowPairs, rmiNumber, selectRmi, type RmiRow } from "@/lib/rmi";
-import { MunicipalityMap } from "./MunicipalityMap";
 import { Visualization } from "@/components/charts/Visualization";
 import {
   exportFilename,
@@ -57,7 +57,7 @@ function Figure({
       data={exportData}
       exportReady={exportReady}
       fullscreenFilters={fullscreenFilters}
-      className="scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-6"
     >
       <h2 id={`${id}-title`} className="pr-12 text-2xl">
         {title}
@@ -265,20 +265,10 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
       ...observation(item?.[4]),
     ]),
   };
-  function renderFilters(withMap = false, withPeriod = false) {
+  function renderFilters(withPeriod = false) {
     return (
       <>
-        <label className="mt-5 block text-sm font-medium">
-          Län eller kommun
-          <select className={selectClass} value={geo} onChange={(e) => changeGeo(e.target.value)}>
-            {Object.entries(regions).map(([code, name]) => (
-              <option value={code} key={code}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {withMap && <MunicipalityMap geo={geo} onGeo={changeGeo} />}
+        <div className="mt-4"><GeographyFilter regions={regions} value={geo} onChange={changeGeo} /></div>
         <label className="mt-6 block text-sm font-medium">
           Utbildningsgrupp
           <select className={selectClass} value={group} onChange={(e) => setGroup(e.target.value)}>
@@ -326,14 +316,14 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
       </button>
     </div>
   ) : query.isPending ? (
-    <div role="status" className="min-h-96 animate-pulse rounded-xl bg-neutral-surface p-6">
+    <div role="status" className="kan-loading min-h-96">
       Hämtar SCB-statistik…
     </div>
   ) : null;
 
   return (
     <div className="font-normal">
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Län och kommun · SCB"
           title="Kompetensförsörjning där du bor"
@@ -357,13 +347,13 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
       <div className="mx-auto grid max-w-(--container-content) items-start gap-6 px-4 py-8 md:px-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         <aside
           aria-label="Filter för län och kommun"
-          className="rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
+          className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
         >
           <h2 className="text-lg">Filtrera sidan</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
             Dina val gäller alla figurer. Kommunjämförelsen visar alltid länets 14 kommuner.
           </p>
-          {renderFilters(true, true)}
+          {renderFilters(true)}
           <button
             type="button"
             className="mt-6 text-sm text-brand-dark underline underline-offset-4"
@@ -377,7 +367,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             Återställ urval
           </button>
         </aside>
-        <div className="min-w-0 space-y-10 md:space-y-14">
+        <div className="min-w-0 space-y-8 md:space-y-12">
           <div aria-live="polite" className="rounded-xl border border-border bg-surface p-5">
             <h2 className="text-xl">{chosenName}</h2>
             <p className="mt-2 text-base leading-relaxed">
@@ -397,7 +387,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             exportReady={!queryStatus && !!row}
             fullscreenFilters={
               <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
-                {renderFilters(false, true)}
+                {renderFilters(true)}
               </div>
             }
             intro="Jämför olika vägar in i och ut ur gruppen. Figurerna visar förändringar mellan två år, inte övergångar mellan enskilda utbildningsprogram."
@@ -433,7 +423,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             {queryStatus ?? (
               <>
                 <div
-                  className="mb-5 flex flex-wrap gap-2"
+                  className="kan-choices"
                   role="group"
                   aria-label="Välj mått i historiken"
                 >
@@ -445,7 +435,6 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
                       key={value}
                       type="button"
                       aria-pressed={series === value}
-                      className={`rounded-md border px-4 py-2 text-sm ${series === value ? "border-brand bg-brand-light" : "border-border"}`}
                       onClick={() => setSeries(value as typeof series)}
                     >
                       {label}
@@ -468,8 +457,8 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
                       margin={{ left: 10, right: 20, top: 15, bottom: 20 }}
                     >
                       <CartesianGrid vertical={false} stroke="#e3e7df" />
-                      <XAxis dataKey="period" tick={{ fontSize: 14 }} interval="preserveStartEnd" />
-                      <YAxis
+                      <XAxis tickMargin={10} dataKey="period" tick={{ fontSize: 14 }} interval="preserveStartEnd" />
+                      <YAxis tickMargin={10}
                         domain={[axis.minimum, axis.maximum]}
                         ticks={axis.ticks}
                         interval={0}
@@ -513,13 +502,13 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             exportReady={comparison.isSuccess && visibleRows.length > 0}
             fullscreenFilters={
               <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
-                {renderFilters(false, true)}
+                {renderFilters(true)}
               </div>
             }
             intro="Jämför antalet personer i samma utbildningsgrupp och årsintervall. Större kommuner har ofta fler personer – jämförelsen visar antal, inte andelar eller kompetensbrist."
           >
             {comparison.isPending ? (
-              <p role="status">Hämtar kommunjämförelse…</p>
+              <p role="status" className="kan-loading">Hämtar kommunjämförelse…</p>
             ) : comparison.isError ? (
               <p role="alert">
                 Jämförelsen kunde inte hämtas.{" "}
@@ -579,7 +568,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
               </>
             )}
           </Figure>
-          <section className="rounded-xl border border-border bg-surface p-5 md:p-7">
+          <section className="rounded-xl border border-border bg-surface p-4 md:p-6">
             <h2 className="text-xl">Se värdena och läs om statistiken</h2>
             <div className="mt-5 flex flex-wrap gap-5">
               <button

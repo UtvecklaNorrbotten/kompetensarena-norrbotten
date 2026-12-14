@@ -74,7 +74,7 @@ function Startsida() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#utforska"
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-5 py-3 text-white transition-colors hover:bg-brand-dark/90 active:bg-brand-dark/80"
+              className="kan-action gap-2 rounded-lg px-6 py-3"
             >
               Utforska verktyget
               <ArrowRight aria-hidden className="size-4" />
