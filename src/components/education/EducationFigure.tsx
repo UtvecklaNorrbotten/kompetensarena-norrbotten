@@ -657,7 +657,7 @@ export function EducationFigure({
                 )
               }
               className="absolute right-0 top-3 inline-flex items-center gap-1 text-sm font-medium text-brand-dark hover:underline"
-              aria-label={`Ladda ned tabelldata som CSV: ${indicator.title}`}
+              aria-label={`Ladda ned CSV för ${indicator.title}`}
             >
               <Download className="size-4" aria-hidden />
               <span className="hidden sm:inline">Ladda ned </span>CSV

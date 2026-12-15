@@ -357,15 +357,13 @@ main :where(.kan-filters) label { display: block; }
   main .kan-filters select { min-width: 0; }
   main :where(.kan-table td) { white-space: normal; }
 }
-@media (max-width: 48rem) {
+@media (max-width: 80rem) {
   .recharts-wrapper .recharts-tooltip-wrapper {
     max-width: 100%;
     white-space: normal !important;
     overflow-wrap: anywhere;
   }
   .recharts-wrapper .recharts-default-tooltip { white-space: normal !important; }
-}
-@media (max-width: 48rem) {
   /* Förankra faktarutan i diagrammet även när kategorinamnet är långt. */
   .recharts-wrapper .recharts-tooltip-wrapper {
     left: 0 !important;

@@ -367,7 +367,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             Återställ urval
           </button>
         </aside>
-        <div className="min-w-0 space-y-8 md:space-y-12">
+        <div className="grid min-w-0 grid-cols-1 gap-8 md:gap-12">
           <div aria-live="polite" className="rounded-xl border border-border bg-surface p-4">
             <h2 className="text-xl">{chosenName}</h2>
             <p className="mt-2 text-base leading-relaxed">
