@@ -50,8 +50,8 @@ export function SiteSearch() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm hover:bg-brand-light" aria-label="Sök Ctrl K" aria-keyshortcuts="Control+k Meta+k">
-        <Search aria-hidden className="size-4" /><span className="hidden sm:inline">Sök</span><kbd className="hidden rounded bg-neutral-surface px-1 text-xs lg:inline">Ctrl K</kbd>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm hover:bg-brand-light" aria-keyshortcuts="Control+k Meta+k">
+        <Search aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Sök</span><kbd aria-hidden="true" className="hidden rounded bg-neutral-surface px-1 text-xs lg:inline">Ctrl K</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10vh]">

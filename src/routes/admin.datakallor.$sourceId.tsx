@@ -37,6 +37,7 @@ function Page() {
   const { sourceId } = Route.useParams();
   return (
     <Section className="py-8 md:py-10">
+      <h1 className="sr-only">Datakälla och körhistorik</h1>
       <Link to="/admin/datakallor" className="text-sm text-brand-dark underline underline-offset-2">
         ← Alla datakällor
       </Link>
@@ -84,7 +85,7 @@ function SourceDetail({ s }: { s: SourceView }) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-[2rem] leading-tight md:text-[2.5rem]">{s.name}</h1>
+        <h2 className="text-[2rem] leading-tight md:text-[2.5rem]">{s.name}</h2>
         <StatusBadge status={s.status} />
       </div>
 

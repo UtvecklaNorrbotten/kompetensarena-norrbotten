@@ -656,14 +656,14 @@ export function EducationFigure({
                   `${filename}${detail ? "-" + detailSelection.year + "-" + detailTerm : ""}.csv`,
                 )
               }
-              className="absolute right-0 top-3 inline-flex items-center gap-1 text-sm font-medium text-brand-dark hover:underline"
+              className="inline-flex min-h-11 min-w-11 items-center gap-2 text-sm font-medium text-brand-dark hover:underline"
               aria-label={`Ladda ned CSV för ${indicator.title}`}
             >
               <Download className="size-4" aria-hidden />
               <span className="hidden sm:inline">Ladda ned </span>CSV
             </button>
             <details>
-              <summary className="cursor-pointer pr-36 text-sm font-medium text-brand-dark">
+              <summary className="cursor-pointer py-3 text-sm font-medium text-brand-dark">
                 Visa värden som tabell
               </summary>
               <div className="mt-3 max-h-80 overflow-auto">
