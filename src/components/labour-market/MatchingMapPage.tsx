@@ -64,7 +64,7 @@ export function MatchingMapPage() {
   };
   return (
     <>
-      <Section tone="light" className="py-12 md:py-16">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad · Matchning"
           title="Vilka utbildningar och yrken matchar?"
@@ -112,7 +112,7 @@ export function MatchingMapPage() {
               delar av gruppen.
             </p>
           )}
-          <section className="rounded-xl border border-border bg-surface p-5 md:p-7">
+          <section className="rounded-xl border border-border bg-surface p-4 md:p-6">
             <h2 className="text-2xl">
               {direction === "education"
                 ? "Vilka yrken arbetar de utbildade i? (data för hela Sverige)"
@@ -135,7 +135,7 @@ export function MatchingMapPage() {
               ))}
             </div>
             {query.isPending ? (
-              <p role="status">Läser matchningskartan…</p>
+              <p role="status" className="kan-loading">Läser matchningskartan…</p>
             ) : query.isError ? (
               <p role="alert">
                 Matchningskartan kunde inte läsas.{" "}

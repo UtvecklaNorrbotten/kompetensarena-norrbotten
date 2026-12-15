@@ -33,7 +33,7 @@ export const Route = createFileRoute("/admin/datakallor/")({
 function Page() {
   return (
     <>
-      <Section tone="light" className="py-10 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Admin"
           title="Datakällor"
@@ -55,17 +55,17 @@ function Overview() {
     queryKey: ["admin", "data-sources"],
     queryFn: () => fetchOverview({ data: { runsPerSource: 1 } }),
   });
-  if (q.isPending) return <p className="text-ink-muted">Hämtar…</p>;
+  if (q.isPending) return <p role="status" className="kan-loading">Hämtar datakällor…</p>;
   if (q.isError) return <Notice title="Fel">{errorText(q.error)}</Notice>;
   if (q.data.length === 0) return <Notice title="Inga datakällor">Inga datakällor är registrerade.</Notice>;
 
   return (
-    <div className="overflow-x-auto rounded-md border border-border">
-      <table className="w-full min-w-[960px] text-sm">
+    <div className="overflow-x-auto rounded-md border border-border" role="region" aria-label="Datakällor" tabIndex={0}>
+      <table className="kan-table w-full min-w-[960px] text-sm">
         <thead className="bg-neutral-surface text-left">
           <tr>
             {["Datakälla", "Status", "Senaste lyckade import", "Senaste körning", "Period", "Observationer", "Aktiv batch", "Senaste fel"].map((h) => (
-              <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
+              <th data-number={h === "Observationer" ? "" : undefined} key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
             ))}
           </tr>
         </thead>
@@ -79,7 +79,7 @@ function Overview() {
                   <Link
                     to="/admin/datakallor/$sourceId"
                     params={{ sourceId: s.id }}
-                    className="font-semibold text-brand-dark underline-offset-2 hover:underline"
+                    className="font-semibold text-brand-dark underline underline-offset-2"
                   >
                     {s.name}
                   </Link>

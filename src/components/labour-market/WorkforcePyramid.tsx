@@ -118,7 +118,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
                 accessibilityLayer
               >
                 <CartesianGrid horizontal={false} stroke="var(--border)" />
-                <XAxis
+                <XAxis tickMargin={10}
                   type="number"
                   domain={[-axis.maximum, axis.maximum]}
                   ticks={[
@@ -130,7 +130,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
                   ]}
                   tickFormatter={(v) => employmentNumber(Math.abs(v))}
                 />
-                <YAxis type="category" dataKey="label" width={77} tick={{ fontSize: 12 }} />
+                <YAxis tickMargin={10} type="category" dataKey="label" width={77} tick={{ fontSize: 12 }} />
                 <Tooltip
                   wrapperStyle={{ maxWidth: "80vw" }}
                   formatter={(v: number, label: string) => [

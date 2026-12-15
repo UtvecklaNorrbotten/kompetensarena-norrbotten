@@ -21,7 +21,7 @@ export const Route = createFileRoute("/byt-losenord")({
 });
 
 const btn =
-  "inline-flex w-full items-center justify-center rounded-md border px-4 py-2.5 font-semibold transition-colors focus-visible:outline-2 disabled:opacity-60";
+  "inline-flex w-full items-center justify-center rounded-md border px-4 py-2.5 font-normal transition-colors focus-visible:outline-2 disabled:opacity-60";
 
 function ChangePasswordPage() {
   const navigate = useNavigate();
@@ -85,7 +85,7 @@ function ChangePasswordPage() {
                 onChange={(e) => setConfirm(e.target.value)}
                 className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 font-normal" />
             </label>
-            <button type="submit" disabled={busy} className={`${btn} border-brand-dark bg-brand-dark text-primary-foreground hover:opacity-90`}>
+            <button type="submit" disabled={busy} className={`${btn} kan-action border-brand-dark`}>
               {busy ? "Sparar…" : "Byt lösenord"}
             </button>
           </form>

@@ -37,7 +37,7 @@ function Page() {
   const { sourceId } = Route.useParams();
   return (
     <Section className="py-8 md:py-10">
-      <Link to="/admin/datakallor" className="text-sm text-brand-dark underline-offset-2 hover:underline">
+      <Link to="/admin/datakallor" className="text-sm text-brand-dark underline underline-offset-2">
         ← Alla datakällor
       </Link>
       <div className="mt-4">
@@ -55,7 +55,7 @@ function Detail({ sourceId }: { sourceId: string }) {
     queryKey: ["admin", "data-sources", sourceId],
     queryFn: () => fetchOverview({ data: { sourceId, runsPerSource: RUN_LIMIT } }),
   });
-  if (q.isPending) return <p className="text-ink-muted">Hämtar…</p>;
+  if (q.isPending) return <p role="status" className="kan-loading">Hämtar körningar…</p>;
   if (q.isError) return <Notice title="Fel">{errorText(q.error)}</Notice>;
   const s = q.data[0];
   if (!s) return <Notice title="Hittades inte">Datakällan {sourceId} finns inte.</Notice>;
@@ -117,12 +117,12 @@ function SourceDetail({ s }: { s: SourceView }) {
         {s.runs.length === 0 ? (
           <Notice title="Inga körningar">Inga körningar är loggade för den här datakällan.</Notice>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full min-w-[960px] text-sm">
+          <div className="overflow-x-auto rounded-md border border-border" role="region" aria-label="Körningar" tabIndex={0}>
+            <table className="kan-table w-full min-w-[960px] text-sm">
               <thead className="bg-neutral-surface text-left">
                 <tr>
                   {["Start", "Slut", "Tid", "Resultat", "Indikator", "Period", "Observationer", "Batch", "Fel / detaljer"].map((h) => (
-                    <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
+                    <th data-number={h === "Observationer" ? "" : undefined} key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>

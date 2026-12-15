@@ -1,3 +1,4 @@
+import { GeographyFilter } from "@/components/geography/GeographyFilter";
 import { Select, Figure } from "./WorkforceControls";
 import { EducationBackground } from "./WorkforceEducation";
 import { useState } from "react";
@@ -16,7 +17,6 @@ import {
 import { employmentNumber } from "@/lib/employment";
 import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { MunicipalityMap } from "@/components/geography/MunicipalityMap";
 import { EmploymentChart } from "./EmploymentCharts";
 import { WorkforcePyramid } from "./WorkforcePyramid";
 const catalog = snapshot as WorkforceCatalog;
@@ -145,7 +145,7 @@ export function WorkforcePage() {
   const chartProps = { unit, filename: "arbetskraft", source };
   return (
     <div className="font-normal">
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Arbetsmarknad · Arbetskraft"
           title="Hur ser arbetskraften ut?"
@@ -172,7 +172,7 @@ export function WorkforcePage() {
       <Section className="py-9 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside
-            className="rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -193,26 +193,7 @@ export function WorkforcePage() {
                 </option>
               ))}
             </Select>
-            <Select label="Geografi" value={geo} onChange={changeGeo}>
-              {["Riket", "Län", "Kommuner"].map((label, i) => (
-                <optgroup key={label} label={label}>
-                  {Object.entries(catalog.geographies)
-                    .filter(([g]) =>
-                      i === 0
-                        ? g === "00"
-                        : i === 1
-                          ? g.length === 2 && g !== "00"
-                          : g.length === 4,
-                    )
-                    .sort((a, b) => a[1].localeCompare(b[1], "sv"))
-                    .map(([g, l]) => (
-                      <option key={g} value={g}>
-                        {l}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </Select>
+            <GeographyFilter regions={catalog.geographies} value={geo} onChange={changeGeo} />
             <Select label="Kön" value={sex} onChange={setSex}>
               {info.sexes.map((s) => (
                 <option key={s} value={s}>
@@ -276,9 +257,8 @@ export function WorkforcePage() {
                 </option>
               ))}
             </Select>
-            <MunicipalityMap geo={geo} onGeo={changeGeo} />
           </aside>
-          <div className="min-w-0 space-y-10 md:space-y-14">
+          <div className="min-w-0 space-y-8 md:space-y-12">
             {!localAvailable && (
               <p role="status" className="rounded-xl border border-border bg-surface p-5">
                 Det valda underlaget saknar uppgifter för {catalog.geographies[geo]}. Här visas{" "}
@@ -299,7 +279,7 @@ export function WorkforcePage() {
                 </button>
               </p>
             ) : query.isPending ? (
-              <p role="status">Hämtar arbetskraftsstatistik…</p>
+              <p role="status" className="kan-loading">Hämtar arbetskraftsstatistik…</p>
             ) : (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -446,9 +426,7 @@ export function WorkforcePage() {
                 <option value="lan">Alla län</option>
               </Select>
               {comparison.isPending ? (
-                <p role="status" className="mt-6">
-                  Hämtar jämförelse…
-                </p>
+                <p role="status" className="kan-loading">Hämtar jämförelse…</p>
               ) : comparison.isError ? (
                 <p role="alert" className="mt-6">
                   Jämförelsen kunde inte läsas.{" "}

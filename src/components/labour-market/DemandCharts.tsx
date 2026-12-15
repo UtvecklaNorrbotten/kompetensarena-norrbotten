@@ -84,8 +84,8 @@ export function DemandTimeChart({
               accessibilityLayer
             >
               <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
-              <XAxis dataKey="period" minTickGap={45} tick={{ fontSize: 12 }} />
-              <YAxis
+              <XAxis tickMargin={10} dataKey="period" minTickGap={45} tick={{ fontSize: 12 }} />
+              <YAxis tickMargin={10}
                 domain={[0, axis.maximum]}
                 ticks={axis.ticks.filter((v) => v >= 0)}
                 width={72}

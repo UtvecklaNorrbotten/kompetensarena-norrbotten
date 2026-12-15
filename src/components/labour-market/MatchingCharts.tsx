@@ -135,8 +135,8 @@ export function MatchingHistory({
               accessibilityLayer
             >
               <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
-              <XAxis dataKey="label" />
-              <YAxis
+              <XAxis tickMargin={10} dataKey="label" />
+              <YAxis tickMargin={10}
                 domain={[axis.minimum, axis.maximum]}
                 ticks={axis.ticks}
                 width={65}
@@ -209,13 +209,13 @@ export function MatchingRanking({
               accessibilityLayer
             >
               <CartesianGrid horizontal={false} stroke="var(--border)" />
-              <XAxis
+              <XAxis tickMargin={10}
                 type="number"
                 domain={[0, axis.maximum]}
                 ticks={axis.ticks.filter((v) => v >= 0)}
                 tickFormatter={(v) => matchingNumber(v, 0)}
               />
-              <YAxis
+              <YAxis tickMargin={10}
                 type="category"
                 dataKey="label"
                 width={190}

@@ -103,7 +103,7 @@ export function EducationPage({ initialSection = "" }: { initialSection?: string
 
   return (
     <div className="font-normal">
-      <Section tone="light" className="py-9 md:py-12">
+      <Section tone="light" className="py-8 md:py-12">
         <PageHeader
           eyebrow="Utbildning · UKÄ"
           title="Från utbildning till arbetsliv"

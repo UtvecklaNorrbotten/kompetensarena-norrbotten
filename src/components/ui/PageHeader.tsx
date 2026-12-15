@@ -12,8 +12,8 @@ export function PageHeader({ eyebrow, title, intro }: PageHeaderProps) {
           {eyebrow}
         </p>
       )}
-      <h1 className="text-balance text-4xl leading-tight md:text-5xl">{title}</h1>
-      {intro && <p className="mt-5 text-lg leading-relaxed text-ink">{intro}</p>}
+      <h1 className="text-balance text-[2rem] leading-tight md:text-[2.5rem]">{title}</h1>
+      {intro && <p className="mt-4 text-lg md:text-xl leading-relaxed text-ink">{intro}</p>}
     </div>
   );
 }
