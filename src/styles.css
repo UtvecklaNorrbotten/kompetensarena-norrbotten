@@ -113,6 +113,7 @@
   --chart-1: #487629;
   --chart-2: #92cc6b;
   --chart-3: #f5c55c;
+  --chart-comparison: #965500;
   --chart-4: #5a5f57;
   --chart-5: #b7d9a0;
   --chart-total: #a8ada4;
@@ -322,4 +323,55 @@ select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidd
 }
 @media (forced-colors: active) {
   .kan-choices button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -5px; }
+}
+
+
+/* Innehåll ska kunna krympa i grid även med långa kommun- och utbildningsnamn. */
+main :where(.grid > *, .flex > *, label, fieldset, aside, section) { min-width: 0; }
+main :where(h1,h2,h3,h4,p,dt,dd,summary,th,td,label,button,a) { overflow-wrap: anywhere; }
+main :where(select) { text-overflow: ellipsis; }
+main :where(aside, section) { scroll-margin-top: 6rem; }
+main :where(a, button, summary, select, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+main :where(.kan-filters) label { display: block; }
+.kan-filters > * + * { margin-top: 1rem; }
+.kan-table :is(td, th) { padding: .5rem 1rem; }
+.kan-table tr:focus-within { background: var(--brand-light); }
+.kan-table summary { padding-block: .5rem; }
+.kan-table pre { max-width: 100%; overflow-wrap: anywhere; }
+.kan-loading::after {
+  height: 8rem;
+  background: linear-gradient(var(--neutral-surface) 0 0) 0 0 / 55% 1rem no-repeat,
+    linear-gradient(var(--neutral-surface) 0 0) 0 2rem / 100% 4rem no-repeat,
+    linear-gradient(var(--neutral-surface) 0 0) 0 7rem / 75% 1rem no-repeat;
+}
+@media (max-width: 40rem) {
+  main :where(.kan-filters, .visualization-content) { max-width: 100%; }
+  main .visualization-content { padding-inline: .5rem; }
+  main :where(.flex-wrap) { row-gap: .5rem; }
+  main .kan-choices { max-width: min(100%, 26rem); }
+  main .kan-choices button { min-width: 0; }
+  main .kan-filters { padding: 1rem; }
+  main .kan-filters select { min-width: 0; }
+  main :where(.kan-table td) { white-space: normal; }
+}
+@media (max-width: 48rem) {
+  .recharts-wrapper .recharts-tooltip-wrapper {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .recharts-wrapper .recharts-default-tooltip { white-space: normal !important; }
+}
+@media (max-width: 48rem) {
+  /* Förankra faktarutan i diagrammet även när kategorinamnet är långt. */
+  .recharts-wrapper .recharts-tooltip-wrapper {
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+    width: fit-content;
+    top: 0 !important;
+  }
 }

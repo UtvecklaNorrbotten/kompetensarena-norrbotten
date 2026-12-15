@@ -111,7 +111,8 @@ export function DemandTimeChart({
                 hide={!compare}
                 dataKey="other"
                 name={comparisonName}
-                stroke="var(--chart-3)"
+                stroke="var(--chart-comparison)"
+                strokeDasharray="8 4"
                 strokeWidth={2.5}
                 dot={false}
                 connectNulls={false}
@@ -123,7 +124,7 @@ export function DemandTimeChart({
       ) : (
         <p className="py-12 text-ink-muted">Uppgifter saknas för urvalet.</p>
       )}
-      <div className="mt-4 flex flex-wrap justify-center gap-5 text-sm">
+      <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm">
         <span className="inline-flex items-center gap-2">
           <span className="h-1 w-5 bg-[var(--chart-1)]" />
           {name}
@@ -139,7 +140,7 @@ export function DemandTimeChart({
           </button>
         )}
       </div>
-      <div className="mt-5 flex justify-center gap-6 border-t border-border pt-4 text-sm text-brand-dark">
+      <div className="mt-4 flex justify-center gap-6 border-t border-border pt-4 text-sm text-brand-dark">
         <button
           type="button"
           className="underline underline-offset-4"
@@ -214,7 +215,7 @@ export function DemandRanking({
   return (
     <>
       {allowChange && (
-        <label className="mb-5 block text-sm">
+        <label className="mb-4 block text-sm">
           Rangordna efter
           <select
             className="ml-3 rounded-md border border-border bg-surface p-2"
@@ -262,7 +263,7 @@ export function DemandRanking({
           </div>
         ))}
       </div>
-      {!shown.length && <p className="py-6 text-ink-muted">Inga jämförbara värden för urvalet.</p>}
+      {!shown.length && <p className="py-6 text-ink-muted">Inga jämförbara värden för urvalet. Prova en annan period eller geografi.</p>}
       <p className="mt-4 text-xs text-ink-muted">
         Stapellängd: 0–{demandNumber(maximum)} {order !== "value" ? "i absolut förändring" : unit}.{" "}
         {missing.length > 0 ? `${missing.length} kategorier saknar jämförbara värden.` : ""}

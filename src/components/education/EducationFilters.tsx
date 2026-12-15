@@ -31,14 +31,14 @@ export function EducationFilters({
       className={
         compact
           ? "max-w-2xl p-3"
-          : "kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
+          : "kan-filters rounded-xl border border-border bg-surface p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
       }
     >
       <h2 className="text-lg">Filtrera sidan</h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">
         Välj lärosäte för hela sidan. Övriga urval gäller de mått som har uppdelningen.
       </p>
-      <label className="mt-5 block text-sm font-medium">
+      <label className="mt-4 block text-sm font-medium">
         Lärosäte
         <select
           value={university}
@@ -51,7 +51,7 @@ export function EducationFilters({
           ))}
         </select>
       </label>
-      <details className="mt-5" open={Object.values(filters.dimensions).some(Boolean)}>
+      <details className="mt-4" open={Object.values(filters.dimensions).some(Boolean)}>
         <summary className="cursor-pointer text-sm font-semibold text-brand-dark">
           Fler filter
         </summary>

@@ -12,7 +12,7 @@ export function Select({
 }) {
   const id = useId();
   return (
-    <div className="mt-5 min-w-0">
+    <div className="mt-4 min-w-0">
       <label htmlFor={id} className="block text-sm font-semibold">
         {label}
       </label>
@@ -43,7 +43,7 @@ export function Figure({
   return (
     <section
       id={id}
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-8"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
     >
       <h2 className="text-2xl md:text-3xl">{title}</h2>
       <p className="mb-6 mt-3 leading-relaxed text-ink-muted">{intro}</p>

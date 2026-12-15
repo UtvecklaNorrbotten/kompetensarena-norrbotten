@@ -121,7 +121,8 @@ export function UnemploymentChart({
                 name={comparisonName}
                 type="linear"
                 dataKey="country"
-                stroke="var(--chart-3)"
+                stroke="var(--chart-comparison)"
+                strokeDasharray="8 4"
                 strokeWidth={2.5}
                 dot={false}
                 connectNulls={false}
@@ -131,7 +132,7 @@ export function UnemploymentChart({
           </ResponsiveContainer>
         </div>
       )}
-      <div className="mt-4 flex flex-wrap justify-center gap-5 text-sm">
+      <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="h-1 w-5 bg-[var(--chart-1)]" />
           {name}
@@ -143,12 +144,12 @@ export function UnemploymentChart({
             aria-pressed={showComparison}
             onClick={() => setShowComparison(!showComparison)}
           >
-            <span aria-hidden="true" className="h-1 w-5 bg-[var(--chart-3)]" />
+            <span aria-hidden="true" className="h-1 w-5 bg-[var(--chart-comparison)]" />
             {showComparison ? "Dölj" : "Visa"} {comparisonName.toLowerCase()}
           </button>
         )}
       </div>
-      <div className="mt-4 flex flex-wrap justify-center gap-5 border-t border-border pt-4 text-sm text-brand-dark">
+      <div className="mt-4 flex flex-wrap justify-center gap-4 border-t border-border pt-4 text-sm text-brand-dark">
         <button
           type="button"
           className="underline underline-offset-4"
@@ -206,7 +207,7 @@ export function UnemploymentChart({
     filters: { ...exportMetadata.filters, Jämförelse: compare ? comparisonName : "Ingen" },
     legend: [
       { label: name, color: "var(--chart-1)" },
-      ...(compare ? [{ label: comparisonName, color: "var(--chart-3)" }] : []),
+      ...(compare ? [{ label: comparisonName, color: "var(--chart-comparison)" }] : []),
     ],
     columns: ["Månad", "Geografikod", "Geografi", "Värde", "Status"],
     rows: rows.flatMap((r) => [
@@ -218,7 +219,7 @@ export function UnemploymentChart({
   };
   return (
     <Visualization
-      className="pt-10 [dialog[open]_&]:px-5"
+      className="pt-10 [dialog[open]_&]:px-4"
       data={exportData}
       exportReady={values.length > 0}
       fullscreenFilters={fullscreenFilters}

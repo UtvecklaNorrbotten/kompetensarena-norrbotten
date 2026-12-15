@@ -270,7 +270,7 @@ export function AreasSidebar({ mobileOpen, onMobileClose }: Props) {
           );
         })}
       </ul>
-      <div className="mt-5 shrink-0 border-t border-border px-2 pt-3">
+      <div className="mt-4 shrink-0 border-t border-border px-2 pt-3">
         <p
           aria-hidden={!expanded && !mobile}
           className={`h-6 whitespace-nowrap px-2 pb-2 text-xs font-semibold uppercase text-ink-muted ${expanded || mobile ? "" : "invisible"}`}

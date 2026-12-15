@@ -36,11 +36,11 @@ export function EducationBackground({ geo }: { geo: string }) {
       source={source}
     >
       {geo !== effectiveGeo && (
-        <p className="mb-5 text-sm text-ink-muted">
+        <p className="mb-4 text-sm text-ink-muted">
           Detta underlag saknar kommunuppgifter. Här visas {catalog.geographies[effectiveGeo]}.
         </p>
       )}
-      <div className="mb-6 grid gap-x-5 sm:grid-cols-3">
+      <div className="mb-6 grid gap-x-4 sm:grid-cols-3">
         <Select label="Utbildningsindelning" value={group} onChange={setGroup}>
           <option value="inriktning">Inriktning</option>
           <option value="niva">Nivå</option>
@@ -58,7 +58,7 @@ export function EducationBackground({ geo }: { geo: string }) {
         </Select>
       </div>
       {query.isPending ? (
-        <p role="status">Hämtar arbetskraft efter utbildning…</p>
+        <p role="status" className="kan-loading">Hämtar arbetskraft efter utbildning…</p>
       ) : query.isError ? (
         <p role="alert">
           Utbildningsuppgifterna kunde inte läsas.{" "}
@@ -81,7 +81,7 @@ export function EducationBackground({ geo }: { geo: string }) {
           {all ? "Visa de 15 största" : "Visa alla utbildningsgrupper"}
         </button>
       )}
-      <p className="mt-5 text-sm text-ink-muted">
+      <p className="mt-4 text-sm text-ink-muted">
         RMI:s arbetskraftsmått har en annan arbetslöshetsdefinition än BAS. Uppgifterna beskriver
         boende i området; U4 beskriver i stället arbetsplatsens län. Utbildningsgrupp, nivå och
         inriktning visas separat. Serien har källbyte 2022. Välj RMI U1b i underlagsfiltret för att

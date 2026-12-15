@@ -74,7 +74,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
   return (
     <section
       id="alder"
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-8"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
     >
       <h2 className="text-2xl md:text-3xl">Hur gammal är arbetskraften?</h2>
       <p className="mb-6 mt-3 text-ink-muted">
@@ -94,7 +94,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
         </select>
       </label>
       {query.isPending ? (
-        <p role="status">Hämtar åldersstruktur…</p>
+        <p role="status" className="kan-loading">Hämtar åldersstruktur…</p>
       ) : query.isError ? (
         <p role="alert">
           Åldersuppgifterna kunde inte läsas.{" "}
@@ -156,7 +156,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-5 flex justify-center gap-5 text-sm">
+          <div className="mt-4 flex justify-center gap-4 text-sm">
             <button className="underline" aria-expanded={table} onClick={() => setTable(!table)}>
               {table ? "Dölj" : "Visa"} datatabell
             </button>
@@ -165,7 +165,7 @@ export function WorkforcePyramid({ geo }: { geo: string }) {
             </button>
           </div>
           {table && (
-            <div className="mt-5 overflow-auto">
+            <div className="mt-4 overflow-auto">
               <table className="w-full text-sm">
                 <caption className="pb-3 text-left">
                   {catalog.geographies[geo]} · {period} · personer

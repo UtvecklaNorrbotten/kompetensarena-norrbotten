@@ -53,7 +53,7 @@ export function MatchingTable({
   }
   return (
     <div className="mt-6 border-t border-border pt-4">
-      <div className="flex flex-wrap gap-5">
+      <div className="flex flex-wrap gap-4">
         <button
           type="button"
           className="underline"
@@ -118,7 +118,7 @@ export function MatchingHistory({
   );
   return (
     <>
-      <label className="mb-5 flex items-center gap-2">
+      <label className="mb-4 flex items-center gap-2">
         <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />{" "}
         Jämför med riket
       </label>
@@ -158,7 +158,8 @@ export function MatchingHistory({
                 hide={!compare}
                 dataKey="comparison"
                 name="Riket"
-                stroke="var(--chart-3)"
+                stroke="var(--chart-comparison)"
+                strokeDasharray="8 4"
                 strokeWidth={3}
                 dot={false}
                 connectNulls={false}
@@ -168,7 +169,7 @@ export function MatchingHistory({
           </ResponsiveContainer>
         </div>
       ) : (
-        <p>Uppgift saknas för valt urval.</p>
+        <p>Uppgift saknas för detta urval. Prova ett annat år eller en annan utbildning.</p>
       )}
       <MatchingTable rows={rows} unit={unit} name={name} />
     </>
@@ -234,7 +235,7 @@ export function MatchingRanking({
           </ResponsiveContainer>
         </div>
       ) : (
-        <p>Uppgift saknas för valt urval.</p>
+        <p>Uppgift saknas för detta urval. Prova ett annat år eller en annan utbildning.</p>
       )}
       {onSelect && (
         <div className="mt-4 flex max-h-44 flex-wrap gap-2 overflow-auto">

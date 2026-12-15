@@ -64,14 +64,16 @@ export function EmploymentChart({
         other,
         "Enhet",
         "SCB-status",
+        "SCB-status för jämförelsen",
         ...(source ? ["Källa och urval"] : []),
       ],
       ...rows.map((r) => [
         r.label,
-        r.value == null ? "Uppgift saknas" : employmentNumber(r.value, "", decimals),
-        r.other == null ? "Uppgift saknas" : employmentNumber(r.other, r.otherStatus, decimals),
+        employmentNumber(r.value, r.status, decimals),
+        employmentNumber(r.other, r.otherStatus, decimals),
         unit,
         r.status ?? "",
+        r.otherStatus ?? "",
         ...(source ? [source] : []),
       ]),
     ]
@@ -169,7 +171,8 @@ export function EmploymentChart({
                       key={`o-${s}`}
                       dataKey={`o${i}`}
                       name={other}
-                      stroke="var(--chart-3)"
+                      stroke="var(--chart-comparison)"
+                      strokeDasharray="8 4"
                       strokeWidth={2.5}
                       dot={rows.length <= 12 ? { r: 3 } : false}
                       connectNulls={false}
@@ -196,7 +199,7 @@ export function EmploymentChart({
       ) : (
         <p className="py-10 text-ink-muted">Det finns inga jämförbara uppgifter för urvalet.</p>
       )}
-      <div className="mt-5 flex flex-wrap justify-center gap-5 text-sm text-brand-dark">
+      <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm text-brand-dark">
         {hasOther && (
           <button
             type="button"
@@ -220,7 +223,7 @@ export function EmploymentChart({
         </button>
       </div>
       {table && (
-        <div className="mt-5 max-h-96 overflow-auto">
+        <div className="mt-4 max-h-96 overflow-auto">
           <table className="w-full text-sm">
             <caption className="text-left pb-3">
               {name} ({unit})

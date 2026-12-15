@@ -71,7 +71,7 @@ function Startsida() {
             Verktyget ger kommuner, arbetsgivare och utbildningsaktörer underlag för att planera,
             prioritera och arbeta tillsammans med kompetensförsörjningen.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#utforska"
               className="kan-action gap-2 rounded-lg px-6 py-3"
@@ -81,7 +81,7 @@ function Startsida() {
             </a>
             <Link
               to="/om"
-              className="inline-flex items-center gap-2 rounded-lg border border-brand-dark px-5 py-3 text-brand-dark transition-colors hover:bg-surface"
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-dark px-4 py-3 text-brand-dark transition-colors hover:bg-surface"
             >
               Om Kompetensarena
             </Link>
@@ -96,7 +96,7 @@ function Startsida() {
               Kartläggning hösten 2025
             </p>
             <h2 className="text-3xl">Så kartlades behoven</h2>
-            <p className="mt-5 leading-relaxed text-ink">
+            <p className="mt-4 leading-relaxed text-ink">
               Under hösten 2025 samlades svar in från flera hundra arbetsgivare i Norrbotten. Både
               näringslivet och offentlig sektor bidrog med uppgifter om behov av rekrytering och
               kompetensutveckling.
@@ -108,7 +108,7 @@ function Startsida() {
           </div>
           <div className="border-t border-border pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0">
             <h3 className="text-2xl">Ett underlag för fortsatt arbete</h3>
-            <p className="mt-5 leading-relaxed text-ink">
+            <p className="mt-4 leading-relaxed text-ink">
               Kartläggningen är en utgångspunkt för ett långsiktigt arbetssätt. Ambitionen är att
               återkommande insamling och aktiv användning av underlaget ska göra det lättare att
               upptäcka förändringar och planera insatser.
@@ -127,7 +127,7 @@ function Startsida() {
           Arbetsgivarna beskrev stora behov av både rekrytering och kompetensutveckling. Siffrorna
           nedan är ungefärliga och beskriver identifierade behov vid kartläggningen hösten 2025.
         </p>
-        <ul className="mt-9 grid gap-5 md:grid-cols-3">
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {results.map((result) => (
             <li
               key={result.value}
@@ -137,16 +137,16 @@ function Startsida() {
               <p className="mt-1 font-heading text-5xl font-semibold tabular-nums text-brand-dark">
                 {result.value}
               </p>
-              <h3 className="mt-5 text-xl">{result.title}</h3>
+              <h3 className="mt-4 text-xl">{result.title}</h3>
               <p className="mt-3 leading-relaxed text-ink">{result.text}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-7 max-w-(--container-prose) leading-relaxed text-ink">
+        <p className="mt-8 max-w-(--container-prose) leading-relaxed text-ink">
           Behov av stärkt kompetens framkom bland annat inom digitalisering, ledarskap, arbetsmiljö,
           verksamhetsutveckling och omställningsförmåga.
         </p>
-        <p className="mt-5 text-sm leading-relaxed text-ink-muted">
+        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
           Rekryteringsbehovet avser perioden 2026–2027. Källa: Region Norrbotten, publicerad 18 mars 2026.{" "}
           <a
             href={sourceUrl}
@@ -160,13 +160,13 @@ function Startsida() {
 
       <Section tone="dark" width="prose">
         <h2 className="text-3xl text-white">Från kunskap till handling</h2>
-        <p className="mt-5 text-lg leading-relaxed text-white/90">
+        <p className="mt-4 text-lg leading-relaxed text-white">
           Verktyget har använts som underlag för utbildningsplanering, prioritering av
           kompetensinsatser och dialog mellan arbetsgivare, utbildningsaktörer och andra
           samhällsaktörer. Det har också bidragit till analyser och till att synliggöra Norrbottens
           kompetensbehov i nationella sammanhang.
         </p>
-        <p className="mt-5 text-lg leading-relaxed text-white/90">
+        <p className="mt-4 text-lg leading-relaxed text-white">
           Genom att kombinera kartläggningens resultat med statistik om arbetsmarknad, branscher och
           utbildning ger verktyget stöd för det fortsatta arbetet med kompetensförsörjning på lokal
           och regional nivå.
@@ -179,7 +179,7 @@ function Startsida() {
           Välj ett område för att undersöka behoven och deras sammanhang. Innehållet byggs ut
           stegvis och tillgängliga fördjupningar framgår på respektive områdessida.
         </p>
-        <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((area) => (
             <li key={area.slug}>
               <AppLink

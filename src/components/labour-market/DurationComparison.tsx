@@ -97,7 +97,7 @@ export function DurationComparison({
       )}
       {sorted.length > 10 && (
         <button
-          className="mx-auto mt-5 block text-brand-dark underline underline-offset-4"
+          className="mx-auto mt-4 block text-brand-dark underline underline-offset-4"
           onClick={() => setAll((v) => !v)}
         >
           {all ? "Visa de tio högsta" : `Visa alla ${sorted.length}`}

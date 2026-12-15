@@ -169,10 +169,10 @@ export function WorkforcePage() {
           ))}
         </nav>
       </Section>
-      <Section className="py-9 md:py-12">
+      <Section className="py-8 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside
-            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-4 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -260,7 +260,7 @@ export function WorkforcePage() {
           </aside>
           <div className="min-w-0 space-y-8 md:space-y-12">
             {!localAvailable && (
-              <p role="status" className="rounded-xl border border-border bg-surface p-5">
+              <p role="status" className="rounded-xl border border-border bg-surface p-4">
                 Det valda underlaget saknar uppgifter för {catalog.geographies[geo]}. Här visas{" "}
                 {name}. Övriga avsnitt anger sin egen geografi.
               </p>
@@ -283,7 +283,7 @@ export function WorkforcePage() {
             ) : (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="rounded-xl border border-border bg-surface p-4">
                     <p className="text-sm text-ink-muted">
                       {info.measures[measure]} · {period.replace("M", "-")}
                     </p>
@@ -292,7 +292,7 @@ export function WorkforcePage() {
                     </p>
                     <p className="mt-3 text-sm">{reference}</p>
                   </div>
-                  <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="rounded-xl border border-border bg-surface p-4">
                     <p className="text-sm text-ink-muted">
                       Förändring mot samma månad föregående år / föregående år
                     </p>
@@ -322,7 +322,7 @@ export function WorkforcePage() {
                     name={name}
                     {...chartProps}
                   />
-                  <p className="mt-5 text-sm text-ink-muted">
+                  <p className="mt-4 text-sm text-ink-muted">
                     Välj arbetskraftsdeltagande för att jämföra andelen av befolkningen i samma
                     grupp. Månader är inte säsongrensade. Årsmedelvärden och registeruppgifter visas
                     i separata underlag.
@@ -365,7 +365,7 @@ export function WorkforcePage() {
                   {["occupation-year", "retirement-education", "industry-age"].includes(
                     dataset,
                   ) && (
-                    <p className="mt-5 text-sm text-ink-muted">
+                    <p className="mt-4 text-sm text-ink-muted">
                       Åldersstrukturen visar hur många som arbetar i valda åldrar. Den visar inte
                       när de slutar arbeta eller hur många som behöver ersättas. Yrkesstatistiken
                       omfattar anställda; BAS omfattar även företagare. Välj 60–64 år i
@@ -404,7 +404,7 @@ export function WorkforcePage() {
                       source={source}
                       rank
                     />
-                    <p className="mt-5 text-sm text-ink-muted">
+                    <p className="mt-4 text-sm text-ink-muted">
                       Grupperna är inte ett mått på tillgänglig arbetskraft. Den som arbetar och
                       samtidigt studerar kan klassificeras som sysselsatt. BAS arbetslösa skiljer
                       sig från Arbetsförmedlingens inskrivna arbetslösa.
@@ -452,10 +452,10 @@ export function WorkforcePage() {
             </Figure>
             <section
               id="definitioner"
-              className="scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-8"
+              className="scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
             >
               <h2 className="text-2xl">Vad mäter statistiken?</h2>
-              <div className="mt-5 space-y-4 leading-relaxed text-ink-muted">
+              <div className="mt-4 space-y-4 leading-relaxed text-ink-muted">
                 <p>
                   Arbetskraften är sysselsatta och arbetslösa enligt BAS. Arbetskraftsdeltagande är
                   arbetskraftens andel av befolkningen i samma åldersgrupp, kön och geografi.

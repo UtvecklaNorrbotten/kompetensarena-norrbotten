@@ -56,7 +56,7 @@ function Figure({
         {title}
       </h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-muted">{intro}</p>
-      <div className="mt-7">{children}</div>
+      <div className="mt-8">{children}</div>
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
         <a
           href={catalog.source}
@@ -369,10 +369,10 @@ export function UnemploymentPage() {
           storlek.
         </p>
       </Section>
-      <Section className="py-9 md:py-12">
+      <Section className="py-8 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[250px_minmax(0,1fr)]">
           <aside
-            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-4 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -407,7 +407,7 @@ export function UnemploymentPage() {
               {query.isPending ? (
                 <p role="status" className="kan-loading">Hämtar statistik…</p>
               ) : (
-                <div className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
                   {[
                     [
                       "Andel inskrivna arbetslösa",
@@ -439,7 +439,7 @@ export function UnemploymentPage() {
                       "Andel i vald geografi minus rikets andel",
                     ],
                   ].map(([label, v, note], i) => (
-                    <div key={i} className="rounded-xl border border-border bg-surface p-5">
+                    <div key={i} className="rounded-xl border border-border bg-surface p-4">
                       <p className="text-sm text-ink-muted">{label}</p>
                       <p className="mt-3 text-2xl font-semibold text-brand-dark">{v}</p>
                       <p className="mt-3 text-xs leading-relaxed text-ink-muted">{note}</p>
@@ -515,7 +515,7 @@ export function UnemploymentPage() {
               intro={`Jämför samma grupp och månad. Kartan visar andelen i Norrbottens kommuner. Klicka på kartan eller ett ortnamn för att följa utvecklingen där.`}
               period={period}
             >
-              <div className="flex flex-wrap gap-5">
+              <div className="flex flex-wrap gap-4">
                 <label className="text-sm">
                   Jämför
                   <select
@@ -550,7 +550,7 @@ export function UnemploymentPage() {
               {comparison.isPending && (
                 <p role="status" className="kan-loading">Hämtar jämförelse…</p>
               )}
-              <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(180px,0.75fr)_minmax(0,1.5fr)]">
+              <div className="mt-4 grid items-start gap-6 lg:grid-cols-[minmax(180px,0.75fr)_minmax(0,1.5fr)]">
                 <MunicipalityMap
                   geo={geo}
                   onGeo={changeGeo}
@@ -643,7 +643,7 @@ export function UnemploymentPage() {
                   </button>
                 </p>
               )}
-              <div className="space-y-5" aria-busy={groupQuery.isPending}>
+              <div className="space-y-4" aria-busy={groupQuery.isPending}>
                 {groups
                   .sort((a, b) => (b.rate ?? -Infinity) - (a.rate ?? -Infinity))
                   .map((r) => (
@@ -677,7 +677,7 @@ export function UnemploymentPage() {
               <p className="mt-3 text-xs text-ink-muted">
                 Gemensam skala: 0–{afNumber(groupAxis.maximum)} %.
               </p>
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {(["K", "M"] as const).map((s) => {
                   const r = groupQuery.data?.find(
                     (r) => r[0] === period && r[1] === group && r[2] === s,
@@ -726,7 +726,7 @@ export function UnemploymentPage() {
               className="scroll-mt-28 rounded-xl bg-brand-light p-6 md:p-8"
             >
               <h2 className="text-2xl">Vad behöver jag veta för att tolka statistiken?</h2>
-              <div className="mt-5 space-y-4 text-sm leading-relaxed">
+              <div className="mt-4 space-y-4 text-sm leading-relaxed">
                 <p>
                   AF mäter personer som är inskrivna som arbetslösa vid månadens slut. SCB:s AKU
                   bygger på en urvalsundersökning och SCB:s BAS klassificerar befolkningens

@@ -433,7 +433,7 @@ export function EducationFigure({
         </p>
       )}
       {detail && (
-        <div className="mt-5 flex flex-wrap items-end gap-4">
+        <div className="mt-4 flex flex-wrap items-end gap-4">
           <label className="text-sm font-medium">
             {detailSelection.semester ? "År" : "Period"}
             <select
@@ -475,7 +475,7 @@ export function EducationFigure({
         </div>
       )}
       {sliceError ? (
-        <div className="mt-5 rounded-lg bg-neutral-surface p-6 text-sm" role="alert">
+        <div className="mt-4 rounded-lg bg-neutral-surface p-6 text-sm" role="alert">
           UKÄ-data kunde inte läsas. Inga exempelvärden visas.{" "}
           <button
             type="button"
@@ -493,7 +493,7 @@ export function EducationFigure({
           Hämtar UKÄ-data…
         </div>
       ) : !hasValues ? (
-        <div className="mt-5 rounded-lg bg-neutral-surface p-6 text-sm" role="status">
+        <div className="mt-4 rounded-lg bg-neutral-surface p-6 text-sm" role="status">
           {overview.ambiguous && !detail
             ? "Urvalet omfattar flera överlappande grupper. Precisera urvalet i sidans filter eller välj fördjupning för att se grupperna separat."
             : "Inga publicerade värden finns för detta urval. Ändra år, termin eller sidans filter för att se ett annat urval."}
@@ -611,7 +611,7 @@ export function EducationFigure({
                 </div>
               </div>
               {groupNames.length > 5 && (
-                <div className="mt-5 flex items-center gap-4">
+                <div className="mt-4 flex items-center gap-4">
                   <span aria-hidden className="h-px flex-1 bg-border" />
                   <button
                     type="button"
@@ -645,7 +645,7 @@ export function EducationFigure({
               />
             </div>
           )}
-          <div className="relative mt-5 border-t border-border pt-3">
+          <div className="relative mt-4 border-t border-border pt-3">
             <button
               type="button"
               onClick={() =>
@@ -721,7 +721,7 @@ export function EducationFigure({
           onClose={() => setHistorySelection(null)}
         />
       )}
-      <div className="mt-5 flex flex-wrap justify-between gap-2 border-t border-border pt-3 text-sm text-ink-muted">
+      <div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-border pt-3 text-sm text-ink-muted">
         <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-brand-dark underline">
           Källa: UKÄ · Högskolan i siffror
         </a>

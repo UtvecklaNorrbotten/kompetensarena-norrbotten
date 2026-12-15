@@ -43,7 +43,7 @@ export function UvasSection() {
   return (
     <section
       id="uvas"
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
     >
       <h2 className="text-2xl">Hur stor andel unga varken arbetar eller studerar?</h2>
       <p className="mt-3 text-ink-muted">
@@ -60,7 +60,7 @@ export function UvasSection() {
           <p className="mt-4">
             {regions[geo]} · År {year}. Andelen avser befolkningen i vald grupp.
           </p>
-          <div className="my-5 grid gap-4 sm:grid-cols-2">
+          <div className="my-4 grid gap-4 sm:grid-cols-2">
             <label>
               Ålder
               <select
@@ -107,7 +107,7 @@ export function UvasSection() {
             </label>
           </div>
           {query.isPending ? (
-            <p role="status">Hämtar UVAS-statistik…</p>
+            <p role="status" className="kan-loading">Hämtar UVAS-statistik…</p>
           ) : query.isError ? (
             <p role="alert">
               Statistiken kunde inte läsas.{" "}
@@ -135,7 +135,7 @@ export function UvasSection() {
                 unit="%"
                 rows={points}
               />
-              <div className="mt-7 overflow-x-auto">
+              <div className="mt-8 overflow-x-auto">
                 <table className="w-full text-sm">
                   <caption className="mb-3 text-left">
                     Geografisk jämförelse · {year} · {age} år · {sex} · {origin}

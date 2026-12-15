@@ -73,7 +73,7 @@ export function DemandSeason({ rows, period }: { rows: DemandPoint[]; period: st
       </div>
       <button
         type="button"
-        className="mx-auto mt-5 block text-sm text-brand-dark underline underline-offset-4"
+        className="mx-auto mt-4 block text-sm text-brand-dark underline underline-offset-4"
         aria-expanded={table}
         onClick={() => setTable(!table)}
       >

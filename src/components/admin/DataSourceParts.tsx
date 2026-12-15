@@ -25,7 +25,7 @@ export function StatusBadge({ status }: { status: SourceStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+        "inline-flex items-center max-w-full whitespace-normal rounded-full border px-2.5 py-0.5 text-sm font-semibold",
         statusClass[status],
       )}
     >
@@ -46,7 +46,7 @@ export function RunStatusBadge({ status, finished = false }: { status: RunView["
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center max-w-full whitespace-normal rounded-full border px-2 py-0.5 text-sm font-semibold",
         statusClass[m.status],
       )}
     >
@@ -61,7 +61,7 @@ const dtf = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Stockholm",
 });
 export function fmtDate(v: string | null | undefined) {
-  return v ? dtf.format(new Date(v)) : "–";
+  return v && Number.isFinite(Date.parse(v)) ? dtf.format(new Date(v)) : "–";
 }
 export function fmtNum(v: number | null | undefined) {
   return v == null ? "–" : v.toLocaleString("sv-SE");
@@ -69,6 +69,7 @@ export function fmtNum(v: number | null | undefined) {
 export function fmtDuration(start: string, end: string | null) {
   if (!end) return "–";
   const s = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 1000);
+  if (!Number.isFinite(s) || s < 0) return "–";
   if (s < 60) return `${s} s`;
   const m = Math.floor(s / 60);
   return m < 60 ? `${m} min ${s % 60} s` : `${Math.floor(m / 60)} h ${m % 60} min`;
@@ -89,7 +90,7 @@ export function RequireSession({ children }: { children: ReactNode }) {
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setState(data.session ? "in" : "out"));
   }, []);
-  if (state === "loading") return <p className="text-ink-muted">Kontrollerar inloggning…</p>;
+  if (state === "loading") return <p className="kan-loading" role="status">Kontrollerar inloggning…</p>;
   if (state === "out")
     return (
       <Notice title="Inloggning krävs">
@@ -102,7 +103,7 @@ export function RequireSession({ children }: { children: ReactNode }) {
 
 export function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div role="status" className="rounded-md border border-border bg-surface p-5">
+    <div role="status" className="rounded-md border border-border bg-surface p-4">
       <p className="font-semibold">{title}</p>
       <p className="mt-1 text-ink-muted">{children}</p>
     </div>

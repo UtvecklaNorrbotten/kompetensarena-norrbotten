@@ -16,12 +16,12 @@ export function GeographyFlow({ row }: { row: RmiRow }) {
   return (
     <div>
       <div data-visualization-export>
-        <div className="mb-4 grid gap-2 text-base font-semibold md:grid-cols-[1fr_170px_1fr] md:gap-5">
+        <div className="mb-4 grid gap-2 text-base font-semibold md:grid-cols-[1fr_170px_1fr] md:gap-4">
           <h3 className="text-brand-dark">Till utbildningsgruppen</h3>
           <span className="hidden md:block" />
           <h3 className="hidden text-[#825600] md:block">Från utbildningsgruppen</h3>
         </div>
-        <div className="relative isolate grid items-center gap-5 md:grid-cols-[1fr_170px_1fr]">
+        <div className="relative isolate grid items-center gap-4 md:grid-cols-[1fr_170px_1fr]">
           <svg
             viewBox="0 0 1000 420"
             preserveAspectRatio="none"
@@ -89,12 +89,12 @@ export function GeographyFlow({ row }: { row: RmiRow }) {
           </div>
           <div className="rounded-xl border border-brand bg-surface px-4 py-6 text-center shadow-sm">
             <p className="text-sm text-ink-muted">Personer {row[2].slice(0, 4)}</p>
-            <p className="mt-1 mb-5 text-lg tabular-nums">{rmiNumber(row[3])}</p>
+            <p className="mt-1 mb-4 text-lg tabular-nums">{rmiNumber(row[3])}</p>
             <p className="text-sm text-ink-muted">Personer i gruppen {row[2].slice(-4)}</p>
             <p className="mt-2 text-2xl font-semibold tabular-nums text-brand-dark">
               {rmiNumber(row[4])}
             </p>
-            <div className="mt-5 border-t border-border pt-4">
+            <div className="mt-4 border-t border-border pt-4">
               <p className="text-sm text-ink-muted">SCB:s nettoförändring</p>
               <p className="mt-1 text-xl tabular-nums">
                 {typeof row[5] === "number" && row[5] > 0 ? "+" : ""}

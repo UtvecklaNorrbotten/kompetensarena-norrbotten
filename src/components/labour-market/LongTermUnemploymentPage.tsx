@@ -42,7 +42,7 @@ function Figure({
   return (
     <section className="min-w-0 rounded-xl border border-border bg-surface p-4 md:p-6">
       <h2 className="text-2xl">{title}</h2>
-      <div className="mt-7">{children}</div>
+      <div className="mt-8">{children}</div>
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
         <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-4">
           Källa: Arbetsförmedlingen, tid utan arbete och inskrivna arbetslösa
@@ -150,10 +150,10 @@ export function LongTermUnemploymentPage() {
       <div className="mx-auto grid max-w-(--container-content) items-start gap-6 px-4 py-8 md:px-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
         <aside
           aria-label="Filter för långtidsarbetslöshet"
-          className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24"
+          className="kan-filters rounded-xl border border-border bg-surface p-4 lg:sticky lg:top-24"
         >
           <h2 className="text-lg">Filtrera sidan</h2>
-          <div className="mt-5 space-y-5">
+          <div className="mt-4 space-y-4">
             <GeographyFilter regions={names} value={geo} onChange={changeGeo} />
             <label className="block">
               Tid utan arbete
@@ -211,14 +211,14 @@ export function LongTermUnemploymentPage() {
               </select>
             </label>
           </div>
-          <p className="mt-5 text-sm text-ink-muted">
+          <p className="mt-4 text-sm text-ink-muted">
             Valt område: {names[geo] ?? "Norrbottens län"}. Staplingen visar alltid alla
             längdintervall.
           </p>
         </aside>
         <div className="min-w-0 space-y-10">
           {errors.length > 0 && (
-            <p role="alert" className="rounded-lg border border-border bg-surface p-5">
+            <p role="alert" className="rounded-lg border border-border bg-surface p-4">
               Statistiken kunde inte läsas fullständigt. Försök ladda om sidan.{" "}
               {String((errors[0] as Error).message)}
             </p>
@@ -230,18 +230,18 @@ export function LongTermUnemploymentPage() {
           ) : (
             <>
               <Figure title="Hur många har varit utan arbete länge?" period={afPeriod(period)}>
-                <p className="mb-5 text-ink-muted">
+                <p className="mb-4 text-ink-muted">
                   {names[geo]} · {afPeriod(period)}
                 </p>
-                <div className="grid gap-5 sm:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-3">
                   {(["over6", "over12", "over24"] as const).map((m) => (
-                    <div key={m} className="rounded-lg bg-brand-light p-5">
+                    <div key={m} className="rounded-lg bg-brand-light p-4">
                       <h3 className="text-base">{durationLabels[m]}</h3>
                       <p className="mt-3 text-2xl tabular-nums">{durationText(current, m, unit)}</p>
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 text-sm text-ink-muted">
+                <p className="mt-4 text-sm text-ink-muted">
                   Andelen utan arbete i mer än 12 månader är{" "}
                   {durationText(current, "over12", "share").toLocaleLowerCase("sv-SE")}. Nämnaren är
                   samtliga inskrivna arbetslösa i samma område och månad.
@@ -251,11 +251,11 @@ export function LongTermUnemploymentPage() {
                 title="Hur har tiden utan arbete förändrats?"
                 period={`${afPeriod(rows[0]!.period)}–${afPeriod(rows.at(-1)!.period)}`}
               >
-                <p className="mb-5 text-ink-muted">
+                <p className="mb-4 text-ink-muted">
                   {unit === "share" ? "Andel av inskrivna arbetslösa (%)" : "Antal personer"}.{" "}
                   {names[geo]}.
                 </p>
-                <label className="mb-5 flex items-center gap-3 text-sm">
+                <label className="mb-4 flex items-center gap-3 text-sm">
                   <input
                     type="checkbox"
                     checked={showBenchmark}
@@ -292,7 +292,7 @@ export function LongTermUnemploymentPage() {
                     ))}
                   </select>
                 </label>
-                <p className="my-5 text-sm text-ink-muted">
+                <p className="my-4 text-sm text-ink-muted">
                   {durationLabels[measure]} i {names[geo]}. Välj andel för att jämföra hur vanligt
                   lång tid utan arbete är inom varje grupp. Uppdelningarna kan inte kombineras.
                 </p>
@@ -321,7 +321,7 @@ export function LongTermUnemploymentPage() {
                     <option value="municipality">Kommunerna i {names[parent] ?? "valt län"}</option>
                   </select>
                 </label>
-                <p className="my-5 text-sm text-ink-muted">
+                <p className="my-4 text-sm text-ink-muted">
                   {durationLabels[measure]}. Samma referensmånad för alla områden. Klicka på ett
                   område för att följa dess utveckling.
                 </p>
@@ -342,7 +342,7 @@ export function LongTermUnemploymentPage() {
           )}
           <section className="rounded-xl border border-border bg-surface p-4 md:p-6">
             <h2 className="text-2xl">Vad mäter statistiken?</h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-muted">
               <p>
                 Inskrivna arbetslösa omfattar öppet arbetslösa och arbetslösa i program. Tid utan
                 arbete avser sammanhängande tid utan arbete enligt Arbetsförmedlingens register.

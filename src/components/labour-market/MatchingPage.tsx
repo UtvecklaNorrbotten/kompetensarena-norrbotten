@@ -37,21 +37,22 @@ function Figure({ title, children }: { title: string; children: ReactNode }) {
 }
 function BranchFlow({ rows, label }: { rows: MatchingPoint[]; label: string }) {
   const [all, setAll] = useState(false);
+  if (!rows.length) return <p role="status">Inga branschuppgifter för urvalet. Prova en annan utbildning eller ett annat år.</p>;
   const sorted = [...rows].sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity));
   const shown = all ? sorted : sorted.slice(0, 5);
   const maximum = Math.max(1, ...rows.map((r) => r.value ?? 0));
   const height = Math.max(270, shown.length * 62);
   return (
     <>
-      <p className="mb-5 text-ink-muted">
-        {label}. Bandens bredd visar antalet i varje bransch. Branscherna visas var för sig; ingen
+      <p className="mb-4 text-ink-muted">
+        {label}. <span className="hidden sm:inline">Bandens bredd visar antalet i varje bransch. </span>Branscherna visas var för sig. Ingen
         summerad total räknas fram.
       </p>
-      <div className="grid grid-cols-[minmax(85px,1fr)_minmax(45px,1fr)_minmax(130px,2fr)] items-center gap-2">
+      <div className="grid sm:grid-cols-[minmax(85px,1fr)_minmax(45px,1fr)_minmax(130px,2fr)] items-center gap-2">
         <div className="rounded-lg bg-brand-light p-3 text-sm">Vald utbildning</div>
         <svg
           viewBox={`0 0 120 ${height}`}
-          className="h-full w-full"
+          className="hidden h-full w-full sm:block"
           style={{ height }}
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -69,7 +70,7 @@ function BranchFlow({ rows, label }: { rows: MatchingPoint[]; label: string }) {
             ) : null,
           )}
         </svg>
-        <div className="flex h-full flex-col justify-around gap-3">
+        <div className="flex flex-col justify-around gap-4 sm:h-full">
           {shown.map((r) => (
             <p key={r.code} className="text-sm">
               <span className="block">{r.label}</span>
@@ -80,7 +81,7 @@ function BranchFlow({ rows, label }: { rows: MatchingPoint[]; label: string }) {
       </div>
       <button
         type="button"
-        className="mt-5 underline"
+        className="mt-4 underline"
         aria-expanded={all}
         onClick={() => setAll(!all)}
       >
@@ -159,7 +160,7 @@ export function MatchingPage() {
       </Section>
       <Section className="py-10">
         <div className="grid items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <aside className="kan-filters lg:sticky lg:top-24 space-y-4 rounded-xl border border-border bg-surface p-5">
+          <aside className="kan-filters lg:sticky lg:top-24 space-y-4 rounded-xl border border-border bg-surface p-4">
             <h2 className="text-xl">Välj urval</h2>
             <GeographyFilter regions={regions} value={geo} onChange={changeGeo} />
             <label className="block">
@@ -226,7 +227,7 @@ export function MatchingPage() {
               </select>
             </label>
           </aside>
-          <div className="min-w-0 space-y-10">
+          <div className="min-w-0 space-y-8 md:space-y-12">
             <p className="text-lg">
               <strong>{name}</strong> · {period} ·{" "}
               {sex === "totalt" ? "Totalt" : sex === "2" ? "Kvinnor" : "Män"} · {education[group]}
@@ -248,7 +249,7 @@ export function MatchingPage() {
             {query.isPending && <p role="status" className="kan-loading">Läser matchningsstatistik…</p>}
             {query.data && (
               <>
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {[6, 5].map((index) => (
                     <div key={index} className="rounded-xl bg-brand-light p-6">
                       <h2 className="text-lg">{matchingMetrics[index]!.label}</h2>
@@ -260,7 +261,7 @@ export function MatchingPage() {
                   ))}
                 </div>
                 <Figure title="Vilka utbildningar har högst matchning?">
-                  <p className="mb-5 text-ink-muted">
+                  <p className="mb-4 text-ink-muted">
                     {metricName}, {unit}. Klicka på en utbildning för att följa den över tid.
                     Totalgrupper ingår inte i rangordningen.
                   </p>
@@ -272,13 +273,13 @@ export function MatchingPage() {
                   />
                 </Figure>
                 <Figure title="Hur har matchningen förändrats över tid?">
-                  <p className="mb-5 text-ink-muted">
+                  <p className="mb-4 text-ink-muted">
                     {education[group]} · {metricName}, {unit}. Luckor visar saknade uppgifter.
                   </p>
                   <MatchingHistory rows={history} unit={unit} name={name} />
                 </Figure>
                 <Figure title="Hur skiljer sig matchningen mellan geografier?">
-                  <label className="mb-5 block max-w-sm">
+                  <label className="mb-4 block max-w-sm">
                     Jämför
                     <select
                       className={control}
@@ -318,7 +319,7 @@ export function MatchingPage() {
             />
                 </Figure>
                 <Figure title="I vilka branscher arbetar de utbildade?">
-                  <label className="mb-5 block max-w-sm">
+                  <label className="mb-4 block max-w-sm">
                     Matchning
                     <select
                       className={control}
@@ -365,7 +366,7 @@ export function MatchingPage() {
             </section>
             <section className="rounded-xl border border-border p-6">
               <h2 className="text-2xl">Vad visar statistiken?</h2>
-              <div className="mt-5 space-y-4 leading-relaxed text-ink-muted">
+              <div className="mt-4 space-y-4 leading-relaxed text-ink-muted">
                 <p>
                   Matchad förvärvsgrad är helt matchade anställda dividerat med justerat antal
                   personer med utbildningen. Förvärvsgrad (justerad) omfattar helt, delvis och inte

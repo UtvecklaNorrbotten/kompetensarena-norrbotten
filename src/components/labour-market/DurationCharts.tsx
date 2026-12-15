@@ -98,7 +98,8 @@ export function DurationCharts({
                 type="linear"
                 dataKey="riket"
                 name="Riket"
-                stroke="var(--chart-3)"
+                stroke="var(--chart-comparison)"
+                strokeDasharray="8 4"
                 strokeWidth={2}
                 dot={false}
                 connectNulls={false}

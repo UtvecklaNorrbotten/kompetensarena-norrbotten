@@ -63,7 +63,7 @@ function Figure({
         {title}
       </h2>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">{intro}</p>
-      <div className="mt-7">{children}</div>
+      <div className="mt-8">{children}</div>
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
         <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-4">
           Källa: SCB, regionala matchningsindikatorer · U3
@@ -279,7 +279,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
             ))}
           </select>
         </label>
-        <label className="mt-5 block text-sm font-medium">
+        <label className="mt-4 block text-sm font-medium">
           Kön
           <select
             className={selectClass}
@@ -292,7 +292,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
           </select>
         </label>
         {withPeriod && (
-          <label className="mt-5 block text-sm font-medium">
+          <label className="mt-4 block text-sm font-medium">
             Årsintervall
             <select
               className={selectClass}
@@ -347,7 +347,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
       <div className="mx-auto grid max-w-(--container-content) items-start gap-6 px-4 py-8 md:px-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         <aside
           aria-label="Filter för län och kommun"
-          className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
+          className="kan-filters rounded-xl border border-border bg-surface p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto"
         >
           <h2 className="text-lg">Filtrera sidan</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -368,7 +368,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
           </button>
         </aside>
         <div className="min-w-0 space-y-8 md:space-y-12">
-          <div aria-live="polite" className="rounded-xl border border-border bg-surface p-5">
+          <div aria-live="polite" className="rounded-xl border border-border bg-surface p-4">
             <h2 className="text-xl">{chosenName}</h2>
             <p className="mt-2 text-base leading-relaxed">
               {groupName} · {sex === "totalt" ? "Totalt" : sex === "2" ? "Kvinnor" : "Män"} ·{" "}
@@ -398,7 +398,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
               ) : (
                 <>
                   {period === "2023-2024" && (
-                    <p className="mb-7 rounded-lg bg-brand-light p-4 text-base leading-relaxed">
+                    <p className="mb-8 rounded-lg bg-brand-light p-4 text-base leading-relaxed">
                       För 2023–2024 saknas vissa uppgifter om nya utbildningar. SCB har ändrat hur
                       utbildning klassificeras. Saknade värden betyder inte att flödet är noll. Välj
                       ett tidigare årsintervall för att se fler utbildningsflöden.
@@ -518,7 +518,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
               </p>
             ) : (
               <>
-                <h3 className="mb-5 text-lg">
+                <h3 className="mb-4 text-lg">
                   {showAll ? "Alla 14 kommuner" : "Topp 5 kommuner"} · {period.slice(-4)}
                 </h3>
                 <div className="space-y-4" data-visualization-export>
@@ -570,7 +570,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
           </Figure>
           <section className="rounded-xl border border-border bg-surface p-4 md:p-6">
             <h2 className="text-xl">Se värdena och läs om statistiken</h2>
-            <div className="mt-5 flex flex-wrap gap-5">
+            <div className="mt-4 flex flex-wrap gap-4">
               <button
                 type="button"
                 aria-expanded={showTable}
@@ -589,7 +589,7 @@ export function GeographyPage({ initialSection = "" }: { initialSection?: string
               </button>
             </div>
             {showTable && (
-              <div className="mt-5 overflow-x-auto">
+              <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <caption className="mb-3 text-left">
                     {chosenName} · {groupName}. Tomma uppgifter visas som Uppgift saknas.

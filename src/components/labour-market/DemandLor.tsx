@@ -51,7 +51,7 @@ export function DemandLor({ geo, name }: { geo: string; name: string }) {
   return (
     <section
       id="lor"
-      className="scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-7"
+      className="scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
     >
       <h2 className="text-2xl">Hur stor är efterfrågan även utanför Platsbanken?</h2>
       <p className="mt-3 leading-relaxed text-ink-muted">
@@ -60,16 +60,14 @@ export function DemandLor({ geo, name }: { geo: string; name: string }) {
         och månad ovanför gäller AF:s statistik och påverkar inte denna del.
       </p>
       {query.isError ? (
-        <p role="alert" className="mt-5">
+        <p role="alert" className="mt-4">
           Kunde inte läsa SCB-statistiken.{" "}
           <button className="underline" onClick={() => void query.refetch()}>
             Försök igen
           </button>
         </p>
       ) : query.isPending ? (
-        <p className="py-8" role="status">
-          Läser SCB-statistik…
-        </p>
+        <p role="status" className="kan-loading">Läser SCB-statistik…</p>
       ) : (
         <>
           <label className="mt-6 block text-sm">
@@ -100,7 +98,7 @@ export function DemandLor({ geo, name }: { geo: string; name: string }) {
             anställa. Avser arbetsställen med minst fem anställda. Detta är ett annat mått än lediga
             jobb.
           </p>
-          <label className="my-5 block text-sm">
+          <label className="my-4 block text-sm">
             Yrkesindelning
             <select
               className="mt-2 block w-full rounded-md border border-border bg-surface p-3"
@@ -118,7 +116,7 @@ export function DemandLor({ geo, name }: { geo: string; name: string }) {
             TAB6989.
           </p>
           <DemandRanking key={grouping} rows={ranks} unit="personer" allowChange={false} />
-          <details className="mt-5 text-sm">
+          <details className="mt-4 text-sm">
             <summary className="cursor-pointer text-brand-dark">
               Skattningar och osäkerhetsmarginaler
             </summary>

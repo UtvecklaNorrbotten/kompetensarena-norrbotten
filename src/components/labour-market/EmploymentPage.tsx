@@ -29,7 +29,7 @@ function Select({
   children: ReactNode;
 }) {
   return (
-    <label className="mt-5 block text-sm font-semibold">
+    <label className="mt-4 block text-sm font-semibold">
       {label}
       <select className={control} value={value} onChange={(e) => onChange(e.target.value)}>
         {children}
@@ -53,7 +53,7 @@ function Figure({
   return (
     <section
       id={id}
-      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-5 md:p-8"
+      className="min-w-0 scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-8"
     >
       <h2 className="text-2xl md:text-3xl">{title}</h2>
       <p className="mb-6 mt-3 leading-relaxed text-ink-muted">{intro}</p>
@@ -201,10 +201,10 @@ export function EmploymentPage() {
           serier.
         </p>
       </Section>
-      <Section className="py-9 md:py-12">
+      <Section className="py-8 md:py-12">
         <div className="grid items-start gap-8 xl:grid-cols-[270px_minmax(0,1fr)]">
           <aside
-            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-5 xl:sticky xl:top-24"
+            className="kan-filters kan-wide rounded-xl border border-border bg-surface p-4 xl:sticky xl:top-24"
             aria-label="Statistikens urval"
           >
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
@@ -264,7 +264,7 @@ export function EmploymentPage() {
               <option value="10">Senaste tio åren</option>
               <option value="5">Senaste fem åren</option>
             </Select>
-            <p className="mt-5 text-sm text-ink-muted">
+            <p className="mt-4 text-sm text-ink-muted">
               {info.age}.{" "}
               {metric === "change" || metric === "percent"
                 ? "Förändring mot samma månad föregående år, eller föregående år för årsdata."
@@ -306,7 +306,7 @@ export function EmploymentPage() {
                     name={name}
                   />
                   {dataset.endsWith("-year") && (
-                    <p className="mt-5 text-sm text-ink-muted">
+                    <p className="mt-4 text-sm text-ink-muted">
                       BAS årsregister har ändrade dataleveranser från 2022 och justerad
                       företagaravgränsning från 2024. Linjen bryts vid dessa gränser och
                       förändringar över dem visas inte. Befolkningsgrupperna avser 31 december,
@@ -328,7 +328,7 @@ export function EmploymentPage() {
                 >
                   <EmploymentChart rows={categories} unit={unit} rank name={metricNames[metric]} />
                   {info.dimension === "ArbetsSektor" && (
-                    <p className="mt-5 text-sm text-ink-muted">
+                    <p className="mt-4 text-sm text-ink-muted">
                       Offentlig förvaltning omfattar staten, kommun och region och överlappar därför
                       dessa tre rader. Näringslivet är SCB:s sektorkategori och är inte en exakt
                       synonym till privat sektor. Raderna ska inte summeras.
@@ -371,7 +371,7 @@ export function EmploymentPage() {
               className="scroll-mt-28 rounded-xl bg-brand-light p-6 md:p-8"
             >
               <h2 className="text-2xl">Vad behöver jag veta för att tolka statistiken?</h2>
-              <div className="mt-5 space-y-4 text-sm leading-relaxed">
+              <div className="mt-4 space-y-4 text-sm leading-relaxed">
                 <p>
                   <strong>Bostad och arbetsplats:</strong> Nattbefolkning avser sysselsatta som bor
                   i området. Dagbefolkning avser sysselsatta med arbetsställe i området. BAS

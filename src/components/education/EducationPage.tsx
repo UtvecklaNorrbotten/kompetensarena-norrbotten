@@ -115,7 +115,7 @@ export function EducationPage({ initialSection = "" }: { initialSection?: string
         </p>
         <a
           href="#hogskolan"
-          className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand-dark"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-dark"
         >
           Utforska alla avsnitt <ArrowDown className="size-4" aria-hidden />
         </a>
@@ -139,7 +139,7 @@ export function EducationPage({ initialSection = "" }: { initialSection?: string
         <div className="min-w-0 space-y-14">
           <div
             id="utbildning-oversikt"
-            className="scroll-mt-28 rounded-xl border border-border bg-surface p-5"
+            className="scroll-mt-28 rounded-xl border border-border bg-surface p-4"
           >
             <h2 className="text-xl">Så läser du sidan</h2>
             <p className="mt-3 text-base leading-relaxed">

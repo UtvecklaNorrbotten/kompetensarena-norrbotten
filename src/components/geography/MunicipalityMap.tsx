@@ -109,11 +109,11 @@ export function MunicipalityMap({
       exportReady={Object.keys(values ?? {}).length > 0}
       fullscreenFilters={fullscreenFilters}
       fullscreenHeading
-      className="mt-5 [dialog[open]_&]:p-5"
+      className="mt-4 [dialog[open]_&]:p-4"
     >
       {map}
     </Visualization>
   ) : (
-    <div className="mt-5">{map}</div>
+    <div className="mt-4">{map}</div>
   );
 }

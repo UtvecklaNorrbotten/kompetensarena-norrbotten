@@ -193,7 +193,7 @@ export function Visualization({
             </div>
           )}
           {fullscreen && fullscreenFilters && (
-            <details className="mb-5 pr-12">
+            <details className="mb-4 pr-12">
               <summary className="w-fit cursor-pointer rounded-md border border-border px-3 py-2 text-sm text-brand-dark">
                 Ändra urval
               </summary>

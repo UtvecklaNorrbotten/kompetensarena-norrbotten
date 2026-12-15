@@ -76,7 +76,7 @@ export function MatchingMapPage() {
           <AppLink href="/omraden/arbetsmarknad/matchning" className="underline">
             Tillbaka till matchningsstatistiken
           </AppLink>
-          <div className="grid gap-5 sm:grid-cols-[1fr_2fr]">
+          <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
             <label>
               Utgå från
               <select
@@ -201,7 +201,7 @@ export function MatchingMapPage() {
                   )}
                 </div>
                 {expanded && (
-                  <label className="mt-5 flex items-center justify-center gap-3">
+                  <label className="mt-4 flex items-center justify-center gap-3">
                     <input
                       type="checkbox"
                       checked={includeZero}
@@ -233,7 +233,7 @@ export function MatchingMapPage() {
               kombination med 0 procent kan fortfarande ha en matchningsbedömning. Saknad uppgift
               visas separat från noll.
             </p>
-            <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <p className="flex flex-wrap gap-x-4 gap-y-2">
               <a className="underline" href={catalog.workbook} target="_blank" rel="noreferrer">
                 SCB:s matchningskarta (Excel)
               </a>

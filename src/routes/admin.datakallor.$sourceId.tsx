@@ -56,7 +56,14 @@ function Detail({ sourceId }: { sourceId: string }) {
     queryFn: () => fetchOverview({ data: { sourceId, runsPerSource: RUN_LIMIT } }),
   });
   if (q.isPending) return <p role="status" className="kan-loading">Hämtar körningar…</p>;
-  if (q.isError) return <Notice title="Fel">{errorText(q.error)}</Notice>;
+  if (q.isError) return (
+    <Notice title="Kunde inte läsa datakällorna">
+      {errorText(q.error)}{" "}
+      <button type="button" className="underline underline-offset-2" disabled={q.isFetching} onClick={() => void q.refetch()}>
+        {q.isFetching ? "Försöker igen…" : "Försök igen"}
+      </button>
+    </Notice>
+  );
   const s = q.data[0];
   if (!s) return <Notice title="Hittades inte">Datakällan {sourceId} finns inte.</Notice>;
   return <SourceDetail s={s} />;
@@ -65,8 +72,8 @@ function Detail({ sourceId }: { sourceId: string }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-ink-muted">{label}</dt>
-      <dd className="mt-0.5 break-words">{children}</dd>
+      <dt className="text-sm uppercase tracking-wide text-ink-muted">{label}</dt>
+      <dd className="mt-1 break-words">{children}</dd>
     </div>
   );
 }
@@ -77,11 +84,11 @@ function SourceDetail({ s }: { s: SourceView }) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl">{s.name}</h1>
+        <h1 className="text-[2rem] leading-tight md:text-[2.5rem]">{s.name}</h1>
         <StatusBadge status={s.status} />
       </div>
 
-      <dl className="grid grid-cols-1 gap-4 rounded-md border border-border bg-surface p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid grid-cols-1 gap-4 rounded-md border border-border bg-surface p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <Field label="source_key"><span className="font-mono">{s.id}</span></Field>
         <Field label="Leverantör">{s.provider}</Field>
         <Field label="Kadens">{s.cadence ?? "–"}</Field>
@@ -92,7 +99,7 @@ function SourceDetail({ s }: { s: SourceView }) {
         <Field label="Senaste tillgängliga period">{s.latestAvailablePeriod ?? "–"}</Field>
         <Field label="Observationer (senaste lyckade)">{fmtNum(runRows(ok))}</Field>
         <Field label="Aktiv batch">
-          <span className="font-mono text-xs">{ok?.batch ? `${ok.batch.id}${ok.batch.isActive ? " (aktiv)" : ""}` : "–"}</span>
+          <span className="font-mono text-sm">{ok?.batch ? `${ok.batch.id}${ok.batch.isActive ? " (aktiv)" : ""}` : "–"}</span>
         </Field>
         <Field label="Status i källregistret">{s.stateStatus ?? "–"}</Field>
         <Field label="Källadress">
@@ -100,7 +107,8 @@ function SourceDetail({ s }: { s: SourceView }) {
         </Field>
         {s.lastError && (
           <div className="sm:col-span-2 lg:col-span-4">
-            <Field label="Senaste fel i källregistret"><span className="text-destructive">{s.lastError}</span></Field>
+            <dt className="text-sm uppercase tracking-wide text-ink-muted">Senaste fel i källregistret</dt>
+            <dd className="mt-1 text-destructive">{s.lastError}</dd>
           </div>
         )}
       </dl>
@@ -108,7 +116,7 @@ function SourceDetail({ s }: { s: SourceView }) {
       {hasDetails && (
         <details className="rounded-md border border-border p-4 text-sm">
           <summary className="cursor-pointer font-semibold">Teknisk metadata (källregister)</summary>
-          <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap text-xs">{JSON.stringify(s.stateDetails, null, 2)}</pre>
+          <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap text-sm">{JSON.stringify(s.stateDetails, null, 2)}</pre>
         </details>
       )}
 
@@ -117,8 +125,9 @@ function SourceDetail({ s }: { s: SourceView }) {
         {s.runs.length === 0 ? (
           <Notice title="Inga körningar">Inga körningar är loggade för den här datakällan.</Notice>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-border" role="region" aria-label="Körningar" tabIndex={0}>
+          <div className="min-w-0 max-w-full overflow-x-auto rounded-md border border-border" role="region" aria-label="Körningar" tabIndex={0}>
             <table className="kan-table w-full min-w-[960px] text-sm">
+              <caption className="caption-top p-4 text-left text-sm text-ink-muted">Tider visas i svensk tid. Streck (–) betyder att uppgift saknas. På mindre skärmar kan du bläddra i sidled.</caption>
               <thead className="bg-neutral-surface text-left">
                 <tr>
                   {["Start", "Slut", "Tid", "Resultat", "Indikator", "Period", "Observationer", "Batch", "Fel / detaljer"].map((h) => (
@@ -133,10 +142,10 @@ function SourceDetail({ s }: { s: SourceView }) {
                     <td className="px-3 py-2 whitespace-nowrap">{fmtDate(r.finishedAt)}</td>
                     <td className="px-3 py-2 whitespace-nowrap">{fmtDuration(r.startedAt, r.finishedAt)}</td>
                     <td className="px-3 py-2"><RunStatusBadge status={r.status} finished={r.finishedAt !== null} /></td>
-                    <td className="px-3 py-2 font-mono text-xs">{r.indicatorId ?? "–"}</td>
+                    <td className="px-3 py-2 font-mono text-sm">{r.indicatorId ?? "–"}</td>
                     <td className="px-3 py-2">{r.sourcePeriod ?? "–"}</td>
                     <td className="px-3 py-2 tabular-nums">{fmtNum(runRows(r))}</td>
-                    <td className="px-3 py-2 font-mono text-xs">
+                    <td className="px-3 py-2 font-mono text-sm">
                       {r.batch ? (
                         <>
                           {r.batch.id.slice(0, 8)} · {r.batch.status}
@@ -145,7 +154,7 @@ function SourceDetail({ s }: { s: SourceView }) {
                         </>
                       ) : "–"}
                     </td>
-                    <td className="max-w-sm px-3 py-2 text-xs">
+                    <td className="max-w-sm px-3 py-2 text-sm">
                       {r.errorMessage && <p className="text-destructive">{r.errorMessage}</p>}
                       {r.details && JSON.stringify(r.details) !== "{}" && (
                         <details>

@@ -45,7 +45,7 @@ function Figure({
         {title}
       </h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-ink-muted">{intro}</p>
-      <div className="mt-7">{children}</div>
+      <div className="mt-8">{children}</div>
       <p className="mt-6 border-t border-border pt-4 text-sm text-ink-muted">
         <a
           href={catalog.source}
@@ -163,16 +163,16 @@ export function LabourDemandPage() {
           title="Var och inom vilka yrken efterfrågas arbetskraft?"
           intro="Följ platser som anmälts till Arbetsförmedlingen och jämför yrken och geografier. SCB:s arbetsgivarundersökning kompletterar bilden av efterfrågan."
         />
-        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">
           En platsannons kan avse flera tjänster. Anmälda platser visar inte alla lediga jobb i
           ekonomin, och fler annonser behöver inte betyda större arbetskraftsbrist.
         </p>
       </Section>
       <Section className="py-10">
         <div className="grid items-start gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
-          <aside className="kan-filters rounded-xl border border-border bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+          <aside className="kan-filters rounded-xl border border-border bg-surface p-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
             <h2 className="text-xl">Välj vad du vill jämföra</h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <GeographyFilter regions={geos} value={geo} onChange={changeGeo} />
               <label className="text-sm">
                 Yrkesområde
@@ -278,7 +278,7 @@ export function LabourDemandPage() {
             )}
             <nav
               aria-label="Sidans figurer"
-              className="mt-6 space-y-3 border-t border-border pt-5 text-sm text-brand-dark"
+              className="mt-6 space-y-3 border-t border-border pt-4 text-sm text-brand-dark"
             >
               {[
                 ["utveckling", "Utveckling över tid"],
@@ -307,7 +307,7 @@ export function LabourDemandPage() {
             ) : (
               <>
                 {!currentPeriod && (
-                  <p role="status" className="rounded-lg border border-border bg-muted p-5">
+                  <p role="status" className="rounded-lg border border-border bg-muted p-4">
                     Det valda yrkesurvalet saknar uppgifter för {period}. Välj en månad från{" "}
                     {sourceStart}.
                   </p>
@@ -326,7 +326,7 @@ export function LabourDemandPage() {
                   intro={`${name} · ${description}. ${metricDefinition} ${group ? "Yrkesfilens avgränsning (KVAR); ingen valbar varaktighet." : duration === "10" ? "Varaktighet mer än 10 dagar." : "Alla varaktigheter."}`}
                   period={`${sourceStart}–${period}`}
                 >
-                  <label className="mb-5 flex items-start gap-3 text-sm">
+                  <label className="mb-4 flex items-start gap-3 text-sm">
                     <input
                       className="mt-1"
                       type="checkbox"
@@ -354,7 +354,7 @@ export function LabourDemandPage() {
                   period={period}
                 >
                   {group && (
-                    <p className="mb-5 text-sm text-ink-muted">
+                    <p className="mb-4 text-sm text-ink-muted">
                       Här jämförs samtliga yrkesområden. Den valda SSYK-gruppen gäller tidsserien,
                       kartan och geografijämförelsen.
                     </p>
@@ -373,7 +373,7 @@ export function LabourDemandPage() {
                   intro={`${name} · ${field || "Samtliga yrkesområden"}. SSYK 2012, valbar indelning. Endast kvarstående platser ur den särskilda yrkesfilen, oavsett valt mått ovanför.`}
                   period={`${period}; yrkeshistorik från ${catalog.dimensions.groups.start}`}
                 >
-                  <label className="mb-5 block text-sm">
+                  <label className="mb-4 block text-sm">
                     Yrkesindelning
                     <select
                       className={control}
@@ -386,7 +386,7 @@ export function LabourDemandPage() {
                     </select>
                   </label>
                   {ssykLevel === "detail" && (
-                    <label className="mb-5 block text-sm">
+                    <label className="mb-4 block text-sm">
                       Sök yrkesroll eller SSYK-kod
                       <input
                         className={control}
@@ -489,7 +489,7 @@ export function LabourDemandPage() {
                       )}
                     </div>
                     <div>
-                      <label className="mb-5 block text-sm">
+                      <label className="mb-4 block text-sm">
                         Jämför geografier
                         <select
                           value={level}
@@ -538,7 +538,7 @@ export function LabourDemandPage() {
               className="scroll-mt-28 rounded-xl border border-border bg-surface p-4 md:p-6"
             >
               <h2 className="text-2xl">Vad mäter statistiken?</h2>
-              <div className="mt-5 space-y-5 leading-relaxed text-ink-muted">
+              <div className="mt-4 space-y-4 leading-relaxed text-ink-muted">
                 <p>
                   <strong className="text-ink">AF:s anmälda platser:</strong> arbetsgivarens angivna
                   rekryteringsbehov hos Arbetsförmedlingen. En annons kan innehålla flera platser.
