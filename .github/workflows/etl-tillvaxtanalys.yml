@@ -1,0 +1,45 @@
+name: 10 · Data · Tillväxtanalys – konkurser
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/tillvaxtanalys.py
+      - .github/workflows/etl-tillvaxtanalys.yml
+      - tests/test_tillvaxtanalys.py
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Hämta om hela historiken
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: tillvaxtanalys-konkurser
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -p test_tillvaxtanalys.py
+      - name: Hämta och kontrollera historiken
+        env:
+          FORCE: ${{ inputs.force || 'false' }}
+        run: python scripts/tillvaxtanalys.py
+      - name: Spara hela den kontrollerade versionen i samma commit
+        run: |
+          git add -f data/tillvaxtanalys
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: uppdatera Tillväxtanalys konkursstatistik'
+          git pull --rebase origin main
+          git push origin HEAD:main
