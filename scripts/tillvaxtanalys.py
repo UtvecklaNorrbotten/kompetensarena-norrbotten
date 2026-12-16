@@ -25,17 +25,17 @@ def require(ok, msg):
 
 
 def api(table='', query=None):
-    cmd = ['curl', '-fsS', '--max-time', '150', quote(BASE + FILES.get(table, ''), safe=':/')]
+    cmd = ['curl', '-fsS', '--connect-timeout', '6', '--max-time', '150', quote(BASE + FILES.get(table, ''), safe=':/')]
     if query:
         cmd += ['-H', 'Content-Type: application/json', '--data-binary',
                 json.dumps(dict(query=query, response={'format': 'json-stat'}))]
-    for attempt in range(5):
+    for attempt in range(9):
         try:
             return json.loads(subprocess.check_output(cmd))
         except (subprocess.CalledProcessError, json.JSONDecodeError):
-            if attempt == 4:
+            if attempt == 8:
                 raise
-            time.sleep(10 * 2**attempt)
+            time.sleep(min(2 ** (attempt + 1), 45))
 
 
 def versions():
