@@ -23,17 +23,29 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -p test_tillvaxtanalys.py
+      - uses: actions/cache/restore@v4
+        if: github.event_name != 'workflow_dispatch'
+        with:
+          path: .ta-cache
+          key: ta-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ta-v1-
       - name: Hämta och kontrollera historiken
         env:
+          TA_CACHE: .ta-cache
           FORCE: ${{ inputs.force || 'false' }}
-        run: python scripts/tillvaxtanalys.py
+        run: timeout 320m python scripts/tillvaxtanalys.py
+      - uses: actions/cache/save@v4
+        if: failure() && hashFiles('.ta-cache/**') != ''
+        with:
+          path: .ta-cache
+          key: ta-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Spara hela den kontrollerade versionen i samma commit
         run: |
           git add -f data/tillvaxtanalys

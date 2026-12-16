@@ -1,10 +1,10 @@
-"""Tillväxtanalys, konkurser. Kör från reporoten med Python 3.13 och curl."""
+"""Tillväxtanalys, konkurser. Kör från reporoten med Python 3.13."""
 import gzip
 import hashlib
 import json
 import math
 import os
-import subprocess
+from http.client import HTTPSConnection, HTTPException
 import time
 from collections import Counter
 from pathlib import Path
@@ -24,17 +24,47 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
+connection = None
+cache_dir = None
+
+
 def api(table='', query=None):
-    cmd = ['curl', '-fsS', '--connect-timeout', '6', '--max-time', '150', quote(BASE + FILES.get(table, ''), safe=':/')]
-    if query:
-        cmd += ['-H', 'Content-Type: application/json', '--data-binary',
-                json.dumps(dict(query=query, response={'format': 'json-stat'}))]
-    for attempt in range(9):
+    global connection
+    path = quote(BASE.split('.se', 1)[1] + FILES.get(table, ''), safe='/')
+    body = json.dumps(dict(query=query, response={'format': 'json-stat'})).encode() if query else None
+    target = None
+    if body and cache_dir:
+        target = cache_dir / hashlib.sha256(path.encode() + body).hexdigest()
+        if target and target.exists():
+            try:
+                return json.loads(gzip.decompress(target.read_bytes()))
+            except (OSError, EOFError, ValueError):
+                target.unlink()
+    for attempt in range(10):
         try:
-            return json.loads(subprocess.check_output(cmd))
-        except (subprocess.CalledProcessError, json.JSONDecodeError):
-            if attempt == 8:
+            if connection is None or connection.sock is None:
+                connection = HTTPSConnection('statistik.tillvaxtanalys.se', timeout=12)
+                connection.connect()
+                connection.sock.settimeout(120)
+            connection.request('POST' if body else 'GET', path, body,
+                               {'Content-Type': 'application/json'} if body else {})
+            response = connection.getresponse()
+            raw = response.read()
+            if response.status != 200:
+                raise OSError(f'HTTP {response.status}')
+            data = json.loads(raw)
+            if target:
+                temp = target.with_suffix('.tmp')
+                temp.write_bytes(gzip.compress(raw, mtime=0))
+                temp.replace(target)
+            return data
+        except (HTTPException, OSError, ValueError) as error:
+            if connection:
+                connection.close()
+            connection = None
+            if attempt == 9:
                 raise
+            print('Nytt försök', table, error, flush=True)
             time.sleep(min(2 ** (attempt + 1), 45))
 
 
@@ -180,7 +210,12 @@ def process(table, meta, level, regions, months, years, ref, files):
 
 
 def main():
+    global cache_dir
     current = versions()
+    if os.getenv('TA_CACHE'):
+        version = hashlib.sha256(json.dumps(current, sort_keys=True).encode()).hexdigest()
+        cache_dir = Path(os.environ['TA_CACHE']) / version
+        cache_dir.mkdir(parents=True, exist_ok=True)
     manifest = OUT / 'manifest.json'
     old = json.loads(manifest.read_text()) if manifest.exists() else {}
     if (old.get('updated') == current and os.getenv('FORCE') != 'true'
