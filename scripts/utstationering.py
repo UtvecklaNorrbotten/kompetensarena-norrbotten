@@ -207,6 +207,12 @@ def main():
     zone = ZoneInfo("Europe/Stockholm")
     today = datetime.now(zone).date()
     day = today.isoformat()
+    path = Path("data/utstationering") / (day[:7] + ".json")
+    month = read(path)
+    national = month.get("00", {})
+    if national.get("senast") == day and national["dagar"] > 1:
+        print("Dagens observation finns redan i månadssumman")
+        return
     doc = page()
     names = {o["value"]: o.get_text(strip=True) for o in doc.select("#C option[value]")
              if re.fullmatch(r"\d{4}", o["value"])}
@@ -266,8 +272,10 @@ def main():
     state = {"date": day, "rows": rows}
     if protected_store(state).get("stored") != len(rows) or protected_store(date=day) != state:
         raise RuntimeError("Avvikelse vid återläsning av skyddat uttag")
-    path = Path("data/utstationering") / (day[:7] + ".json")
-    month = read(path)
+    # På första mätdagen ska månaden spegla exakt det verifierade uttaget,
+    # även om detaljtäckningen ändrats sedan föregående körning.
+    if national.get("senast") == day:
+        month.clear()
     update(month, day, names, rows.values())
     write(path, month)
 
