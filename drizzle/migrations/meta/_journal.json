@@ -351,6 +351,13 @@
       "when": 1796648334634,
       "tag": "0049_af_yrkesbarometer_scoped_refresh_deletes",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797523903327,
+      "tag": "0050_create_av_postings",
+      "breakpoints": true
     }
   ]
 }

@@ -1320,6 +1320,25 @@ export type Database = {
           },
         ]
       }
+      av_postings: {
+        Row: {
+          collected_at: string
+          observed: string
+          records: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          collected_at?: string
+          observed: string
+          records: NonNullable<Json>
+        }
+        Update: {
+          collected_at?: string
+          observed?: string
+          records?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       company_account_allocations: {
         Row: {
           account_id: number
