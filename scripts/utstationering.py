@@ -40,11 +40,12 @@ def form_data(doc, code):
     return fields
 
 
-def collect(doc, code, method="POST"):
+def collect(doc, code, method="POST", recovery=None):
     fields = form_data(doc, code)
     result = page(data=fields) if method == "POST" else page(
         params={k: v for k, v in fields.items() if not k.startswith("_")})
     rows = {}
+    total = 0
     for number in range(1, 101):
         main = result.select_one("main")
         trs = main.select("tbody tr")
@@ -58,14 +59,30 @@ def collect(doc, code, method="POST"):
             employer, place, count, *_ = [td.get_text(" ", strip=True) for td in tr.select("td")]
             url = urljoin(URL, tr.select_one("a[href]")["href"])
             key = str(UUID(parse_qs(urlsplit(url).query)["id"][0]))
-            if key in rows or not employer or not place:
-                raise ValueError(f"{code} dubblett eller tomt fält")
-            rows[key] = dict(n=int("".join(count.split())), employer=employer,
+            if not employer or not place:
+                raise ValueError(f"{code} tomt fält")
+            total += 1
+            item = dict(n=int("".join(count.split())), employer=employer,
                              place=place, url=url, geo=code)
+            if key in rows and (recovery is None or rows[key] != item):
+                raise ValueError(f"{code} dubblett")
+            rows[key] = item
         link = result.select_one('a[rel=next]')
         if not link:
             if any(a.get_text(strip=True) == "Nästa" for a in main.select("a[href]")):
                 raise ValueError("Okänd sidindelning")
+            if len(rows) < total:
+                previous = recovery.get("rows", {})
+                if recovery.get("total") != total or any(previous[k] != rows[k] for k in previous.keys() & rows.keys()):
+                    previous = {}
+                merged = previous | rows
+                if len(merged) > total:
+                    merged = rows
+                recovery.update(total=total, rows=merged)
+                print("Sidöverlapp", code, len(rows), len(merged), total)
+                if len(merged) != total:
+                    raise ValueError(f"{code} dubblett")
+                return merged
             return rows
         url = urljoin(URL, link["href"])
         query = parse_qs(urlsplit(url).query)
@@ -199,15 +216,17 @@ def main():
     old = previous.get("rows", {})
     rows = {}
     for code in sorted(names, key=lambda c: (not c.startswith("25"), c)):
-        for attempt in range(4):
+        recovery = {}
+        for attempt in range(6):
             try:
-                batch = collect(doc, code)
+                batch = collect(doc, code, recovery=recovery)
                 break
             except requests.HTTPError as error:
-                if error.response.status_code == 429 or attempt == 3:
+                if error.response.status_code == 429 or attempt == 5:
                     raise
-            except (requests.RequestException, ValueError):
-                if attempt == 3:
+            except (requests.RequestException, ValueError) as exc:
+                print("Kontroll", code, type(exc).__name__, "överlapp" if recovery else "sökresultat")
+                if attempt == 5:
                     raise
             print("Nytt formulärförsök", code)
             doc = page()
