@@ -53,3 +53,12 @@ class TestAV(unittest.TestCase):
         self.assertEqual(result["ogiltiga_perioder"], 1)
         self.assertEqual(result["unika_id_per_grupp"]["yrkeskod"], {"0010": 1})
 
+
+    def test_recheck(self):
+        m = {}
+        row = dict(n=20, employer="a", place="b", geo="2582")
+        for r in (row, dict(row, bransch={"43": 20}), row):
+            update(m, "2026-12-17", ["2582"], [r])
+        self.assertEqual(m["00"]["bransch"], {"43": 20})
+        self.assertEqual(m["25"]["dagar"], 1)
+        self.assertEqual(m["2582"]["persondagar"], 20)

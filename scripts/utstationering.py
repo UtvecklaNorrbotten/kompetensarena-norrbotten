@@ -116,6 +116,16 @@ def day_values(rows):
 
 
 def update(month, day, codes, rows):
+    # En omkörning kan förbättra täckningen på månadens första mätdag.
+    # När fler dagar summerats saknas underlag för att ersätta en enskild dag.
+    rows = list(rows)
+    national = month.get("00", {})
+    if national.get("senast") == day and national["dagar"] == 1:
+        current = day_values(rows)
+        def known(stats, key):
+            return sum(n for k, n in stats[key].items() if k not in ("00", "Okänt"))
+        if all(known(current, k) >= known(national, k) for k in ("land", "bransch", "yrke")):
+            month.clear()
     groups = defaultdict(list)
     for row in rows:
         for geo in (row["geo"], row["geo"][:2], "00"):
@@ -185,8 +195,10 @@ def main():
     pending = []
     for key, row in rows.items():
         prev = old.get(key, {})
-        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
-            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked")})
+        if prev.get("bransch") and "00" not in prev["bransch"]:
+            prev["schema"] = 2
+        if prev.get("checked") and prev.get("schema") == 2 and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
+            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "schema")})
             if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
                 continue
         pending.append(key)
@@ -197,6 +209,7 @@ def main():
         try:
             row.update(details(page(row["url"]), names[row["geo"]], row["n"]))
             row["checked"] = day
+            row["schema"] = 2
         except (ValueError, requests.RequestException, AttributeError) as exc:
             errors += 1
             if isinstance(exc, requests.HTTPError) and exc.response.status_code == 429:
@@ -218,3 +231,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
