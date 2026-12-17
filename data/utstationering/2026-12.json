@@ -1,0 +1,6639 @@
+{
+ "00": {
+  "adresser_summa": 1828,
+  "arbetsgivarnamn_summa": 1830,
+  "bransch": {
+   "00": 323,
+   "01": 36,
+   "08": 43,
+   "09": 27,
+   "21": 28,
+   "22": 20,
+   "23": 43,
+   "24": 50,
+   "25": 196,
+   "28": 106,
+   "29": 82,
+   "32": 3,
+   "33": 452,
+   "35": 120,
+   "39": 53,
+   "41": 1641,
+   "42": 1218,
+   "43": 3547,
+   "47": 4,
+   "49": 211,
+   "52": 9,
+   "61": 8,
+   "62": 85,
+   "63": 26,
+   "70": 21,
+   "71": 141,
+   "72": 2,
+   "74": 68,
+   "77": 87,
+   "78": 149,
+   "79": 1,
+   "81": 53,
+   "82": 13,
+   "96": 7,
+   "Okänt": 12898
+  },
+  "dagar": 1,
+  "land": {
+   "Belgien": 3,
+   "Bosnien och Hercegovina": 177,
+   "Brasilien": 3,
+   "Bulgarien": 19,
+   "Danmark": 130,
+   "Estland": 663,
+   "Finland": 1676,
+   "Frankrike": 158,
+   "Hongkong": 42,
+   "Indien": 1673,
+   "Irland, Eire": 1152,
+   "Italien": 351,
+   "Kina": 60,
+   "Kroatien": 162,
+   "Lettland": 1010,
+   "Litauen": 1834,
+   "Luxemborg": 2,
+   "Nederländerna": 61,
+   "Nordmakedonien": 5,
+   "Norge": 60,
+   "Okänt": 8529,
+   "Polen": 2212,
+   "Portugal": 52,
+   "Rumänien": 459,
+   "Schweiz": 36,
+   "Serbien": 2,
+   "Singapore": 130,
+   "Slovakien": 116,
+   "Spanien": 53,
+   "Storbritannien och Nordirland": 408,
+   "Swaziland": 64,
+   "Sydafrika": 2,
+   "Tjeckien": 86,
+   "Turkiet": 1,
+   "Tyskland": 347,
+   "USA": 3,
+   "Ungern": 10,
+   "Åland": 17,
+   "Österrike": 3
+  },
+  "max": 21771,
+  "medel": 21771.0,
+  "min": 21771,
+  "persondagar": 21771,
+  "poster_summa": 3272,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 21771
+  }
+ },
+ "01": {
+  "adresser_summa": 463,
+  "arbetsgivarnamn_summa": 467,
+  "bransch": {
+   "00": 70,
+   "21": 15,
+   "22": 17,
+   "33": 19,
+   "41": 71,
+   "42": 363,
+   "43": 244,
+   "49": 22,
+   "62": 74,
+   "Okänt": 3652
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 33,
+   "Estland": 34,
+   "Indien": 1555,
+   "Italien": 37,
+   "Kina": 60,
+   "Kroatien": 29,
+   "Lettland": 211,
+   "Norge": 18,
+   "Okänt": 1929,
+   "Polen": 502,
+   "Portugal": 19,
+   "Rumänien": 46,
+   "Tyskland": 57,
+   "Åland": 17
+  },
+  "max": 4547,
+  "medel": 4547.0,
+  "min": 4547,
+  "persondagar": 4547,
+  "poster_summa": 696,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4547
+  }
+ },
+ "0114": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 11,
+  "bransch": {
+   "41": 18,
+   "Okänt": 30
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 18,
+   "Okänt": 30
+  },
+  "max": 48,
+  "medel": 48.0,
+  "min": 48,
+  "persondagar": 48,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 48
+  }
+ },
+ "0115": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 26
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 26
+  },
+  "max": 26,
+  "medel": 26.0,
+  "min": 26,
+  "persondagar": 26,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 26
+  }
+ },
+ "0117": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 45
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 21,
+   "Polen": 24
+  },
+  "max": 45,
+  "medel": 45.0,
+  "min": 45,
+  "persondagar": 45,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 45
+  }
+ },
+ "0120": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 15
+  },
+  "max": 15,
+  "medel": 15.0,
+  "min": 15,
+  "persondagar": 15,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 15
+  }
+ },
+ "0123": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 11,
+  "bransch": {
+   "Okänt": 37
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 37
+  },
+  "max": 37,
+  "medel": 37.0,
+  "min": 37,
+  "persondagar": 37,
+  "poster_summa": 11,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 37
+  }
+ },
+ "0125": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "42": 55,
+   "Okänt": 32
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 32,
+   "Polen": 55
+  },
+  "max": 87,
+  "medel": 87.0,
+  "min": 87,
+  "persondagar": 87,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 87
+  }
+ },
+ "0126": {
+  "adresser_summa": 12,
+  "arbetsgivarnamn_summa": 11,
+  "bransch": {
+   "Okänt": 58
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 58
+  },
+  "max": 58,
+  "medel": 58.0,
+  "min": 58,
+  "persondagar": 58,
+  "poster_summa": 12,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 58
+  }
+ },
+ "0127": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "41": 14,
+   "42": 1,
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 15,
+   "Okänt": 24
+  },
+  "max": 39,
+  "medel": 39.0,
+  "min": 39,
+  "persondagar": 39,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 39
+  }
+ },
+ "0128": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0136": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 17,
+  "bransch": {
+   "22": 17,
+   "Okänt": 226
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 17,
+   "Lettland": 173,
+   "Okänt": 53
+  },
+  "max": 243,
+  "medel": 243.0,
+  "min": 243,
+  "persondagar": 243,
+  "poster_summa": 17,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 243
+  }
+ },
+ "0138": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 26
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 26
+  },
+  "max": 26,
+  "medel": 26.0,
+  "min": 26,
+  "persondagar": 26,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 26
+  }
+ },
+ "0139": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "Okänt": 48
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 48
+  },
+  "max": 48,
+  "medel": 48.0,
+  "min": 48,
+  "persondagar": 48,
+  "poster_summa": 11,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 48
+  }
+ },
+ "0140": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "43": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Polen": 18
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "0160": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "41": 20,
+   "Okänt": 34
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 20,
+   "Okänt": 34
+  },
+  "max": 54,
+  "medel": 54.0,
+  "min": 54,
+  "persondagar": 54,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 54
+  }
+ },
+ "0162": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 9,
+  "bransch": {
+   "Okänt": 27
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 27
+  },
+  "max": 27,
+  "medel": 27.0,
+  "min": 27,
+  "persondagar": 27,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 27
+  }
+ },
+ "0163": {
+  "adresser_summa": 16,
+  "arbetsgivarnamn_summa": 15,
+  "bransch": {
+   "41": 19,
+   "42": 23,
+   "Okänt": 47
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 19,
+   "Okänt": 47,
+   "Polen": 23
+  },
+  "max": 89,
+  "medel": 89.0,
+  "min": 89,
+  "persondagar": 89,
+  "poster_summa": 18,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 89
+  }
+ },
+ "0180": {
+  "adresser_summa": 209,
+  "arbetsgivarnamn_summa": 283,
+  "bransch": {
+   "00": 70,
+   "33": 19,
+   "42": 152,
+   "43": 102,
+   "62": 74,
+   "Okänt": 2401
+  },
+  "dagar": 1,
+  "land": {
+   "Indien": 1555,
+   "Italien": 37,
+   "Kina": 19,
+   "Norge": 18,
+   "Okänt": 918,
+   "Polen": 171,
+   "Portugal": 19,
+   "Rumänien": 46,
+   "Tyskland": 35
+  },
+  "max": 2818,
+  "medel": 2818.0,
+  "min": 2818,
+  "persondagar": 2818,
+  "poster_summa": 354,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2818
+  }
+ },
+ "0181": {
+  "adresser_summa": 30,
+  "arbetsgivarnamn_summa": 43,
+  "bransch": {
+   "43": 75,
+   "Okänt": 136
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 16,
+   "Okänt": 136,
+   "Polen": 59
+  },
+  "max": 211,
+  "medel": 211.0,
+  "min": 211,
+  "persondagar": 211,
+  "poster_summa": 48,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 211
+  }
+ },
+ "0182": {
+  "adresser_summa": 24,
+  "arbetsgivarnamn_summa": 25,
+  "bransch": {
+   "21": 15,
+   "42": 114,
+   "43": 20,
+   "Okänt": 67
+  },
+  "dagar": 1,
+  "land": {
+   "Kina": 15,
+   "Okänt": 67,
+   "Polen": 134
+  },
+  "max": 216,
+  "medel": 216.0,
+  "min": 216,
+  "persondagar": 216,
+  "poster_summa": 30,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 216
+  }
+ },
+ "0183": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 9,
+  "bransch": {
+   "Okänt": 48
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 48
+  },
+  "max": 48,
+  "medel": 48.0,
+  "min": 48,
+  "persondagar": 48,
+  "poster_summa": 11,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 48
+  }
+ },
+ "0184": {
+  "adresser_summa": 52,
+  "arbetsgivarnamn_summa": 69,
+  "bransch": {
+   "42": 18,
+   "Okänt": 221
+  },
+  "dagar": 1,
+  "land": {
+   "Kina": 26,
+   "Okänt": 178,
+   "Polen": 18,
+   "Åland": 17
+  },
+  "max": 239,
+  "medel": 239.0,
+  "min": 239,
+  "persondagar": 239,
+  "poster_summa": 82,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 239
+  }
+ },
+ "0186": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "0187": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "0188": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "Okänt": 38
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 38
+  },
+  "max": 38,
+  "medel": 38.0,
+  "min": 38,
+  "persondagar": 38,
+  "poster_summa": 12,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 38
+  }
+ },
+ "0191": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "43": 29,
+   "49": 22,
+   "Okänt": 21
+  },
+  "dagar": 1,
+  "land": {
+   "Kroatien": 29,
+   "Okänt": 21,
+   "Tyskland": 22
+  },
+  "max": 72,
+  "medel": 72.0,
+  "min": 72,
+  "persondagar": 72,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 72
+  }
+ },
+ "0192": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 40
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 40
+  },
+  "max": 40,
+  "medel": 40.0,
+  "min": 40,
+  "persondagar": 40,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 40
+  }
+ },
+ "03": {
+  "adresser_summa": 45,
+  "arbetsgivarnamn_summa": 42,
+  "bransch": {
+   "41": 47,
+   "43": 25,
+   "Okänt": 160
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 17,
+   "Okänt": 141,
+   "Polen": 74
+  },
+  "max": 232,
+  "medel": 232.0,
+  "min": 232,
+  "persondagar": 232,
+  "poster_summa": 49,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 232
+  }
+ },
+ "0305": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5
+  },
+  "max": 5,
+  "medel": 5.0,
+  "min": 5,
+  "persondagar": 5,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5
+  }
+ },
+ "0319": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 15
+  },
+  "max": 15,
+  "medel": 15.0,
+  "min": 15,
+  "persondagar": 15,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 15
+  }
+ },
+ "0330": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0331": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0360": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "0380": {
+  "adresser_summa": 24,
+  "arbetsgivarnamn_summa": 20,
+  "bransch": {
+   "41": 32,
+   "Okänt": 81
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 17,
+   "Okänt": 62,
+   "Polen": 34
+  },
+  "max": 113,
+  "medel": 113.0,
+  "min": 113,
+  "persondagar": 113,
+  "poster_summa": 24,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 113
+  }
+ },
+ "0381": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "41": 15,
+   "43": 25,
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 24,
+   "Polen": 40
+  },
+  "max": 64,
+  "medel": 64.0,
+  "min": 64,
+  "persondagar": 64,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 64
+  }
+ },
+ "0382": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 9,
+  "bransch": {
+   "Okänt": 33
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 33
+  },
+  "max": 33,
+  "medel": 33.0,
+  "min": 33,
+  "persondagar": 33,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 33
+  }
+ },
+ "04": {
+  "adresser_summa": 58,
+  "arbetsgivarnamn_summa": 91,
+  "bransch": {
+   "33": 62,
+   "43": 264,
+   "49": 48,
+   "Okänt": 383
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 173,
+   "Italien": 62,
+   "Kroatien": 30,
+   "Lettland": 86,
+   "Litauen": 19,
+   "Nederländerna": 22,
+   "Okänt": 299,
+   "Polen": 46,
+   "Tyskland": 20
+  },
+  "max": 757,
+  "medel": 757.0,
+  "min": 757,
+  "persondagar": 757,
+  "poster_summa": 105,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 757
+  }
+ },
+ "0428": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "0461": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0480": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "43": 46,
+   "Okänt": 88
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 58,
+   "Okänt": 30,
+   "Polen": 46
+  },
+  "max": 134,
+  "medel": 134.0,
+  "min": 134,
+  "persondagar": 134,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 134
+  }
+ },
+ "0481": {
+  "adresser_summa": 11,
+  "arbetsgivarnamn_summa": 28,
+  "bransch": {
+   "33": 62,
+   "43": 52,
+   "Okänt": 87
+  },
+  "dagar": 1,
+  "land": {
+   "Italien": 62,
+   "Kroatien": 30,
+   "Nederländerna": 22,
+   "Okänt": 87
+  },
+  "max": 201,
+  "medel": 201.0,
+  "min": 201,
+  "persondagar": 201,
+  "poster_summa": 30,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 201
+  }
+ },
+ "0482": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "Okänt": 41
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 41
+  },
+  "max": 41,
+  "medel": 41.0,
+  "min": 41,
+  "persondagar": 41,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 41
+  }
+ },
+ "0483": {
+  "adresser_summa": 12,
+  "arbetsgivarnamn_summa": 17,
+  "bransch": {
+   "43": 71,
+   "49": 28,
+   "Okänt": 39
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 52,
+   "Lettland": 28,
+   "Litauen": 19,
+   "Okänt": 39
+  },
+  "max": 138,
+  "medel": 138.0,
+  "min": 138,
+  "persondagar": 138,
+  "poster_summa": 19,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 138
+  }
+ },
+ "0484": {
+  "adresser_summa": 19,
+  "arbetsgivarnamn_summa": 28,
+  "bransch": {
+   "43": 95,
+   "49": 20,
+   "Okänt": 100
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 121,
+   "Okänt": 74,
+   "Tyskland": 20
+  },
+  "max": 215,
+  "medel": 215.0,
+  "min": 215,
+  "persondagar": 215,
+  "poster_summa": 30,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 215
+  }
+ },
+ "0486": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 23
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 23
+  },
+  "max": 23,
+  "medel": 23.0,
+  "min": 23,
+  "persondagar": 23,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 23
+  }
+ },
+ "0488": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "05": {
+  "adresser_summa": 58,
+  "arbetsgivarnamn_summa": 68,
+  "bransch": {
+   "28": 22,
+   "33": 23,
+   "41": 19,
+   "43": 32,
+   "78": 17,
+   "Okänt": 255
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 32,
+   "Irland, Eire": 36,
+   "Okänt": 219,
+   "Polen": 41,
+   "Storbritannien och Nordirland": 17,
+   "Tyskland": 23
+  },
+  "max": 368,
+  "medel": 368.0,
+  "min": 368,
+  "persondagar": 368,
+  "poster_summa": 78,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 368
+  }
+ },
+ "0509": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0512": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "0513": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "0560": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "0561": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0562": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 15,
+  "bransch": {
+   "Okänt": 46
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 46
+  },
+  "max": 46,
+  "medel": 46.0,
+  "min": 46,
+  "persondagar": 46,
+  "poster_summa": 16,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 46
+  }
+ },
+ "0563": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "0580": {
+  "adresser_summa": 21,
+  "arbetsgivarnamn_summa": 21,
+  "bransch": {
+   "78": 17,
+   "Okänt": 102
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 36,
+   "Okänt": 66,
+   "Storbritannien och Nordirland": 17
+  },
+  "max": 119,
+  "medel": 119.0,
+  "min": 119,
+  "persondagar": 119,
+  "poster_summa": 23,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 119
+  }
+ },
+ "0581": {
+  "adresser_summa": 15,
+  "arbetsgivarnamn_summa": 22,
+  "bransch": {
+   "28": 22,
+   "33": 23,
+   "41": 19,
+   "43": 32,
+   "Okänt": 61
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 32,
+   "Okänt": 61,
+   "Polen": 41,
+   "Tyskland": 23
+  },
+  "max": 157,
+  "medel": 157.0,
+  "min": 157,
+  "persondagar": 157,
+  "poster_summa": 24,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 157
+  }
+ },
+ "0582": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0583": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 18
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "0584": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "0586": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "06": {
+  "adresser_summa": 46,
+  "arbetsgivarnamn_summa": 40,
+  "bransch": {
+   "28": 35,
+   "49": 22,
+   "Okänt": 186
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 22,
+   "Okänt": 186,
+   "Schweiz": 35
+  },
+  "max": 243,
+  "medel": 243.0,
+  "min": 243,
+  "persondagar": 243,
+  "poster_summa": 52,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 243
+  }
+ },
+ "0604": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0617": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "0642": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0643": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0662": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "0665": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 29
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 29
+  },
+  "max": 29,
+  "medel": 29.0,
+  "min": 29,
+  "persondagar": 29,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 29
+  }
+ },
+ "0680": {
+  "adresser_summa": 23,
+  "arbetsgivarnamn_summa": 21,
+  "bransch": {
+   "49": 22,
+   "Okänt": 104
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 22,
+   "Okänt": 104
+  },
+  "max": 126,
+  "medel": 126.0,
+  "min": 126,
+  "persondagar": 126,
+  "poster_summa": 27,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 126
+  }
+ },
+ "0682": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "28": 35,
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6,
+   "Schweiz": 35
+  },
+  "max": 41,
+  "medel": 41.0,
+  "min": 41,
+  "persondagar": 41,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 41
+  }
+ },
+ "0683": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "0684": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "0685": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "0686": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "0687": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "07": {
+  "adresser_summa": 27,
+  "arbetsgivarnamn_summa": 18,
+  "bransch": {
+   "01": 28,
+   "Okänt": 65
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 65,
+   "Rumänien": 28
+  },
+  "max": 93,
+  "medel": 93.0,
+  "min": 93,
+  "persondagar": 93,
+  "poster_summa": 29,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 93
+  }
+ },
+ "0760": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "01": 28,
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5,
+   "Rumänien": 28
+  },
+  "max": 33,
+  "medel": 33.0,
+  "min": 33,
+  "persondagar": 33,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 33
+  }
+ },
+ "0761": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0763": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "0764": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "0765": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 17
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 17
+  },
+  "max": 17,
+  "medel": 17.0,
+  "min": 17,
+  "persondagar": 17,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 17
+  }
+ },
+ "0767": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "0780": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "0781": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 24
+  },
+  "max": 24,
+  "medel": 24.0,
+  "min": 24,
+  "persondagar": 24,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 24
+  }
+ },
+ "08": {
+  "adresser_summa": 22,
+  "arbetsgivarnamn_summa": 66,
+  "bransch": {
+   "25": 16,
+   "39": 53,
+   "41": 38,
+   "43": 116,
+   "Okänt": 220
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 54,
+   "Litauen": 82,
+   "Okänt": 199,
+   "Polen": 66,
+   "Slovakien": 42
+  },
+  "max": 443,
+  "medel": 443.0,
+  "min": 443,
+  "persondagar": 443,
+  "poster_summa": 69,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 443
+  }
+ },
+ "0821": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0834": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0840": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0860": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 15
+  },
+  "max": 15,
+  "medel": 15.0,
+  "min": 15,
+  "persondagar": 15,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 15
+  }
+ },
+ "0861": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 34,
+  "bransch": {
+   "25": 16,
+   "41": 21,
+   "43": 46,
+   "Okänt": 115
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 29,
+   "Okänt": 94,
+   "Polen": 33,
+   "Slovakien": 42
+  },
+  "max": 198,
+  "medel": 198.0,
+  "min": 198,
+  "persondagar": 198,
+  "poster_summa": 35,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 198
+  }
+ },
+ "0862": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "0880": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 11
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 11
+  },
+  "max": 11,
+  "medel": 11.0,
+  "min": 11,
+  "persondagar": 11,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 11
+  }
+ },
+ "0881": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "43": 54,
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 54,
+   "Okänt": 15
+  },
+  "max": 69,
+  "medel": 69.0,
+  "min": 69,
+  "persondagar": 69,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 69
+  }
+ },
+ "0882": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 14,
+  "bransch": {
+   "39": 53,
+   "43": 16,
+   "Okänt": 44
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 53,
+   "Okänt": 44,
+   "Polen": 16
+  },
+  "max": 113,
+  "medel": 113.0,
+  "min": 113,
+  "persondagar": 113,
+  "poster_summa": 14,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 113
+  }
+ },
+ "0883": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "41": 17,
+   "Okänt": 16
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 16,
+   "Polen": 17
+  },
+  "max": 33,
+  "medel": 33.0,
+  "min": 33,
+  "persondagar": 33,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 33
+  }
+ },
+ "0884": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "0885": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "09": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "0980": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "10": {
+  "adresser_summa": 23,
+  "arbetsgivarnamn_summa": 36,
+  "bransch": {
+   "43": 71,
+   "Okänt": 141
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 74,
+   "Litauen": 42,
+   "Okänt": 96
+  },
+  "max": 212,
+  "medel": 212.0,
+  "min": 212,
+  "persondagar": 212,
+  "poster_summa": 37,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 212
+  }
+ },
+ "1060": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 10,
+  "bransch": {
+   "43": 29,
+   "Okänt": 17
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 29,
+   "Okänt": 17
+  },
+  "max": 46,
+  "medel": 46.0,
+  "min": 46,
+  "persondagar": 46,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 46
+  }
+ },
+ "1080": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 13,
+  "bransch": {
+   "43": 22,
+   "Okänt": 38
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 22,
+   "Okänt": 38
+  },
+  "max": 60,
+  "medel": 60.0,
+  "min": 60,
+  "persondagar": 60,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 60
+  }
+ },
+ "1081": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 50
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 45,
+   "Okänt": 5
+  },
+  "max": 50,
+  "medel": 50.0,
+  "min": 50,
+  "persondagar": 50,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 50
+  }
+ },
+ "1082": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "43": 20,
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 20,
+   "Okänt": 24
+  },
+  "max": 44,
+  "medel": 44.0,
+  "min": 44,
+  "persondagar": 44,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 44
+  }
+ },
+ "1083": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 12
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 12
+  },
+  "max": 12,
+  "medel": 12.0,
+  "min": 12,
+  "persondagar": 12,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 12
+  }
+ },
+ "12": {
+  "adresser_summa": 179,
+  "arbetsgivarnamn_summa": 249,
+  "bransch": {
+   "00": 19,
+   "33": 17,
+   "41": 51,
+   "43": 236,
+   "49": 19,
+   "Okänt": 1128
+  },
+  "dagar": 1,
+  "land": {
+   "Bulgarien": 19,
+   "Estland": 38,
+   "Finland": 16,
+   "Irland, Eire": 16,
+   "Lettland": 124,
+   "Litauen": 50,
+   "Okänt": 1023,
+   "Polen": 165,
+   "Portugal": 19
+  },
+  "max": 1470,
+  "medel": 1470.0,
+  "min": 1470,
+  "persondagar": 1470,
+  "poster_summa": 328,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1470
+  }
+ },
+ "1214": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "1230": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "41": 16,
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 16,
+   "Okänt": 10
+  },
+  "max": 26,
+  "medel": 26.0,
+  "min": 26,
+  "persondagar": 26,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 26
+  }
+ },
+ "1231": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "1233": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "1256": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "1257": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1260": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1261": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "49": 19,
+   "Okänt": 28
+  },
+  "dagar": 1,
+  "land": {
+   "Bulgarien": 19,
+   "Okänt": 28
+  },
+  "max": 47,
+  "medel": 47.0,
+  "min": 47,
+  "persondagar": 47,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 47
+  }
+ },
+ "1262": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 11
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 11
+  },
+  "max": 11,
+  "medel": 11.0,
+  "min": 11,
+  "persondagar": 11,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 11
+  }
+ },
+ "1263": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "41": 19,
+   "Okänt": 23
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 23,
+   "Portugal": 19
+  },
+  "max": 42,
+  "medel": 42.0,
+  "min": 42,
+  "persondagar": 42,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 42
+  }
+ },
+ "1264": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 10
+  },
+  "max": 10,
+  "medel": 10.0,
+  "min": 10,
+  "persondagar": 10,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 10
+  }
+ },
+ "1265": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1266": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1267": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1270": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "1272": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "1273": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5
+  },
+  "max": 5,
+  "medel": 5.0,
+  "min": 5,
+  "persondagar": 5,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5
+  }
+ },
+ "1275": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "1276": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1277": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1278": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "1280": {
+  "adresser_summa": 52,
+  "arbetsgivarnamn_summa": 94,
+  "bransch": {
+   "Okänt": 377
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 377
+  },
+  "max": 377,
+  "medel": 377.0,
+  "min": 377,
+  "persondagar": 377,
+  "poster_summa": 123,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 377
+  }
+ },
+ "1281": {
+  "adresser_summa": 32,
+  "arbetsgivarnamn_summa": 36,
+  "bransch": {
+   "41": 16,
+   "43": 19,
+   "Okänt": 120
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 120,
+   "Polen": 35
+  },
+  "max": 155,
+  "medel": 155.0,
+  "min": 155,
+  "persondagar": 155,
+  "poster_summa": 47,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 155
+  }
+ },
+ "1282": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 28,
+  "bransch": {
+   "33": 17,
+   "43": 66,
+   "Okänt": 94
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 18,
+   "Finland": 16,
+   "Litauen": 32,
+   "Okänt": 94,
+   "Polen": 17
+  },
+  "max": 177,
+  "medel": 177.0,
+  "min": 177,
+  "persondagar": 177,
+  "poster_summa": 30,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 177
+  }
+ },
+ "1283": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 20,
+  "bransch": {
+   "Okänt": 96
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 96
+  },
+  "max": 96,
+  "medel": 96.0,
+  "min": 96,
+  "persondagar": 96,
+  "poster_summa": 25,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 96
+  }
+ },
+ "1284": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1285": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 28,
+  "bransch": {
+   "43": 127,
+   "Okänt": 95
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 20,
+   "Litauen": 18,
+   "Okänt": 95,
+   "Polen": 89
+  },
+  "max": 222,
+  "medel": 222.0,
+  "min": 222,
+  "persondagar": 222,
+  "poster_summa": 28,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 222
+  }
+ },
+ "1286": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 10
+  },
+  "max": 10,
+  "medel": 10.0,
+  "min": 10,
+  "persondagar": 10,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 10
+  }
+ },
+ "1287": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 20
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 20
+  },
+  "max": 20,
+  "medel": 20.0,
+  "min": 20,
+  "persondagar": 20,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 20
+  }
+ },
+ "1290": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 12,
+  "bransch": {
+   "00": 19,
+   "43": 24,
+   "Okänt": 135
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 124,
+   "Okänt": 30,
+   "Polen": 24
+  },
+  "max": 178,
+  "medel": 178.0,
+  "min": 178,
+  "persondagar": 178,
+  "poster_summa": 15,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 178
+  }
+ },
+ "1291": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5
+  },
+  "max": 5,
+  "medel": 5.0,
+  "min": 5,
+  "persondagar": 5,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5
+  }
+ },
+ "1292": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "1293": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "13": {
+  "adresser_summa": 36,
+  "arbetsgivarnamn_summa": 42,
+  "bransch": {
+   "33": 16,
+   "41": 25,
+   "43": 17,
+   "49": 20,
+   "Okänt": 181
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 16,
+   "Okänt": 181,
+   "Polen": 42,
+   "Tyskland": 20
+  },
+  "max": 259,
+  "medel": 259.0,
+  "min": 259,
+  "persondagar": 259,
+  "poster_summa": 49,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 259
+  }
+ },
+ "1315": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "1380": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 15,
+  "bransch": {
+   "41": 25,
+   "49": 20,
+   "Okänt": 58
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 58,
+   "Polen": 25,
+   "Tyskland": 20
+  },
+  "max": 103,
+  "medel": 103.0,
+  "min": 103,
+  "persondagar": 103,
+  "poster_summa": 17,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 103
+  }
+ },
+ "1381": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 18
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "1382": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "43": 17,
+   "Okänt": 21
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 21,
+   "Polen": 17
+  },
+  "max": 38,
+  "medel": 38.0,
+  "min": 38,
+  "persondagar": 38,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 38
+  }
+ },
+ "1383": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 15,
+  "bransch": {
+   "33": 16,
+   "Okänt": 58
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 16,
+   "Okänt": 58
+  },
+  "max": 74,
+  "medel": 74.0,
+  "min": 74,
+  "persondagar": 74,
+  "poster_summa": 17,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 74
+  }
+ },
+ "1384": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 17
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 17
+  },
+  "max": 17,
+  "medel": 17.0,
+  "min": 17,
+  "persondagar": 17,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 17
+  }
+ },
+ "14": {
+  "adresser_summa": 334,
+  "arbetsgivarnamn_summa": 378,
+  "bransch": {
+   "00": 29,
+   "28": 16,
+   "33": 109,
+   "41": 56,
+   "42": 265,
+   "43": 294,
+   "49": 43,
+   "71": 20,
+   "74": 46,
+   "Okänt": 1994
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 34,
+   "Finland": 126,
+   "Indien": 86,
+   "Italien": 23,
+   "Kroatien": 55,
+   "Lettland": 89,
+   "Litauen": 74,
+   "Nederländerna": 18,
+   "Okänt": 1615,
+   "Polen": 600,
+   "Rumänien": 17,
+   "Slovakien": 46,
+   "Swaziland": 43,
+   "Tjeckien": 24,
+   "Tyskland": 22
+  },
+  "max": 2872,
+  "medel": 2872.0,
+  "min": 2872,
+  "persondagar": 2872,
+  "poster_summa": 528,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2872
+  }
+ },
+ "1401": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 16
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 16
+  },
+  "max": 16,
+  "medel": 16.0,
+  "min": 16,
+  "persondagar": 16,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 16
+  }
+ },
+ "1402": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "1407": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 10
+  },
+  "max": 10,
+  "medel": 10.0,
+  "min": 10,
+  "persondagar": 10,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 10
+  }
+ },
+ "1415": {
+  "adresser_summa": 13,
+  "arbetsgivarnamn_summa": 30,
+  "bransch": {
+   "33": 20,
+   "43": 47,
+   "Okänt": 128
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 20,
+   "Okänt": 128,
+   "Polen": 31,
+   "Slovakien": 16
+  },
+  "max": 195,
+  "medel": 195.0,
+  "min": 195,
+  "persondagar": 195,
+  "poster_summa": 34,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 195
+  }
+ },
+ "1419": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "49": 27,
+   "Okänt": 7
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 27,
+   "Okänt": 7
+  },
+  "max": 34,
+  "medel": 34.0,
+  "min": 34,
+  "persondagar": 34,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 34
+  }
+ },
+ "1421": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "1427": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3,
+   "Polen": 15
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "1430": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1435": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "1438": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1439": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1440": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 36
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 36
+  },
+  "max": 36,
+  "medel": 36.0,
+  "min": 36,
+  "persondagar": 36,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 36
+  }
+ },
+ "1441": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 11
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 11
+  },
+  "max": 11,
+  "medel": 11.0,
+  "min": 11,
+  "persondagar": 11,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 11
+  }
+ },
+ "1442": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "1443": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1444": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "00": 29,
+   "42": 43
+  },
+  "dagar": 1,
+  "land": {
+   "Kroatien": 29,
+   "Swaziland": 43
+  },
+  "max": 72,
+  "medel": 72.0,
+  "min": 72,
+  "persondagar": 72,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 72
+  }
+ },
+ "1445": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1446": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1447": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1452": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1460": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "1461": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1462": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "43": 26,
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Kroatien": 26,
+   "Okänt": 6
+  },
+  "max": 32,
+  "medel": 32.0,
+  "min": 32,
+  "persondagar": 32,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 32
+  }
+ },
+ "1463": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1465": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1466": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "1470": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "42": 16,
+   "Okänt": 19
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 16,
+   "Okänt": 19
+  },
+  "max": 35,
+  "medel": 35.0,
+  "min": 35,
+  "persondagar": 35,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 35
+  }
+ },
+ "1471": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 16,
+  "bransch": {
+   "28": 16,
+   "33": 44,
+   "42": 7,
+   "43": 1,
+   "Okänt": 35
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 52,
+   "Okänt": 35,
+   "Polen": 16
+  },
+  "max": 103,
+  "medel": 103.0,
+  "min": 103,
+  "persondagar": 103,
+  "poster_summa": 16,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 103
+  }
+ },
+ "1472": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1473": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "1480": {
+  "adresser_summa": 164,
+  "arbetsgivarnamn_summa": 198,
+  "bransch": {
+   "33": 23,
+   "41": 29,
+   "42": 155,
+   "43": 107,
+   "49": 16,
+   "71": 20,
+   "74": 46,
+   "Okänt": 900
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 34,
+   "Finland": 74,
+   "Indien": 86,
+   "Litauen": 20,
+   "Okänt": 774,
+   "Polen": 215,
+   "Rumänien": 17,
+   "Slovakien": 30,
+   "Tjeckien": 24,
+   "Tyskland": 22
+  },
+  "max": 1296,
+  "medel": 1296.0,
+  "min": 1296,
+  "persondagar": 1296,
+  "poster_summa": 261,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1296
+  }
+ },
+ "1481": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "Okänt": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 18
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 10,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "1482": {
+  "adresser_summa": 11,
+  "arbetsgivarnamn_summa": 12,
+  "bransch": {
+   "41": 27,
+   "Okänt": 42
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 27,
+   "Okänt": 42
+  },
+  "max": 69,
+  "medel": 69.0,
+  "min": 69,
+  "persondagar": 69,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 69
+  }
+ },
+ "1484": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 34,
+  "bransch": {
+   "33": 22,
+   "42": 25,
+   "43": 88,
+   "Okänt": 420
+  },
+  "dagar": 1,
+  "land": {
+   "Italien": 23,
+   "Litauen": 34,
+   "Nederländerna": 18,
+   "Okänt": 182,
+   "Polen": 298
+  },
+  "max": 555,
+  "medel": 555.0,
+  "min": 555,
+  "persondagar": 555,
+  "poster_summa": 38,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 555
+  }
+ },
+ "1485": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 13,
+  "bransch": {
+   "Okänt": 48
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 48
+  },
+  "max": 48,
+  "medel": 48.0,
+  "min": 48,
+  "persondagar": 48,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 48
+  }
+ },
+ "1486": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1487": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "42": 19,
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 19,
+   "Okänt": 13
+  },
+  "max": 32,
+  "medel": 32.0,
+  "min": 32,
+  "persondagar": 32,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 32
+  }
+ },
+ "1488": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 9,
+  "bransch": {
+   "Okänt": 42
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 42
+  },
+  "max": 42,
+  "medel": 42.0,
+  "min": 42,
+  "persondagar": 42,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 42
+  }
+ },
+ "1489": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "Okänt": 17
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 17
+  },
+  "max": 17,
+  "medel": 17.0,
+  "min": 17,
+  "persondagar": 17,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 17
+  }
+ },
+ "1490": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "Okänt": 25
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 25
+  },
+  "max": 25,
+  "medel": 25.0,
+  "min": 25,
+  "persondagar": 25,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 25
+  }
+ },
+ "1491": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "1492": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1493": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "43": 25,
+   "Okänt": 26
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 26,
+   "Polen": 25
+  },
+  "max": 51,
+  "medel": 51.0,
+  "min": 51,
+  "persondagar": 51,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 51
+  }
+ },
+ "1494": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "1495": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 11,
+  "bransch": {
+   "Okänt": 49
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 49
+  },
+  "max": 49,
+  "medel": 49.0,
+  "min": 49,
+  "persondagar": 49,
+  "poster_summa": 12,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 49
+  }
+ },
+ "1496": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 12
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 12
+  },
+  "max": 12,
+  "medel": 12.0,
+  "min": 12,
+  "persondagar": 12,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 12
+  }
+ },
+ "1497": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1498": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5
+  },
+  "max": 5,
+  "medel": 5.0,
+  "min": 5,
+  "persondagar": 5,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5
+  }
+ },
+ "1499": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "Okänt": 14
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "17": {
+  "adresser_summa": 29,
+  "arbetsgivarnamn_summa": 30,
+  "bransch": {
+   "Okänt": 90
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 90
+  },
+  "max": 90,
+  "medel": 90.0,
+  "min": 90,
+  "persondagar": 90,
+  "poster_summa": 33,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 90
+  }
+ },
+ "1715": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "1730": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1737": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1760": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1761": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1762": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1763": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1764": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "1765": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1766": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "1780": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "Okänt": 26
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 26
+  },
+  "max": 26,
+  "medel": 26.0,
+  "min": 26,
+  "persondagar": 26,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 26
+  }
+ },
+ "1781": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 28
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 28
+  },
+  "max": 28,
+  "medel": 28.0,
+  "min": 28,
+  "persondagar": 28,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 28
+  }
+ },
+ "1782": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 11
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 11
+  },
+  "max": 11,
+  "medel": 11.0,
+  "min": 11,
+  "persondagar": 11,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 11
+  }
+ },
+ "1783": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "1784": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "1785": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "18": {
+  "adresser_summa": 50,
+  "arbetsgivarnamn_summa": 64,
+  "bransch": {
+   "42": 21,
+   "43": 35,
+   "49": 22,
+   "Okänt": 231
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 16,
+   "Okänt": 215,
+   "Polen": 39,
+   "Tjeckien": 17,
+   "Tyskland": 22
+  },
+  "max": 309,
+  "medel": 309.0,
+  "min": 309,
+  "persondagar": 309,
+  "poster_summa": 75,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 309
+  }
+ },
+ "1814": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "49": 22
+  },
+  "dagar": 1,
+  "land": {
+   "Tyskland": 22
+  },
+  "max": 22,
+  "medel": 22.0,
+  "min": 22,
+  "persondagar": 22,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 22
+  }
+ },
+ "1860": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 12
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 12
+  },
+  "max": 12,
+  "medel": 12.0,
+  "min": 12,
+  "persondagar": 12,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 12
+  }
+ },
+ "1861": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 14,
+  "bransch": {
+   "42": 21,
+   "43": 17,
+   "Okänt": 44
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 44,
+   "Polen": 21,
+   "Tjeckien": 17
+  },
+  "max": 82,
+  "medel": 82.0,
+  "min": 82,
+  "persondagar": 82,
+  "poster_summa": 14,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 82
+  }
+ },
+ "1862": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "1863": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "1864": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "1880": {
+  "adresser_summa": 22,
+  "arbetsgivarnamn_summa": 33,
+  "bransch": {
+   "Okänt": 110
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 110
+  },
+  "max": 110,
+  "medel": 110.0,
+  "min": 110,
+  "persondagar": 110,
+  "poster_summa": 36,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 110
+  }
+ },
+ "1881": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "43": 18,
+   "Okänt": 21
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 21,
+   "Polen": 18
+  },
+  "max": 39,
+  "medel": 39.0,
+  "min": 39,
+  "persondagar": 39,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 39
+  }
+ },
+ "1882": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 16,
+   "Okänt": 8
+  },
+  "max": 24,
+  "medel": 24.0,
+  "min": 24,
+  "persondagar": 24,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 24
+  }
+ },
+ "1883": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "1884": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1885": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 8
+  },
+  "max": 8,
+  "medel": 8.0,
+  "min": 8,
+  "persondagar": 8,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 8
+  }
+ },
+ "19": {
+  "adresser_summa": 37,
+  "arbetsgivarnamn_summa": 65,
+  "bransch": {
+   "00": 48,
+   "41": 78,
+   "43": 42,
+   "Okänt": 272
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 26,
+   "Irland, Eire": 90,
+   "Italien": 32,
+   "Litauen": 16,
+   "Okänt": 230,
+   "Polen": 46
+  },
+  "max": 440,
+  "medel": 440.0,
+  "min": 440,
+  "persondagar": 440,
+  "poster_summa": 70,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 440
+  }
+ },
+ "1904": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1907": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1960": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1961": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "1962": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "1980": {
+  "adresser_summa": 26,
+  "arbetsgivarnamn_summa": 50,
+  "bransch": {
+   "00": 48,
+   "41": 46,
+   "43": 16,
+   "Okänt": 199
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 90,
+   "Litauen": 16,
+   "Okänt": 157,
+   "Polen": 46
+  },
+  "max": 309,
+  "medel": 309.0,
+  "min": 309,
+  "persondagar": 309,
+  "poster_summa": 54,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 309
+  }
+ },
+ "1981": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 9
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 9
+  },
+  "max": 9,
+  "medel": 9.0,
+  "min": 9,
+  "persondagar": 9,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 9
+  }
+ },
+ "1982": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "41": 32,
+   "43": 26,
+   "Okänt": 35
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 26,
+   "Italien": 32,
+   "Okänt": 35
+  },
+  "max": 93,
+  "medel": 93.0,
+  "min": 93,
+  "persondagar": 93,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 93
+  }
+ },
+ "1983": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 23
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 23
+  },
+  "max": 23,
+  "medel": 23.0,
+  "min": 23,
+  "persondagar": 23,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 23
+  }
+ },
+ "1984": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "20": {
+  "adresser_summa": 63,
+  "arbetsgivarnamn_summa": 98,
+  "bransch": {
+   "25": 23,
+   "35": 32,
+   "42": 64,
+   "43": 186,
+   "Okänt": 390
+  },
+  "dagar": 1,
+  "land": {
+   "Indien": 32,
+   "Irland, Eire": 111,
+   "Kroatien": 42,
+   "Litauen": 144,
+   "Okänt": 322,
+   "Polen": 23,
+   "Storbritannien och Nordirland": 21
+  },
+  "max": 695,
+  "medel": 695.0,
+  "min": 695,
+  "persondagar": 695,
+  "poster_summa": 118,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 695
+  }
+ },
+ "2021": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 5
+  },
+  "max": 5,
+  "medel": 5.0,
+  "min": 5,
+  "persondagar": 5,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5
+  }
+ },
+ "2023": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 9,
+  "bransch": {
+   "43": 17,
+   "Okänt": 21
+  },
+  "dagar": 1,
+  "land": {
+   "Kroatien": 17,
+   "Okänt": 21
+  },
+  "max": 38,
+  "medel": 38.0,
+  "min": 38,
+  "persondagar": 38,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 38
+  }
+ },
+ "2026": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2029": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 13,
+  "bransch": {
+   "Okänt": 46
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 46
+  },
+  "max": 46,
+  "medel": 46.0,
+  "min": 46,
+  "persondagar": 46,
+  "poster_summa": 14,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 46
+  }
+ },
+ "2031": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "2034": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2039": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "2061": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "Okänt": 11
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 11
+  },
+  "max": 11,
+  "medel": 11.0,
+  "min": 11,
+  "persondagar": 11,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 11
+  }
+ },
+ "2062": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 12
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 12
+  },
+  "max": 12,
+  "medel": 12.0,
+  "min": 12,
+  "persondagar": 12,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 12
+  }
+ },
+ "2080": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 15,
+  "bransch": {
+   "Okänt": 125
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 68,
+   "Okänt": 57
+  },
+  "max": 125,
+  "medel": 125.0,
+  "min": 125,
+  "persondagar": 125,
+  "poster_summa": 19,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 125
+  }
+ },
+ "2081": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 20,
+  "bransch": {
+   "25": 23,
+   "42": 64,
+   "43": 148,
+   "Okänt": 32
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 43,
+   "Kroatien": 25,
+   "Litauen": 144,
+   "Okänt": 32,
+   "Polen": 23
+  },
+  "max": 267,
+  "medel": 267.0,
+  "min": 267,
+  "persondagar": 267,
+  "poster_summa": 21,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 267
+  }
+ },
+ "2082": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 10
+  },
+  "max": 10,
+  "medel": 10.0,
+  "min": 10,
+  "persondagar": 10,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 10
+  }
+ },
+ "2083": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "2084": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 21,
+  "bransch": {
+   "43": 21,
+   "Okänt": 57
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 57,
+   "Storbritannien och Nordirland": 21
+  },
+  "max": 78,
+  "medel": 78.0,
+  "min": 78,
+  "persondagar": 78,
+  "poster_summa": 21,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 78
+  }
+ },
+ "2085": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 14,
+  "bransch": {
+   "35": 32,
+   "Okänt": 54
+  },
+  "dagar": 1,
+  "land": {
+   "Indien": 32,
+   "Okänt": 54
+  },
+  "max": 86,
+  "medel": 86.0,
+  "min": 86,
+  "persondagar": 86,
+  "poster_summa": 18,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 86
+  }
+ },
+ "21": {
+  "adresser_summa": 64,
+  "arbetsgivarnamn_summa": 165,
+  "bransch": {
+   "00": 50,
+   "21": 13,
+   "22": 3,
+   "24": 5,
+   "25": 23,
+   "35": 75,
+   "41": 190,
+   "42": 95,
+   "43": 288,
+   "78": 81,
+   "81": 53,
+   "Okänt": 1511
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 21,
+   "Irland, Eire": 637,
+   "Lettland": 23,
+   "Litauen": 158,
+   "Okänt": 1067,
+   "Rumänien": 151,
+   "Storbritannien och Nordirland": 309,
+   "Swaziland": 21
+  },
+  "max": 2387,
+  "medel": 2387.0,
+  "min": 2387,
+  "persondagar": 2387,
+  "poster_summa": 286,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2387
+  }
+ },
+ "2101": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2104": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "2121": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2132": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 1
+  },
+  "max": 1,
+  "medel": 1.0,
+  "min": 1,
+  "persondagar": 1,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1
+  }
+ },
+ "2161": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 7
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 7
+  },
+  "max": 7,
+  "medel": 7.0,
+  "min": 7,
+  "persondagar": 7,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 7
+  }
+ },
+ "2180": {
+  "adresser_summa": 36,
+  "arbetsgivarnamn_summa": 114,
+  "bransch": {
+   "00": 19,
+   "35": 75,
+   "41": 43,
+   "42": 21,
+   "43": 222,
+   "78": 42,
+   "Okänt": 1126
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 468,
+   "Litauen": 99,
+   "Okänt": 749,
+   "Rumänien": 37,
+   "Storbritannien och Nordirland": 174,
+   "Swaziland": 21
+  },
+  "max": 1548,
+  "medel": 1548.0,
+  "min": 1548,
+  "persondagar": 1548,
+  "poster_summa": 197,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 1548
+  }
+ },
+ "2181": {
+  "adresser_summa": 16,
+  "arbetsgivarnamn_summa": 59,
+  "bransch": {
+   "00": 31,
+   "41": 147,
+   "42": 74,
+   "43": 66,
+   "78": 39,
+   "81": 53,
+   "Okänt": 361
+  },
+  "dagar": 1,
+  "land": {
+   "Irland, Eire": 169,
+   "Lettland": 23,
+   "Litauen": 36,
+   "Okänt": 294,
+   "Rumänien": 114,
+   "Storbritannien och Nordirland": 135
+  },
+  "max": 771,
+  "medel": 771.0,
+  "min": 771,
+  "persondagar": 771,
+  "poster_summa": 75,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 771
+  }
+ },
+ "2182": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "21": 13,
+   "22": 3,
+   "24": 5,
+   "25": 23,
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 21,
+   "Litauen": 23,
+   "Okänt": 5
+  },
+  "max": 49,
+  "medel": 49.0,
+  "min": 49,
+  "persondagar": 49,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 49
+  }
+ },
+ "2183": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 3
+  },
+  "max": 3,
+  "medel": 3.0,
+  "min": 3,
+  "persondagar": 3,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3
+  }
+ },
+ "2184": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 7
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 7
+  },
+  "max": 7,
+  "medel": 7.0,
+  "min": 7,
+  "persondagar": 7,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 7
+  }
+ },
+ "22": {
+  "adresser_summa": 58,
+  "arbetsgivarnamn_summa": 64,
+  "bransch": {
+   "33": 20,
+   "35": 1,
+   "41": 16,
+   "43": 5,
+   "63": 26,
+   "71": 2,
+   "79": 1,
+   "82": 3,
+   "96": 2,
+   "Okänt": 294
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 56,
+   "Okänt": 217,
+   "Polen": 77,
+   "Storbritannien och Nordirland": 20
+  },
+  "max": 370,
+  "medel": 370.0,
+  "min": 370,
+  "persondagar": 370,
+  "poster_summa": 72,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 370
+  }
+ },
+ "2260": {
+  "adresser_summa": 8,
+  "arbetsgivarnamn_summa": 12,
+  "bransch": {
+   "33": 20,
+   "35": 1,
+   "43": 5,
+   "63": 26,
+   "71": 2,
+   "79": 1,
+   "82": 3,
+   "96": 2,
+   "Okänt": 25
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 25,
+   "Polen": 40,
+   "Storbritannien och Nordirland": 20
+  },
+  "max": 85,
+  "medel": 85.0,
+  "min": 85,
+  "persondagar": 85,
+  "poster_summa": 13,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 85
+  }
+ },
+ "2262": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "41": 16,
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 15,
+   "Polen": 16
+  },
+  "max": 31,
+  "medel": 31.0,
+  "min": 31,
+  "persondagar": 31,
+  "poster_summa": 6,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 31
+  }
+ },
+ "2280": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "2281": {
+  "adresser_summa": 12,
+  "arbetsgivarnamn_summa": 13,
+  "bransch": {
+   "Okänt": 101
+  },
+  "dagar": 1,
+  "land": {
+   "Lettland": 56,
+   "Okänt": 45
+  },
+  "max": 101,
+  "medel": 101.0,
+  "min": 101,
+  "persondagar": 101,
+  "poster_summa": 14,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 101
+  }
+ },
+ "2282": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 8,
+  "bransch": {
+   "Okänt": 40
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 19,
+   "Polen": 21
+  },
+  "max": 40,
+  "medel": 40.0,
+  "min": 40,
+  "persondagar": 40,
+  "poster_summa": 8,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 40
+  }
+ },
+ "2283": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 11,
+  "bransch": {
+   "Okänt": 47
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 47
+  },
+  "max": 47,
+  "medel": 47.0,
+  "min": 47,
+  "persondagar": 47,
+  "poster_summa": 12,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 47
+  }
+ },
+ "2284": {
+  "adresser_summa": 14,
+  "arbetsgivarnamn_summa": 17,
+  "bransch": {
+   "Okänt": 64
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 64
+  },
+  "max": 64,
+  "medel": 64.0,
+  "min": 64,
+  "persondagar": 64,
+  "poster_summa": 17,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 64
+  }
+ },
+ "23": {
+  "adresser_summa": 28,
+  "arbetsgivarnamn_summa": 26,
+  "bransch": {
+   "23": 33,
+   "42": 32,
+   "Okänt": 100
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 32,
+   "Lettland": 33,
+   "Okänt": 100
+  },
+  "max": 165,
+  "medel": 165.0,
+  "min": 165,
+  "persondagar": 165,
+  "poster_summa": 31,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 165
+  }
+ },
+ "2303": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 6
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 6
+  },
+  "max": 6,
+  "medel": 6.0,
+  "min": 6,
+  "persondagar": 6,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 6
+  }
+ },
+ "2305": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 5,
+  "bransch": {
+   "23": 33,
+   "42": 32,
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 32,
+   "Lettland": 33,
+   "Okänt": 4
+  },
+  "max": 69,
+  "medel": 69.0,
+  "min": 69,
+  "persondagar": 69,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 69
+  }
+ },
+ "2309": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 15
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 15
+  },
+  "max": 15,
+  "medel": 15.0,
+  "min": 15,
+  "persondagar": 15,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 15
+  }
+ },
+ "2313": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 12
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 12
+  },
+  "max": 12,
+  "medel": 12.0,
+  "min": 12,
+  "persondagar": 12,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 12
+  }
+ },
+ "2321": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 10
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 10
+  },
+  "max": 10,
+  "medel": 10.0,
+  "min": 10,
+  "persondagar": 10,
+  "poster_summa": 5,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 10
+  }
+ },
+ "2326": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2361": {
+  "adresser_summa": 7,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 24
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 24
+  },
+  "max": 24,
+  "medel": 24.0,
+  "min": 24,
+  "persondagar": 24,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 24
+  }
+ },
+ "2380": {
+  "adresser_summa": 6,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "Okänt": 29
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 29
+  },
+  "max": 29,
+  "medel": 29.0,
+  "min": 29,
+  "persondagar": 29,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 29
+  }
+ },
+ "24": {
+  "adresser_summa": 60,
+  "arbetsgivarnamn_summa": 76,
+  "bransch": {
+   "25": 54,
+   "33": 22,
+   "41": 66,
+   "42": 17,
+   "43": 65,
+   "Okänt": 321
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 17,
+   "Danmark": 22,
+   "Finland": 24,
+   "Litauen": 81,
+   "Okänt": 321,
+   "Polen": 80
+  },
+  "max": 545,
+  "medel": 545.0,
+  "min": 545,
+  "persondagar": 545,
+  "poster_summa": 85,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 545
+  }
+ },
+ "2401": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "43": 21
+  },
+  "dagar": 1,
+  "land": {
+   "Polen": 21
+  },
+  "max": 21,
+  "medel": 21.0,
+  "min": 21,
+  "persondagar": 21,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 21
+  }
+ },
+ "2403": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2404": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 4,
+  "bransch": {
+   "Okänt": 33
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 33
+  },
+  "max": 33,
+  "medel": 33.0,
+  "min": 33,
+  "persondagar": 33,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 33
+  }
+ },
+ "2409": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "41": 7,
+   "42": 17
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 24
+  },
+  "max": 24,
+  "medel": 24.0,
+  "min": 24,
+  "persondagar": 24,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 24
+  }
+ },
+ "2417": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 2
+  },
+  "max": 2,
+  "medel": 2.0,
+  "min": 2,
+  "persondagar": 2,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 2
+  }
+ },
+ "2418": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "Okänt": 18
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 18
+  },
+  "max": 18,
+  "medel": 18.0,
+  "min": 18,
+  "persondagar": 18,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 18
+  }
+ },
+ "2421": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "43": 17,
+   "Okänt": 5
+  },
+  "dagar": 1,
+  "land": {
+   "Bosnien och Hercegovina": 17,
+   "Okänt": 5
+  },
+  "max": 22,
+  "medel": 22.0,
+  "min": 22,
+  "persondagar": 22,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 22
+  }
+ },
+ "2422": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2425": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2460": {
+  "adresser_summa": 1,
+  "arbetsgivarnamn_summa": 1,
+  "bransch": {
+   "Okänt": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 1,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "2462": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2463": {
+  "adresser_summa": 4,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "33": 22,
+   "Okänt": 8
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 22,
+   "Okänt": 8
+  },
+  "max": 30,
+  "medel": 30.0,
+  "min": 30,
+  "persondagar": 30,
+  "poster_summa": 4,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 30
+  }
+ },
+ "2480": {
+  "adresser_summa": 18,
+  "arbetsgivarnamn_summa": 24,
+  "bransch": {
+   "41": 25,
+   "Okänt": 120
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 25,
+   "Okänt": 120
+  },
+  "max": 145,
+  "medel": 145.0,
+  "min": 145,
+  "persondagar": 145,
+  "poster_summa": 24,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 145
+  }
+ },
+ "2481": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "Okänt": 13
+  },
+  "dagar": 1,
+  "land": {
+   "Okänt": 13
+  },
+  "max": 13,
+  "medel": 13.0,
+  "min": 13,
+  "persondagar": 13,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 13
+  }
+ },
+ "2482": {
+  "adresser_summa": 25,
+  "arbetsgivarnamn_summa": 35,
+  "bransch": {
+   "25": 54,
+   "41": 34,
+   "43": 27,
+   "Okänt": 118
+  },
+  "dagar": 1,
+  "land": {
+   "Litauen": 56,
+   "Okänt": 118,
+   "Polen": 59
+  },
+  "max": 233,
+  "medel": 233.0,
+  "min": 233,
+  "persondagar": 233,
+  "poster_summa": 40,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 233
+  }
+ },
+ "25": {
+  "adresser_summa": 143,
+  "arbetsgivarnamn_summa": 311,
+  "bransch": {
+   "00": 107,
+   "01": 8,
+   "08": 43,
+   "09": 27,
+   "23": 10,
+   "24": 45,
+   "25": 80,
+   "28": 33,
+   "29": 82,
+   "32": 3,
+   "33": 164,
+   "35": 12,
+   "41": 984,
+   "42": 361,
+   "43": 1627,
+   "47": 4,
+   "49": 15,
+   "52": 9,
+   "61": 8,
+   "62": 11,
+   "70": 21,
+   "71": 119,
+   "72": 2,
+   "74": 22,
+   "77": 87,
+   "78": 51,
+   "82": 10,
+   "96": 5,
+   "Okänt": 1310
+  },
+  "dagar": 1,
+  "land": {
+   "Belgien": 3,
+   "Brasilien": 3,
+   "Danmark": 4,
+   "Estland": 565,
+   "Finland": 1462,
+   "Frankrike": 158,
+   "Hongkong": 42,
+   "Irland, Eire": 89,
+   "Italien": 197,
+   "Kroatien": 6,
+   "Lettland": 371,
+   "Litauen": 1146,
+   "Luxemborg": 2,
+   "Nederländerna": 21,
+   "Nordmakedonien": 5,
+   "Norge": 42,
+   "Polen": 411,
+   "Portugal": 14,
+   "Rumänien": 217,
+   "Schweiz": 1,
+   "Serbien": 2,
+   "Singapore": 130,
+   "Slovakien": 28,
+   "Spanien": 53,
+   "Storbritannien och Nordirland": 41,
+   "Sydafrika": 2,
+   "Tjeckien": 45,
+   "Turkiet": 1,
+   "Tyskland": 183,
+   "USA": 3,
+   "Ungern": 10,
+   "Österrike": 3
+  },
+  "max": 5260,
+  "medel": 5260.0,
+  "min": 5260,
+  "persondagar": 5260,
+  "poster_summa": 477,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 5260
+  }
+ },
+ "2505": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2506": {
+  "adresser_summa": 10,
+  "arbetsgivarnamn_summa": 16,
+  "bransch": {
+   "29": 82,
+   "33": 2,
+   "62": 8,
+   "70": 1,
+   "71": 39,
+   "72": 2,
+   "82": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Brasilien": 3,
+   "Frankrike": 7,
+   "Italien": 6,
+   "Tyskland": 119
+  },
+  "max": 135,
+  "medel": 135.0,
+  "min": 135,
+  "persondagar": 135,
+  "poster_summa": 23,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 135
+  }
+ },
+ "2510": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "41": 4,
+   "42": 9,
+   "43": 1
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 14
+  },
+  "max": 14,
+  "medel": 14.0,
+  "min": 14,
+  "persondagar": 14,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 14
+  }
+ },
+ "2513": {
+  "adresser_summa": 3,
+  "arbetsgivarnamn_summa": 3,
+  "bransch": {
+   "33": 8,
+   "41": 4,
+   "42": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 8,
+   "Finland": 7
+  },
+  "max": 15,
+  "medel": 15.0,
+  "min": 15,
+  "persondagar": 15,
+  "poster_summa": 3,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 15
+  }
+ },
+ "2514": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 6,
+  "bransch": {
+   "41": 8,
+   "43": 94
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 2,
+   "Finland": 64,
+   "Litauen": 36
+  },
+  "max": 102,
+  "medel": 102.0,
+  "min": 102,
+  "persondagar": 102,
+  "poster_summa": 9,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 102
+  }
+ },
+ "2518": {
+  "adresser_summa": 0,
+  "arbetsgivarnamn_summa": 0,
+  "bransch": {},
+  "dagar": 1,
+  "land": {},
+  "max": 0,
+  "medel": 0.0,
+  "min": 0,
+  "persondagar": 0,
+  "poster_summa": 0,
+  "senast": "2026-12-17",
+  "yrke": {}
+ },
+ "2521": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "00": 2,
+   "33": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 2,
+   "Lettland": 2
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "2523": {
+  "adresser_summa": 21,
+  "arbetsgivarnamn_summa": 26,
+  "bransch": {
+   "01": 4,
+   "08": 26,
+   "09": 21,
+   "25": 2,
+   "33": 23,
+   "41": 110,
+   "42": 109,
+   "43": 37,
+   "49": 1,
+   "71": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 62,
+   "Finland": 106,
+   "Lettland": 29,
+   "Litauen": 5,
+   "Polen": 131,
+   "Storbritannien och Nordirland": 1,
+   "Tjeckien": 2
+  },
+  "max": 336,
+  "medel": 336.0,
+  "min": 336,
+  "persondagar": 336,
+  "poster_summa": 35,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 336
+  }
+ },
+ "2560": {
+  "adresser_summa": 2,
+  "arbetsgivarnamn_summa": 2,
+  "bransch": {
+   "71": 4
+  },
+  "dagar": 1,
+  "land": {
+   "Tyskland": 4
+  },
+  "max": 4,
+  "medel": 4.0,
+  "min": 4,
+  "persondagar": 4,
+  "poster_summa": 2,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 4
+  }
+ },
+ "2580": {
+  "adresser_summa": 26,
+  "arbetsgivarnamn_summa": 57,
+  "bransch": {
+   "09": 5,
+   "24": 31,
+   "28": 11,
+   "33": 3,
+   "41": 142,
+   "42": 67,
+   "43": 185,
+   "70": 13,
+   "71": 23,
+   "74": 6,
+   "78": 2,
+   "82": 7,
+   "96": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Danmark": 2,
+   "Estland": 86,
+   "Finland": 254,
+   "Hongkong": 7,
+   "Irland, Eire": 2,
+   "Lettland": 2,
+   "Litauen": 58,
+   "Luxemborg": 2,
+   "Norge": 24,
+   "Polen": 27,
+   "Portugal": 1,
+   "Spanien": 16,
+   "Storbritannien och Nordirland": 9,
+   "Tjeckien": 6,
+   "Ungern": 1
+  },
+  "max": 497,
+  "medel": 497.0,
+  "min": 497,
+  "persondagar": 497,
+  "poster_summa": 77,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 497
+  }
+ },
+ "2581": {
+  "adresser_summa": 9,
+  "arbetsgivarnamn_summa": 13,
+  "bransch": {
+   "00": 1,
+   "28": 6,
+   "33": 8,
+   "43": 12,
+   "71": 2,
+   "74": 3,
+   "78": 3,
+   "96": 3
+  },
+  "dagar": 1,
+  "land": {
+   "Finland": 1,
+   "Irland, Eire": 2,
+   "Litauen": 7,
+   "Nordmakedonien": 5,
+   "Polen": 4,
+   "Portugal": 1,
+   "Rumänien": 2,
+   "Schweiz": 1,
+   "Storbritannien och Nordirland": 7,
+   "Turkiet": 1,
+   "Tyskland": 4,
+   "Österrike": 3
+  },
+  "max": 38,
+  "medel": 38.0,
+  "min": 38,
+  "persondagar": 38,
+  "poster_summa": 15,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 38
+  }
+ },
+ "2582": {
+  "adresser_summa": 27,
+  "arbetsgivarnamn_summa": 197,
+  "bransch": {
+   "00": 101,
+   "08": 6,
+   "09": 1,
+   "24": 14,
+   "25": 72,
+   "28": 16,
+   "32": 3,
+   "33": 101,
+   "35": 12,
+   "41": 559,
+   "42": 144,
+   "43": 1220,
+   "49": 14,
+   "52": 9,
+   "61": 8,
+   "62": 1,
+   "70": 7,
+   "71": 48,
+   "74": 12,
+   "77": 82,
+   "78": 46,
+   "82": 2,
+   "Okänt": 1291
+  },
+  "dagar": 1,
+  "land": {
+   "Belgien": 3,
+   "Danmark": 2,
+   "Estland": 341,
+   "Finland": 960,
+   "Frankrike": 151,
+   "Hongkong": 35,
+   "Irland, Eire": 71,
+   "Italien": 191,
+   "Kroatien": 6,
+   "Lettland": 240,
+   "Litauen": 1006,
+   "Nederländerna": 21,
+   "Norge": 14,
+   "Polen": 196,
+   "Portugal": 12,
+   "Rumänien": 215,
+   "Serbien": 2,
+   "Singapore": 130,
+   "Slovakien": 28,
+   "Spanien": 37,
+   "Storbritannien och Nordirland": 24,
+   "Sydafrika": 2,
+   "Tjeckien": 15,
+   "Tyskland": 55,
+   "USA": 3,
+   "Ungern": 9
+  },
+  "max": 3769,
+  "medel": 3769.0,
+  "min": 3769,
+  "persondagar": 3769,
+  "poster_summa": 255,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 3769
+  }
+ },
+ "2583": {
+  "adresser_summa": 5,
+  "arbetsgivarnamn_summa": 7,
+  "bransch": {
+   "00": 1,
+   "41": 2,
+   "42": 11,
+   "43": 2,
+   "47": 4,
+   "77": 2
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 8,
+   "Finland": 14
+  },
+  "max": 22,
+  "medel": 22.0,
+  "min": 22,
+  "persondagar": 22,
+  "poster_summa": 7,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 22
+  }
+ },
+ "2584": {
+  "adresser_summa": 27,
+  "arbetsgivarnamn_summa": 40,
+  "bransch": {
+   "00": 2,
+   "01": 4,
+   "08": 11,
+   "23": 10,
+   "25": 6,
+   "33": 17,
+   "41": 155,
+   "42": 18,
+   "43": 76,
+   "62": 2,
+   "74": 1,
+   "77": 3,
+   "Okänt": 19
+  },
+  "dagar": 1,
+  "land": {
+   "Estland": 58,
+   "Finland": 40,
+   "Irland, Eire": 14,
+   "Lettland": 98,
+   "Litauen": 34,
+   "Norge": 4,
+   "Polen": 53,
+   "Tjeckien": 22,
+   "Tyskland": 1
+  },
+  "max": 324,
+  "medel": 324.0,
+  "min": 324,
+  "persondagar": 324,
+  "poster_summa": 46,
+  "senast": "2026-12-17",
+  "yrke": {
+   "Okänt": 324
+  }
+ }
+}
