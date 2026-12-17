@@ -3,8 +3,8 @@
   "adresser_summa": 1828,
   "arbetsgivarnamn_summa": 1830,
   "bransch": {
-   "01": 62,
-   "02": 87,
+   "01": 67,
+   "02": 92,
    "08": 50,
    "09": 36,
    "10": 66,
@@ -12,107 +12,107 @@
    "17": 1,
    "18": 1,
    "20": 7,
-   "21": 40,
+   "21": 44,
    "22": 29,
    "23": 62,
    "24": 132,
-   "25": 374,
+   "25": 398,
    "27": 5,
-   "28": 168,
+   "28": 185,
    "29": 124,
    "30": 36,
    "31": 7,
-   "32": 14,
-   "33": 918,
-   "35": 150,
+   "32": 22,
+   "33": 954,
+   "35": 159,
    "37": 17,
-   "38": 18,
+   "38": 22,
    "39": 53,
-   "41": 2944,
-   "42": 1807,
-   "43": 6602,
+   "41": 3013,
+   "42": 1818,
+   "43": 6762,
    "46": 14,
    "47": 36,
    "49": 446,
    "52": 9,
    "55": 13,
-   "56": 5,
+   "56": 10,
    "59": 7,
-   "61": 82,
-   "62": 1752,
+   "61": 92,
+   "62": 1770,
    "63": 27,
    "64": 12,
    "66": 1,
    "69": 6,
-   "70": 40,
+   "70": 52,
    "71": 247,
    "72": 17,
-   "74": 122,
+   "74": 135,
    "77": 88,
-   "78": 242,
+   "78": 251,
    "79": 1,
    "80": 7,
-   "81": 109,
+   "81": 113,
    "82": 50,
    "86": 9,
-   "96": 48,
+   "96": 60,
    "99": 5,
-   "Okänt": 4561
+   "Okänt": 4128
   },
   "dagar": 1,
   "land": {
-   "Belgien": 3,
+   "Belgien": 7,
    "Bosnien och Hercegovina": 211,
    "Brasilien": 9,
-   "Bulgarien": 24,
-   "Danmark": 333,
-   "Estland": 924,
-   "Finland": 2005,
-   "Frankrike": 211,
+   "Bulgarien": 29,
+   "Danmark": 345,
+   "Estland": 941,
+   "Finland": 2045,
+   "Frankrike": 215,
    "Hongkong": 42,
-   "Indien": 1867,
-   "Irland, Eire": 1590,
-   "Italien": 428,
+   "Indien": 1883,
+   "Irland, Eire": 1647,
+   "Italien": 440,
    "Japan": 14,
    "Kanada": 5,
    "Kina": 109,
-   "Kroatien": 193,
-   "Lettland": 1376,
-   "Litauen": 2617,
+   "Kroatien": 205,
+   "Lettland": 1435,
+   "Litauen": 2691,
    "Luxemborg": 8,
-   "Nederländerna": 109,
+   "Nederländerna": 118,
    "Nordmakedonien": 5,
-   "Norge": 119,
-   "Okänt": 3733,
-   "Polen": 3242,
-   "Portugal": 102,
-   "Rumänien": 583,
+   "Norge": 131,
+   "Okänt": 3261,
+   "Polen": 3284,
+   "Portugal": 111,
+   "Rumänien": 596,
    "Schweiz": 46,
    "Serbien": 9,
    "Singapore": 130,
-   "Slovakien": 303,
+   "Slovakien": 327,
    "Slovenien": 23,
-   "Spanien": 81,
-   "Storbritannien och Nordirland": 572,
+   "Spanien": 89,
+   "Storbritannien och Nordirland": 581,
    "Sudan": 11,
    "Swaziland": 64,
    "Sydafrika": 2,
    "Tjeckien": 128,
    "Turkiet": 1,
-   "Tyskland": 467,
-   "USA": 3,
+   "Tyskland": 499,
+   "USA": 7,
    "Ungern": 10,
    "Åland": 17,
    "Österrike": 42
   },
-  "max": 21771,
-  "medel": 21771.0,
-  "min": 21771,
-  "persondagar": 21771,
+  "max": 21773,
+  "medel": 21773.0,
+  "min": 21773,
+  "persondagar": 21773,
   "poster_summa": 3272,
   "senast": "2026-12-17",
   "yrke": {
-   "Okänt": 21771
+   "Okänt": 21773
   }
  },
  "01": {
@@ -120,52 +120,55 @@
   "arbetsgivarnamn_summa": 467,
   "bransch": {
    "12": 5,
-   "21": 15,
+   "21": 19,
    "22": 26,
-   "25": 19,
-   "33": 24,
+   "25": 24,
+   "28": 4,
+   "32": 4,
+   "33": 37,
    "37": 17,
    "38": 5,
-   "41": 451,
-   "42": 506,
-   "43": 636,
+   "41": 473,
+   "42": 507,
+   "43": 691,
    "49": 29,
    "59": 7,
-   "61": 59,
-   "62": 1629,
+   "61": 63,
+   "62": 1637,
    "63": 1,
    "64": 12,
    "66": 1,
    "69": 6,
-   "70": 6,
+   "70": 18,
    "71": 16,
-   "78": 5,
+   "78": 9,
    "81": 19,
    "86": 8,
-   "96": 30,
-   "Okänt": 1015
+   "96": 34,
+   "Okänt": 875
   },
   "dagar": 1,
   "land": {
-   "Danmark": 89,
+   "Danmark": 97,
    "Estland": 109,
-   "Finland": 85,
-   "Frankrike": 5,
-   "Indien": 1624,
-   "Italien": 71,
+   "Finland": 101,
+   "Frankrike": 9,
+   "Indien": 1628,
+   "Italien": 79,
    "Kina": 65,
    "Kroatien": 29,
-   "Lettland": 378,
-   "Litauen": 227,
+   "Lettland": 410,
+   "Litauen": 259,
    "Nederländerna": 12,
-   "Norge": 35,
-   "Okänt": 903,
-   "Polen": 667,
+   "Norge": 43,
+   "Okänt": 743,
+   "Polen": 671,
    "Portugal": 39,
-   "Rumänien": 46,
+   "Rumänien": 50,
    "Schweiz": 5,
-   "Slovakien": 47,
-   "Tyskland": 82,
+   "Slovakien": 55,
+   "Tyskland": 110,
+   "USA": 4,
    "Åland": 17,
    "Österrike": 12
   },
@@ -259,12 +262,14 @@
   "arbetsgivarnamn_summa": 5,
   "bransch": {
    "41": 6,
-   "Okänt": 9
+   "43": 4,
+   "Okänt": 5
   },
   "dagar": 1,
   "land": {
+   "Lettland": 4,
    "Litauen": 6,
-   "Okänt": 9
+   "Okänt": 5
   },
   "max": 15,
   "medel": 15.0,
@@ -280,16 +285,17 @@
   "adresser_summa": 9,
   "arbetsgivarnamn_summa": 11,
   "bransch": {
+   "41": 4,
    "42": 6,
    "81": 10,
    "96": 5,
-   "Okänt": 16
+   "Okänt": 12
   },
   "dagar": 1,
   "land": {
-   "Lettland": 5,
+   "Lettland": 9,
    "Litauen": 6,
-   "Okänt": 16,
+   "Okänt": 12,
    "Tyskland": 10
   },
   "max": 37,
@@ -334,16 +340,16 @@
   "arbetsgivarnamn_summa": 11,
   "bransch": {
    "22": 9,
-   "41": 17,
+   "41": 21,
    "43": 19,
-   "Okänt": 13
+   "Okänt": 9
   },
   "dagar": 1,
   "land": {
    "Danmark": 9,
    "Lettland": 23,
-   "Litauen": 13,
-   "Okänt": 13
+   "Litauen": 17,
+   "Okänt": 9
   },
   "max": 58,
   "medel": 58.0,
@@ -361,14 +367,14 @@
   "bransch": {
    "41": 14,
    "42": 1,
-   "43": 13,
-   "Okänt": 11
+   "43": 17,
+   "Okänt": 7
   },
   "dagar": 1,
   "land": {
    "Estland": 22,
-   "Okänt": 11,
-   "Polen": 6
+   "Okänt": 7,
+   "Polen": 10
   },
   "max": 39,
   "medel": 39.0,
@@ -427,14 +433,15 @@
   "arbetsgivarnamn_summa": 7,
   "bransch": {
    "41": 10,
-   "43": 6,
-   "Okänt": 10
+   "43": 10,
+   "Okänt": 6
   },
   "dagar": 1,
   "land": {
    "Estland": 6,
+   "Lettland": 4,
    "Litauen": 10,
-   "Okänt": 10
+   "Okänt": 6
   },
   "max": 26,
   "medel": 26.0,
@@ -451,12 +458,14 @@
   "arbetsgivarnamn_summa": 10,
   "bransch": {
    "41": 28,
-   "Okänt": 20
+   "43": 4,
+   "Okänt": 16
   },
   "dagar": 1,
   "land": {
+   "Lettland": 4,
    "Litauen": 16,
-   "Okänt": 20,
+   "Okänt": 16,
    "Polen": 12
   },
   "max": 48,
@@ -495,13 +504,14 @@
   "bransch": {
    "41": 33,
    "43": 8,
-   "Okänt": 13
+   "78": 4,
+   "Okänt": 9
   },
   "dagar": 1,
   "land": {
    "Lettland": 34,
-   "Litauen": 7,
-   "Okänt": 13
+   "Litauen": 11,
+   "Okänt": 9
   },
   "max": 54,
   "medel": 54.0,
@@ -542,17 +552,18 @@
   "bransch": {
    "41": 19,
    "42": 31,
-   "43": 7,
+   "43": 11,
    "96": 12,
-   "Okänt": 20
+   "Okänt": 16
   },
   "dagar": 1,
   "land": {
    "Estland": 19,
-   "Lettland": 19,
-   "Okänt": 20,
+   "Lettland": 23,
+   "Okänt": 12,
    "Polen": 23,
-   "Portugal": 8
+   "Portugal": 8,
+   "Tyskland": 4
   },
   "max": 89,
   "medel": 89.0,
@@ -569,43 +580,46 @@
   "arbetsgivarnamn_summa": 283,
   "bransch": {
    "12": 5,
-   "33": 19,
-   "41": 80,
-   "42": 245,
-   "43": 235,
+   "25": 1,
+   "32": 4,
+   "33": 32,
+   "41": 87,
+   "42": 246,
+   "43": 253,
    "59": 7,
-   "61": 33,
-   "62": 1586,
+   "61": 37,
+   "62": 1590,
    "64": 4,
    "66": 1,
    "69": 6,
-   "70": 6,
+   "70": 18,
    "71": 8,
    "78": 5,
    "86": 8,
    "96": 13,
-   "Okänt": 557
+   "Okänt": 493
   },
   "dagar": 1,
   "land": {
-   "Danmark": 34,
+   "Danmark": 38,
    "Estland": 13,
-   "Finland": 59,
+   "Finland": 75,
    "Frankrike": 5,
-   "Indien": 1586,
-   "Italien": 52,
+   "Indien": 1590,
+   "Italien": 60,
    "Kina": 24,
-   "Lettland": 36,
-   "Litauen": 127,
+   "Lettland": 40,
+   "Litauen": 139,
    "Nederländerna": 6,
-   "Norge": 25,
-   "Okänt": 464,
+   "Norge": 33,
+   "Okänt": 384,
    "Polen": 241,
    "Portugal": 31,
-   "Rumänien": 46,
+   "Rumänien": 50,
    "Schweiz": 5,
-   "Slovakien": 22,
-   "Tyskland": 42
+   "Slovakien": 26,
+   "Tyskland": 54,
+   "USA": 4
   },
   "max": 2818,
   "medel": 2818.0,
@@ -621,13 +635,14 @@
   "adresser_summa": 30,
   "arbetsgivarnamn_summa": 43,
   "bransch": {
+   "21": 4,
    "33": 5,
    "41": 12,
    "42": 8,
    "43": 115,
    "49": 7,
    "62": 8,
-   "Okänt": 56
+   "Okänt": 52
   },
   "dagar": 1,
   "land": {
@@ -636,9 +651,9 @@
    "Indien": 8,
    "Italien": 5,
    "Litauen": 18,
-   "Okänt": 56,
+   "Okänt": 52,
    "Polen": 71,
-   "Tyskland": 8,
+   "Tyskland": 12,
    "Österrike": 12
   },
   "max": 211,
@@ -658,17 +673,18 @@
    "21": 15,
    "25": 6,
    "42": 114,
-   "43": 31,
+   "43": 39,
    "81": 9,
-   "Okänt": 41
+   "Okänt": 33
   },
   "dagar": 1,
   "land": {
    "Estland": 16,
    "Kina": 15,
-   "Lettland": 6,
-   "Okänt": 36,
-   "Polen": 143
+   "Lettland": 10,
+   "Okänt": 28,
+   "Polen": 143,
+   "Slovakien": 4
   },
   "max": 216,
   "medel": 216.0,
@@ -709,25 +725,30 @@
   "adresser_summa": 52,
   "arbetsgivarnamn_summa": 69,
   "bransch": {
+   "25": 4,
    "37": 17,
-   "41": 10,
+   "41": 17,
    "42": 36,
-   "43": 11,
+   "43": 12,
    "61": 26,
-   "62": 15,
+   "62": 19,
    "63": 1,
-   "Okänt": 123
+   "96": 4,
+   "Okänt": 103
   },
   "dagar": 1,
   "land": {
+   "Frankrike": 4,
    "Indien": 10,
    "Italien": 14,
    "Kina": 26,
-   "Lettland": 5,
+   "Lettland": 9,
+   "Litauen": 4,
    "Nederländerna": 6,
-   "Okänt": 115,
+   "Okänt": 95,
    "Polen": 39,
    "Slovakien": 7,
+   "Tyskland": 8,
    "Åland": 17
   },
   "max": 239,
@@ -785,14 +806,16 @@
   "arbetsgivarnamn_summa": 10,
   "bransch": {
    "25": 7,
+   "28": 4,
    "43": 14,
-   "Okänt": 17
+   "Okänt": 13
   },
   "dagar": 1,
   "land": {
+   "Danmark": 4,
    "Finland": 14,
    "Litauen": 7,
-   "Okänt": 17
+   "Okänt": 13
   },
   "max": 38,
   "medel": 38.0,
@@ -808,14 +831,15 @@
   "adresser_summa": 9,
   "arbetsgivarnamn_summa": 10,
   "bransch": {
-   "43": 29,
+   "43": 37,
    "49": 22,
-   "Okänt": 21
+   "Okänt": 13
   },
   "dagar": 1,
   "land": {
    "Kroatien": 29,
-   "Okänt": 21,
+   "Litauen": 8,
+   "Okänt": 13,
    "Tyskland": 22
   },
   "max": 72,
@@ -856,23 +880,29 @@
   "adresser_summa": 45,
   "arbetsgivarnamn_summa": 42,
   "bransch": {
+   "32": 4,
    "33": 9,
-   "38": 6,
-   "41": 55,
-   "42": 5,
-   "43": 59,
+   "35": 4,
+   "38": 10,
+   "41": 59,
+   "42": 6,
+   "43": 74,
    "74": 5,
-   "96": 5,
-   "Okänt": 88
+   "96": 13,
+   "Okänt": 48
   },
   "dagar": 1,
   "land": {
+   "Danmark": 4,
    "Estland": 5,
    "Finland": 5,
-   "Lettland": 28,
-   "Litauen": 23,
-   "Okänt": 88,
-   "Polen": 83
+   "Kroatien": 4,
+   "Lettland": 40,
+   "Litauen": 31,
+   "Okänt": 48,
+   "Polen": 87,
+   "Portugal": 4,
+   "Tyskland": 4
   },
   "max": 232,
   "medel": 232.0,
@@ -977,18 +1007,22 @@
   "adresser_summa": 24,
   "arbetsgivarnamn_summa": 20,
   "bransch": {
-   "41": 32,
-   "43": 19,
+   "32": 4,
+   "41": 35,
+   "43": 28,
    "74": 5,
-   "96": 5,
-   "Okänt": 52
+   "96": 13,
+   "Okänt": 28
   },
   "dagar": 1,
   "land": {
    "Finland": 5,
-   "Lettland": 22,
-   "Okänt": 52,
-   "Polen": 34
+   "Kroatien": 4,
+   "Lettland": 30,
+   "Litauen": 8,
+   "Okänt": 28,
+   "Polen": 34,
+   "Tyskland": 4
   },
   "max": 113,
   "medel": 113.0,
@@ -1004,17 +1038,19 @@
   "adresser_summa": 9,
   "arbetsgivarnamn_summa": 10,
   "bransch": {
+   "35": 4,
    "41": 23,
    "42": 5,
    "43": 25,
-   "Okänt": 11
+   "Okänt": 7
   },
   "dagar": 1,
   "land": {
    "Estland": 5,
    "Litauen": 8,
-   "Okänt": 11,
-   "Polen": 40
+   "Okänt": 7,
+   "Polen": 40,
+   "Portugal": 4
   },
   "max": 64,
   "medel": 64.0,
@@ -1031,14 +1067,19 @@
   "arbetsgivarnamn_summa": 9,
   "bransch": {
    "33": 9,
-   "38": 6,
-   "Okänt": 18
+   "38": 10,
+   "41": 1,
+   "42": 1,
+   "43": 6,
+   "Okänt": 6
   },
   "dagar": 1,
   "land": {
-   "Lettland": 6,
+   "Danmark": 4,
+   "Lettland": 10,
    "Litauen": 9,
-   "Okänt": 18
+   "Okänt": 6,
+   "Polen": 4
   },
   "max": 33,
   "medel": 33.0,
@@ -1056,30 +1097,34 @@
   "bransch": {
    "23": 10,
    "24": 6,
-   "33": 77,
+   "28": 4,
+   "33": 81,
    "41": 22,
    "42": 93,
-   "43": 342,
+   "43": 358,
    "49": 60,
+   "61": 4,
    "62": 6,
+   "74": 8,
    "78": 6,
    "81": 12,
-   "Okänt": 123
+   "Okänt": 87
   },
   "dagar": 1,
   "land": {
+   "Belgien": 4,
    "Bosnien och Hercegovina": 10,
    "Danmark": 6,
    "Estland": 15,
-   "Irland, Eire": 184,
-   "Italien": 78,
+   "Irland, Eire": 196,
+   "Italien": 82,
    "Kroatien": 30,
    "Lettland": 91,
    "Litauen": 51,
-   "Nederländerna": 42,
-   "Okänt": 117,
-   "Polen": 66,
-   "Rumänien": 7,
+   "Nederländerna": 46,
+   "Okänt": 81,
+   "Polen": 74,
+   "Rumänien": 11,
    "Slovakien": 10,
    "Storbritannien och Nordirland": 18,
    "Tyskland": 20,
@@ -1099,11 +1144,11 @@
   "adresser_summa": 1,
   "arbetsgivarnamn_summa": 1,
   "bransch": {
-   "Okänt": 4
+   "43": 4
   },
   "dagar": 1,
   "land": {
-   "Okänt": 4
+   "Polen": 4
   },
   "max": 4,
   "medel": 4.0,
@@ -1160,21 +1205,22 @@
   "arbetsgivarnamn_summa": 28,
   "bransch": {
    "23": 10,
-   "33": 72,
+   "28": 4,
+   "33": 76,
    "41": 6,
    "43": 79,
-   "Okänt": 34
+   "Okänt": 26
   },
   "dagar": 1,
   "land": {
    "Estland": 15,
-   "Italien": 78,
+   "Italien": 82,
    "Kroatien": 30,
    "Litauen": 9,
    "Nederländerna": 22,
-   "Okänt": 34,
+   "Okänt": 26,
    "Polen": 6,
-   "Rumänien": 7
+   "Rumänien": 11
   },
   "max": 201,
   "medel": 201.0,
@@ -1191,15 +1237,17 @@
   "arbetsgivarnamn_summa": 10,
   "bransch": {
    "42": 14,
-   "43": 5,
+   "43": 9,
    "62": 6,
-   "Okänt": 16
+   "74": 8,
+   "Okänt": 4
   },
   "dagar": 1,
   "land": {
-   "Nederländerna": 20,
-   "Okänt": 16,
-   "Polen": 5
+   "Belgien": 4,
+   "Nederländerna": 24,
+   "Okänt": 4,
+   "Polen": 9
   },
   "max": 41,
   "medel": 41.0,
@@ -1216,16 +1264,16 @@
   "arbetsgivarnamn_summa": 17,
   "bransch": {
    "41": 5,
-   "43": 76,
+   "43": 80,
    "49": 28,
-   "Okänt": 29
+   "Okänt": 25
   },
   "dagar": 1,
   "land": {
-   "Irland, Eire": 58,
+   "Irland, Eire": 62,
    "Lettland": 28,
    "Litauen": 24,
-   "Okänt": 23,
+   "Okänt": 19,
    "Slovakien": 5
   },
   "max": 138,
@@ -1244,17 +1292,18 @@
   "bransch": {
    "24": 6,
    "33": 5,
-   "43": 121,
+   "43": 125,
    "49": 32,
+   "61": 4,
    "78": 6,
    "81": 12,
-   "Okänt": 33
+   "Okänt": 25
   },
   "dagar": 1,
   "land": {
    "Danmark": 6,
-   "Irland, Eire": 126,
-   "Okänt": 33,
+   "Irland, Eire": 134,
+   "Okänt": 25,
    "Storbritannien och Nordirland": 18,
    "Tyskland": 20,
    "Österrike": 12
@@ -1318,28 +1367,29 @@
   "arbetsgivarnamn_summa": 68,
   "bransch": {
    "10": 36,
-   "25": 10,
+   "25": 21,
    "28": 22,
-   "33": 49,
-   "41": 40,
-   "43": 48,
+   "33": 50,
+   "41": 56,
+   "43": 56,
    "62": 19,
    "71": 6,
    "78": 17,
-   "Okänt": 121
+   "Okänt": 85
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 32,
+   "Estland": 4,
    "Finland": 6,
    "Frankrike": 10,
    "Indien": 25,
    "Irland, Eire": 36,
    "Lettland": 5,
-   "Litauen": 21,
-   "Okänt": 121,
-   "Polen": 57,
-   "Slovakien": 15,
+   "Litauen": 33,
+   "Okänt": 85,
+   "Polen": 65,
+   "Slovakien": 27,
    "Storbritannien och Nordirland": 17,
    "Tyskland": 23
   },
@@ -1445,17 +1495,20 @@
   "adresser_summa": 10,
   "arbetsgivarnamn_summa": 15,
   "bransch": {
+   "25": 4,
    "33": 6,
-   "43": 6,
+   "43": 10,
    "71": 6,
-   "Okänt": 28
+   "Okänt": 20
   },
   "dagar": 1,
   "land": {
    "Finland": 6,
    "Indien": 6,
-   "Okänt": 28,
-   "Polen": 6
+   "Litauen": 4,
+   "Okänt": 20,
+   "Polen": 6,
+   "Slovakien": 4
   },
   "max": 46,
   "medel": 46.0,
@@ -1471,11 +1524,11 @@
   "adresser_summa": 1,
   "arbetsgivarnamn_summa": 1,
   "bransch": {
-   "Okänt": 4
+   "25": 4
   },
   "dagar": 1,
   "land": {
-   "Okänt": 4
+   "Polen": 4
   },
   "max": 4,
   "medel": 4.0,
@@ -1493,10 +1546,11 @@
   "bransch": {
    "10": 36,
    "33": 15,
-   "41": 7,
+   "41": 11,
+   "43": 4,
    "62": 6,
    "78": 17,
-   "Okänt": 38
+   "Okänt": 30
   },
   "dagar": 1,
   "land": {
@@ -1504,8 +1558,9 @@
    "Indien": 6,
    "Irland, Eire": 36,
    "Lettland": 5,
-   "Litauen": 7,
-   "Okänt": 38,
+   "Litauen": 11,
+   "Okänt": 30,
+   "Polen": 4,
    "Storbritannien och Nordirland": 17
   },
   "max": 119,
@@ -1522,20 +1577,20 @@
   "adresser_summa": 15,
   "arbetsgivarnamn_summa": 22,
   "bransch": {
-   "25": 10,
+   "25": 13,
    "28": 22,
-   "33": 28,
-   "41": 25,
+   "33": 29,
+   "41": 33,
    "43": 42,
-   "Okänt": 30
+   "Okänt": 18
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 32,
-   "Litauen": 6,
-   "Okänt": 30,
+   "Litauen": 10,
+   "Okänt": 18,
    "Polen": 51,
-   "Slovakien": 15,
+   "Slovakien": 23,
    "Tyskland": 23
   },
   "max": 157,
@@ -1566,13 +1621,14 @@
   "adresser_summa": 4,
   "arbetsgivarnamn_summa": 6,
   "bransch": {
-   "41": 8,
-   "Okänt": 10
+   "41": 12,
+   "Okänt": 6
   },
   "dagar": 1,
   "land": {
+   "Estland": 4,
    "Litauen": 8,
-   "Okänt": 10
+   "Okänt": 6
   },
   "max": 18,
   "medel": 18.0,
@@ -1632,20 +1688,27 @@
    "25": 7,
    "28": 35,
    "33": 5,
-   "41": 44,
-   "42": 8,
-   "43": 26,
+   "41": 48,
+   "42": 12,
+   "43": 30,
    "49": 32,
-   "Okänt": 80
+   "61": 2,
+   "62": 6,
+   "81": 4,
+   "Okänt": 56
   },
   "dagar": 1,
   "land": {
    "Bulgarien": 5,
    "Danmark": 5,
+   "Estland": 4,
+   "Indien": 8,
+   "Kroatien": 4,
    "Lettland": 8,
-   "Litauen": 74,
-   "Okänt": 80,
-   "Polen": 31,
+   "Litauen": 78,
+   "Norge": 4,
+   "Okänt": 52,
+   "Polen": 35,
    "Schweiz": 35,
    "Slovakien": 5
   },
@@ -1677,11 +1740,14 @@
   "adresser_summa": 1,
   "arbetsgivarnamn_summa": 1,
   "bransch": {
-   "Okänt": 6
+   "61": 2,
+   "62": 2,
+   "Okänt": 2
   },
   "dagar": 1,
   "land": {
-   "Okänt": 6
+   "Indien": 4,
+   "Okänt": 2
   },
   "max": 6,
   "medel": 6.0,
@@ -1772,17 +1838,24 @@
   "adresser_summa": 23,
   "arbetsgivarnamn_summa": 21,
   "bransch": {
-   "41": 35,
-   "43": 14,
+   "41": 39,
+   "42": 4,
+   "43": 18,
    "49": 27,
-   "Okänt": 50
+   "62": 4,
+   "81": 4,
+   "Okänt": 30
   },
   "dagar": 1,
   "land": {
    "Bulgarien": 5,
-   "Litauen": 51,
-   "Okänt": 50,
-   "Polen": 15,
+   "Estland": 4,
+   "Indien": 4,
+   "Kroatien": 4,
+   "Litauen": 55,
+   "Norge": 4,
+   "Okänt": 26,
+   "Polen": 19,
    "Slovakien": 5
   },
   "max": 126,
@@ -1926,13 +1999,15 @@
   "arbetsgivarnamn_summa": 18,
   "bransch": {
    "01": 28,
-   "25": 19,
-   "Okänt": 46
+   "25": 23,
+   "62": 4,
+   "Okänt": 38
   },
   "dagar": 1,
   "land": {
-   "Okänt": 46,
-   "Polen": 19,
+   "Indien": 4,
+   "Okänt": 38,
+   "Polen": 23,
    "Rumänien": 28
   },
   "max": 93,
@@ -1950,11 +2025,13 @@
   "arbetsgivarnamn_summa": 3,
   "bransch": {
    "01": 28,
-   "Okänt": 5
+   "25": 4,
+   "Okänt": 1
   },
   "dagar": 1,
   "land": {
-   "Okänt": 5,
+   "Okänt": 1,
+   "Polen": 4,
    "Rumänien": 28
   },
   "max": 33,
@@ -2027,11 +2104,13 @@
   "adresser_summa": 8,
   "arbetsgivarnamn_summa": 5,
   "bransch": {
-   "Okänt": 17
+   "62": 4,
+   "Okänt": 13
   },
   "dagar": 1,
   "land": {
-   "Okänt": 17
+   "Indien": 4,
+   "Okänt": 13
   },
   "max": 17,
   "medel": 17.0,
@@ -2111,22 +2190,23 @@
   "bransch": {
    "10": 10,
    "25": 28,
-   "33": 50,
+   "33": 54,
    "35": 7,
    "39": 53,
    "41": 69,
-   "43": 148,
+   "43": 156,
    "49": 12,
-   "Okänt": 66
+   "Okänt": 54
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 54,
    "Estland": 5,
-   "Finland": 36,
+   "Finland": 40,
    "Irland, Eire": 10,
-   "Litauen": 106,
-   "Okänt": 66,
+   "Kroatien": 4,
+   "Litauen": 110,
+   "Okänt": 54,
    "Polen": 118,
    "Slovakien": 48
   },
@@ -2186,13 +2266,15 @@
   "adresser_summa": 4,
   "arbetsgivarnamn_summa": 5,
   "bransch": {
+   "33": 4,
    "41": 7,
-   "Okänt": 8
+   "Okänt": 4
   },
   "dagar": 1,
   "land": {
+   "Kroatien": 4,
    "Litauen": 7,
-   "Okänt": 8
+   "Okänt": 4
   },
   "max": 15,
   "medel": 15.0,
@@ -2212,15 +2294,15 @@
    "33": 44,
    "35": 7,
    "41": 21,
-   "43": 71,
-   "Okänt": 39
+   "43": 79,
+   "Okänt": 31
   },
   "dagar": 1,
   "land": {
    "Estland": 5,
-   "Finland": 36,
-   "Litauen": 29,
-   "Okänt": 39,
+   "Finland": 40,
+   "Litauen": 33,
+   "Okänt": 31,
    "Polen": 47,
    "Slovakien": 42
   },
@@ -2426,22 +2508,26 @@
   "adresser_summa": 23,
   "arbetsgivarnamn_summa": 36,
   "bransch": {
+   "25": 4,
+   "28": 4,
    "32": 5,
-   "33": 5,
-   "41": 11,
-   "43": 131,
+   "33": 9,
+   "41": 15,
+   "43": 135,
    "71": 7,
-   "Okänt": 53
+   "Okänt": 33
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 74,
-   "Estland": 5,
+   "Estland": 9,
    "Indien": 7,
    "Lettland": 11,
-   "Litauen": 47,
-   "Okänt": 53,
-   "Polen": 15
+   "Litauen": 51,
+   "Okänt": 33,
+   "Polen": 15,
+   "Slovakien": 4,
+   "Spanien": 8
   },
   "max": 212,
   "medel": 212.0,
@@ -2457,13 +2543,15 @@
   "adresser_summa": 5,
   "arbetsgivarnamn_summa": 10,
   "bransch": {
+   "28": 4,
    "43": 29,
-   "Okänt": 17
+   "Okänt": 13
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 29,
-   "Okänt": 17
+   "Okänt": 13,
+   "Spanien": 4
   },
   "max": 46,
   "medel": 46.0,
@@ -2479,16 +2567,18 @@
   "adresser_summa": 9,
   "arbetsgivarnamn_summa": 13,
   "bransch": {
+   "33": 4,
    "41": 11,
    "43": 32,
-   "Okänt": 17
+   "Okänt": 13
   },
   "dagar": 1,
   "land": {
    "Lettland": 11,
    "Litauen": 22,
-   "Okänt": 17,
-   "Polen": 10
+   "Okänt": 13,
+   "Polen": 10,
+   "Spanien": 4
   },
   "max": 60,
   "medel": 60.0,
@@ -2504,13 +2594,15 @@
   "adresser_summa": 3,
   "arbetsgivarnamn_summa": 3,
   "bransch": {
+   "25": 4,
    "43": 45,
-   "Okänt": 5
+   "Okänt": 1
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 45,
-   "Okänt": 5
+   "Estland": 4,
+   "Okänt": 1
   },
   "max": 50,
   "medel": 50.0,
@@ -2528,14 +2620,15 @@
   "bransch": {
    "32": 5,
    "33": 5,
+   "41": 4,
    "43": 25,
-   "Okänt": 9
+   "Okänt": 5
   },
   "dagar": 1,
   "land": {
    "Estland": 5,
-   "Litauen": 25,
-   "Okänt": 9,
+   "Litauen": 29,
+   "Okänt": 5,
    "Polen": 5
   },
   "max": 44,
@@ -2552,13 +2645,15 @@
   "adresser_summa": 3,
   "arbetsgivarnamn_summa": 3,
   "bransch": {
+   "43": 4,
    "71": 7,
-   "Okänt": 5
+   "Okänt": 1
   },
   "dagar": 1,
   "land": {
    "Indien": 7,
-   "Okänt": 5
+   "Okänt": 1,
+   "Slovakien": 4
   },
   "max": 12,
   "medel": 12.0,
@@ -2583,7 +2678,7 @@
    "31": 7,
    "33": 90,
    "35": 6,
-   "41": 194,
+   "41": 198,
    "42": 20,
    "43": 386,
    "46": 12,
@@ -2595,7 +2690,7 @@
    "74": 9,
    "82": 5,
    "99": 5,
-   "Okänt": 450
+   "Okänt": 446
   },
   "dagar": 1,
   "land": {
@@ -2610,7 +2705,7 @@
    "Lettland": 136,
    "Litauen": 137,
    "Nederländerna": 11,
-   "Okänt": 414,
+   "Okänt": 410,
    "Polen": 355,
    "Portugal": 24,
    "Rumänien": 13,
@@ -2618,7 +2713,7 @@
    "Serbien": 7,
    "Slovakien": 9,
    "Slovenien": 11,
-   "Storbritannien och Nordirland": 45,
+   "Storbritannien och Nordirland": 49,
    "Tjeckien": 18,
    "Tyskland": 20,
    "Österrike": 6
@@ -2657,14 +2752,15 @@
   "adresser_summa": 2,
   "arbetsgivarnamn_summa": 4,
   "bransch": {
-   "41": 16,
+   "41": 20,
    "43": 5,
-   "Okänt": 5
+   "Okänt": 1
   },
   "dagar": 1,
   "land": {
    "Irland, Eire": 21,
-   "Okänt": 5
+   "Okänt": 1,
+   "Storbritannien och Nordirland": 4
   },
   "max": 26,
   "medel": 26.0,
@@ -5512,7 +5608,7 @@
    "43": 316,
    "78": 5,
    "81": 12,
-   "Okänt": 147
+   "Okänt": 148
   },
   "dagar": 1,
   "land": {
@@ -5524,20 +5620,20 @@
    "Kroatien": 42,
    "Lettland": 33,
    "Litauen": 159,
-   "Okänt": 147,
+   "Okänt": 148,
    "Polen": 54,
    "Slovakien": 23,
    "Storbritannien och Nordirland": 21,
    "Tyskland": 6
   },
-  "max": 695,
-  "medel": 695.0,
-  "min": 695,
-  "persondagar": 695,
+  "max": 696,
+  "medel": 696.0,
+  "min": 696,
+  "persondagar": 696,
   "poster_summa": 118,
   "senast": "2026-12-17",
   "yrke": {
-   "Okänt": 695
+   "Okänt": 696
   }
  },
  "2021": {
@@ -5602,22 +5698,22 @@
   "arbetsgivarnamn_summa": 13,
   "bransch": {
    "43": 29,
-   "Okänt": 17
+   "Okänt": 18
   },
   "dagar": 1,
   "land": {
    "Lettland": 6,
-   "Okänt": 17,
+   "Okänt": 18,
    "Slovakien": 23
   },
-  "max": 46,
-  "medel": 46.0,
-  "min": 46,
-  "persondagar": 46,
+  "max": 47,
+  "medel": 47.0,
+  "min": 47,
+  "persondagar": 47,
   "poster_summa": 14,
   "senast": "2026-12-17",
   "yrke": {
-   "Okänt": 46
+   "Okänt": 47
   }
  },
  "2031": {
@@ -5881,32 +5977,33 @@
    "22": 3,
    "24": 5,
    "25": 23,
-   "33": 43,
+   "33": 48,
    "35": 87,
-   "41": 399,
+   "41": 409,
    "42": 135,
-   "43": 899,
+   "43": 939,
    "61": 13,
    "71": 6,
-   "78": 148,
+   "78": 153,
    "80": 7,
    "81": 53,
-   "Okänt": 553
+   "Okänt": 493
   },
   "dagar": 1,
   "land": {
    "Danmark": 37,
    "Finland": 9,
    "Indien": 39,
-   "Irland, Eire": 1010,
+   "Irland, Eire": 1055,
    "Kroatien": 9,
-   "Lettland": 28,
+   "Lettland": 33,
    "Litauen": 185,
-   "Okänt": 392,
-   "Polen": 6,
-   "Rumänien": 237,
+   "Nederländerna": 5,
+   "Okänt": 322,
+   "Polen": 11,
+   "Rumänien": 242,
    "Slovenien": 12,
-   "Storbritannien och Nordirland": 391,
+   "Storbritannien och Nordirland": 396,
    "Sudan": 11,
    "Swaziland": 21
   },
@@ -6012,30 +6109,31 @@
   "adresser_summa": 36,
   "arbetsgivarnamn_summa": 114,
   "bransch": {
-   "33": 27,
+   "33": 32,
    "35": 87,
-   "41": 223,
+   "41": 228,
    "42": 61,
-   "43": 674,
+   "43": 699,
    "61": 13,
    "71": 6,
-   "78": 76,
+   "78": 81,
    "80": 7,
-   "Okänt": 374
+   "Okänt": 334
   },
   "dagar": 1,
   "land": {
    "Danmark": 6,
    "Indien": 26,
-   "Irland, Eire": 731,
+   "Irland, Eire": 761,
    "Kroatien": 9,
    "Lettland": 5,
    "Litauen": 118,
-   "Okänt": 268,
-   "Polen": 6,
-   "Rumänien": 104,
+   "Nederländerna": 5,
+   "Okänt": 218,
+   "Polen": 11,
+   "Rumänien": 109,
    "Slovenien": 12,
-   "Storbritannien och Nordirland": 242,
+   "Storbritannien och Nordirland": 247,
    "Swaziland": 21
   },
   "max": 1548,
@@ -6053,22 +6151,22 @@
   "arbetsgivarnamn_summa": 59,
   "bransch": {
    "33": 16,
-   "41": 176,
+   "41": 181,
    "42": 74,
-   "43": 225,
+   "43": 240,
    "78": 72,
    "81": 53,
-   "Okänt": 155
+   "Okänt": 135
   },
   "dagar": 1,
   "land": {
    "Danmark": 10,
    "Finland": 9,
    "Indien": 13,
-   "Irland, Eire": 279,
-   "Lettland": 23,
+   "Irland, Eire": 294,
+   "Lettland": 28,
    "Litauen": 44,
-   "Okänt": 100,
+   "Okänt": 80,
    "Rumänien": 133,
    "Storbritannien och Nordirland": 149,
    "Sudan": 11
@@ -6153,30 +6251,34 @@
   "adresser_summa": 58,
   "arbetsgivarnamn_summa": 64,
   "bransch": {
-   "02": 56,
+   "02": 61,
    "23": 9,
+   "28": 5,
    "30": 21,
    "33": 26,
-   "35": 1,
-   "41": 24,
+   "35": 6,
+   "41": 29,
    "42": 8,
-   "43": 62,
+   "43": 67,
    "63": 26,
    "71": 2,
    "79": 1,
    "82": 3,
    "96": 8,
-   "Okänt": 123
+   "Okänt": 98
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 14,
+   "Bulgarien": 5,
+   "Estland": 5,
    "Finland": 8,
    "Lettland": 70,
-   "Litauen": 28,
+   "Litauen": 33,
    "Luxemborg": 6,
-   "Okänt": 117,
-   "Polen": 93,
+   "Okänt": 92,
+   "Polen": 98,
+   "Portugal": 5,
    "Spanien": 14,
    "Storbritannien och Nordirland": 20
   },
@@ -6267,14 +6369,18 @@
   "adresser_summa": 12,
   "arbetsgivarnamn_summa": 13,
   "bransch": {
-   "02": 56,
-   "43": 14,
-   "Okänt": 31
+   "02": 61,
+   "28": 5,
+   "43": 19,
+   "Okänt": 16
   },
   "dagar": 1,
   "land": {
+   "Bulgarien": 5,
+   "Estland": 5,
    "Lettland": 56,
-   "Okänt": 31,
+   "Litauen": 5,
+   "Okänt": 16,
    "Spanien": 14
   },
   "max": 101,
@@ -6315,16 +6421,18 @@
   "adresser_summa": 10,
   "arbetsgivarnamn_summa": 11,
   "bransch": {
+   "35": 5,
    "42": 8,
    "43": 24,
-   "Okänt": 15
+   "Okänt": 10
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 14,
    "Finland": 8,
-   "Okänt": 15,
-   "Polen": 10
+   "Okänt": 10,
+   "Polen": 10,
+   "Portugal": 5
   },
   "max": 47,
   "medel": 47.0,
@@ -6342,16 +6450,16 @@
   "bransch": {
    "23": 9,
    "33": 6,
-   "41": 8,
+   "41": 13,
    "43": 10,
-   "Okänt": 31
+   "Okänt": 26
   },
   "dagar": 1,
   "land": {
    "Lettland": 14,
    "Litauen": 19,
-   "Okänt": 25,
-   "Polen": 6
+   "Okänt": 20,
+   "Polen": 11
   },
   "max": 64,
   "medel": 64.0,
@@ -6372,25 +6480,26 @@
    "25": 8,
    "41": 6,
    "42": 46,
-   "74": 10,
-   "Okänt": 55
+   "56": 5,
+   "74": 15,
+   "Okänt": 46
   },
   "dagar": 1,
   "land": {
-   "Finland": 42,
-   "Lettland": 52,
+   "Finland": 47,
+   "Lettland": 57,
    "Litauen": 8,
-   "Okänt": 55,
+   "Okänt": 46,
    "Polen": 8
   },
-  "max": 165,
-  "medel": 165.0,
-  "min": 165,
-  "persondagar": 165,
+  "max": 166,
+  "medel": 166.0,
+  "min": 166,
+  "persondagar": 166,
   "poster_summa": 31,
   "senast": "2026-12-17",
   "yrke": {
-   "Okänt": 165
+   "Okänt": 166
   }
  },
  "2303": {
@@ -6441,13 +6550,11 @@
   "adresser_summa": 1,
   "arbetsgivarnamn_summa": 2,
   "bransch": {
-   "74": 10,
-   "Okänt": 5
+   "74": 15
   },
   "dagar": 1,
   "land": {
-   "Finland": 10,
-   "Okänt": 5
+   "Finland": 15
   },
   "max": 15,
   "medel": 15.0,
@@ -6520,21 +6627,22 @@
   "arbetsgivarnamn_summa": 7,
   "bransch": {
    "41": 6,
-   "Okänt": 18
+   "56": 5,
+   "Okänt": 14
   },
   "dagar": 1,
   "land": {
-   "Lettland": 6,
-   "Okänt": 18
+   "Lettland": 11,
+   "Okänt": 14
   },
-  "max": 24,
-  "medel": 24.0,
-  "min": 24,
-  "persondagar": 24,
+  "max": 25,
+  "medel": 25.0,
+  "min": 25,
+  "persondagar": 25,
   "poster_summa": 7,
   "senast": "2026-12-17",
   "yrke": {
-   "Okänt": 24
+   "Okänt": 25
   }
  },
  "2380": {
@@ -6566,31 +6674,31 @@
   "adresser_summa": 60,
   "arbetsgivarnamn_summa": 76,
   "bransch": {
-   "01": 15,
+   "01": 20,
    "08": 7,
    "09": 9,
    "25": 54,
    "28": 6,
    "29": 8,
    "32": 6,
-   "33": 37,
+   "33": 42,
    "41": 94,
-   "42": 48,
-   "43": 113,
+   "42": 53,
+   "43": 118,
    "78": 10,
-   "Okänt": 138
+   "Okänt": 118
   },
   "dagar": 1,
   "land": {
    "Bosnien och Hercegovina": 17,
    "Danmark": 22,
    "Estland": 18,
-   "Finland": 90,
+   "Finland": 105,
    "Japan": 6,
    "Kina": 14,
-   "Lettland": 13,
-   "Litauen": 95,
-   "Okänt": 138,
+   "Lettland": 18,
+   "Litauen": 100,
+   "Okänt": 113,
    "Polen": 110,
    "Rumänien": 6,
    "Slovakien": 7,
@@ -6644,15 +6752,13 @@
   "adresser_summa": 2,
   "arbetsgivarnamn_summa": 4,
   "bransch": {
-   "01": 15,
-   "43": 13,
-   "Okänt": 5
+   "01": 20,
+   "43": 13
   },
   "dagar": 1,
   "land": {
    "Finland": 13,
-   "Litauen": 6,
-   "Okänt": 5,
+   "Litauen": 11,
    "Polen": 9
   },
   "max": 33,
@@ -6845,18 +6951,18 @@
    "32": 6,
    "33": 3,
    "41": 40,
-   "42": 31,
+   "42": 36,
    "43": 18,
-   "Okänt": 33
+   "Okänt": 28
   },
   "dagar": 1,
   "land": {
    "Estland": 18,
-   "Finland": 22,
+   "Finland": 32,
    "Japan": 6,
    "Kina": 14,
    "Litauen": 25,
-   "Okänt": 33,
+   "Okänt": 23,
    "Polen": 11,
    "Slovakien": 7,
    "Österrike": 9
@@ -6898,17 +7004,17 @@
   "arbetsgivarnamn_summa": 35,
   "bransch": {
    "25": 54,
-   "33": 6,
+   "33": 11,
    "41": 47,
-   "43": 44,
-   "Okänt": 82
+   "43": 49,
+   "Okänt": 72
   },
   "dagar": 1,
   "land": {
-   "Finland": 15,
-   "Lettland": 13,
+   "Finland": 20,
+   "Lettland": 18,
    "Litauen": 64,
-   "Okänt": 82,
+   "Okänt": 72,
    "Polen": 59
   },
   "max": 233,
