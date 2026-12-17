@@ -1,4 +1,4 @@
-from hashlib import sha256
+import os
 from uuid import UUID
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -40,10 +40,6 @@ def form_data(doc, code):
     return fields
 
 
-def digest(value):
-    return sha256(value.encode()).hexdigest()[:32]
-
-
 def collect(doc, code, method="POST"):
     fields = form_data(doc, code)
     result = page(data=fields) if method == "POST" else page(
@@ -61,11 +57,11 @@ def collect(doc, code, method="POST"):
         for tr in trs:
             employer, place, count, *_ = [td.get_text(" ", strip=True) for td in tr.select("td")]
             url = urljoin(URL, tr.select_one("a[href]")["href"])
-            key = digest(str(UUID(parse_qs(urlsplit(url).query)["id"][0])))
+            key = str(UUID(parse_qs(urlsplit(url).query)["id"][0]))
             if key in rows or not employer or not place:
                 raise ValueError(f"{code} dubblett eller tomt fält")
-            rows[key] = dict(n=int("".join(count.split())), employer=digest(employer),
-                             place=digest(place), url=url, geo=code)
+            rows[key] = dict(n=int("".join(count.split())), employer=employer,
+                             place=place, url=url, geo=code)
         link = result.select_one('a[rel=next]')
         if not link:
             if any(a.get_text(strip=True) == "Nästa" for a in main.select("a[href]")):
@@ -86,14 +82,19 @@ def details(doc, name, count):
     if fields.get("Kommun", "").casefold() != name.casefold():
         raise ValueError("Kommun avviker")
     sectors = Counter()
+    labels = {}
     for li in main.select("li"):
         match = re.match(r"^(\d+)\s+st inom\s+(\d{2})\b", li.get_text(" ", strip=True))
         if match:
+            label = li.get_text(" ", strip=True)[match.end():].lstrip(" –-")
+            if label:
+                labels[match[2]] = label
             sectors[match[2]] += int(match[1])
     missing = sectors.pop("00", 0)
     if sum(sectors.values()) + missing == count and missing:
         sectors["Okänt"] = missing
-    return dict(land=fields.get("Land") or None,
+    return dict(registration=fields.get("Registernummer") or None, labels=labels,
+                land=fields.get("Land") or None,
                 bransch=dict(sectors) if sectors and sum(sectors.values()) == count else None,
                 yrke=fields.get("Yrkeskod") or None)
 
@@ -160,6 +161,31 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
 
 
+def protected_store(snapshot=None, date=None):
+    base = os.environ["ETL_BASE_URL"].rstrip("/")
+    if not base.startswith("https://"):
+        raise ValueError("ETL kräver HTTPS")
+    url = base + "/api/public/jobs/company-data"
+    headers = {"Authorization": "Bearer " + os.environ["ETL_PUBLISH_KEY"]}
+    query = {"action": "av-postings"}
+    if date:
+        query["date"] = date
+    for attempt in range(3):
+        try:
+            response = requests.request("POST" if snapshot else "GET", url,
+                                        params=None if snapshot else query,
+                                        json={**query, **snapshot} if snapshot else None,
+                                        headers=headers, timeout=120, allow_redirects=False)
+            if response.status_code == 200:
+                return response.json()
+            if response.status_code < 500:
+                raise RuntimeError(f"ETL HTTP {response.status_code}")
+        except requests.RequestException:
+            pass
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError("Skyddad lagring svarade inte")
+
+
 def main():
     zone = ZoneInfo("Europe/Stockholm")
     today = datetime.now(zone).date()
@@ -169,7 +195,7 @@ def main():
              if re.fullmatch(r"\d{4}", o["value"])}
     if len(names) != 290:
         raise ValueError("Kontrollera kommunlistan")
-    previous = read(Path("av-cache/latest.json"))
+    previous = protected_store()
     old = previous.get("rows", {})
     rows = {}
     for code in sorted(names, key=lambda c: (not c.startswith("25"), c)):
@@ -195,10 +221,8 @@ def main():
     pending = []
     for key, row in rows.items():
         prev = old.get(key, {})
-        if prev.get("bransch") and "00" not in prev["bransch"]:
-            prev["schema"] = 2
-        if prev.get("checked") and prev.get("schema") == 2 and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
-            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "schema")})
+        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
+            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "registration", "labels")})
             if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
                 continue
         pending.append(key)
@@ -209,7 +233,6 @@ def main():
         try:
             row.update(details(page(row["url"]), names[row["geo"]], row["n"]))
             row["checked"] = day
-            row["schema"] = 2
         except (ValueError, requests.RequestException, AttributeError) as exc:
             errors += 1
             if isinstance(exc, requests.HTTPError) and exc.response.status_code == 429:
@@ -222,7 +245,8 @@ def main():
         del row["url"]
     print("Poster", len(rows), "kontrollerade", sum("checked" in r for r in rows.values()), "detaljfel", errors)
     state = {"date": day, "rows": rows}
-    write(Path("av-cache/latest.json"), state)
+    if protected_store(state).get("stored") != len(rows) or protected_store(date=day) != state:
+        raise RuntimeError("Avvikelse vid återläsning av skyddat uttag")
     path = Path("data/utstationering") / (day[:7] + ".json")
     month = read(path)
     update(month, day, names, rows.values())
@@ -230,5 +254,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        # Undvik att skriva ut adresser, URL:er och registervärden vid fel.
+        raise SystemExit("Insamling avbruten: " + type(error).__name__) from None
 

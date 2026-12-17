@@ -10,7 +10,9 @@ Upp till 700 detaljer hämtas per körning. Nya och ändrade prioriteras före o
 
 ## Lagring
 
-GitHub Actions sparar latest.json per körning i högst 90 dagar. Post-ID, arbetsgivarnamn och adress representeras av hashvärden som kan matchas mot den öppna källan. Cachen påskyndar detaljhämtning och kan försvinna.
+Lovable Cloud lagrar en dagsbild per svenskt kalenderdatum i public.av_postings. Tabellen har RLS och nekar anon och authenticated åtkomst. Den skyddade ETL-rutten /api/public/jobs/company-data använder action=av-postings. Efter en lyckad uppladdning rensas dagar äldre än 90-dagarsfönstret. Ett längre körstopp kan fördröja gallringen. Insamlingen läser tillbaka och jämför hela dagsbilden innan månadsfilen sparas.
+
+Nyckeln i rows är Arbetsmiljöverkets detalj-ID. employer och place sparas i klartext. registration är registreringsnumret som text och labels innehåller tjänsternas branschbenämningar per kod. Dessa fält samt land kommer från detaljsidan och kan saknas innan den kontrollerats. Kombinationen av registreringsland och nummer behöver granskas innan unika företag räknas. Tillfälliga dagsfiler och cache i GitHub används inte längre. Äldre artefakter från före övergången innehåller bara tidigare hashade identifierare samt övriga statistikfält.
 
 data/utstationering/ÅÅÅÅ-MM.json innehåller löpande månadssummor för 00, län och kommuner. Bara en observation per svenskt datum ingår. Git sparar tidigare versioner av månadssummorna.
 
@@ -18,7 +20,7 @@ Persondagar är summan av rapporterade dagsantal. Medel, min och max gäller obs
 
 ## Jämförelse med registeruttag
 
-Kör lokalt utanför repot i en miljö godkänd för individdata. Ladda aldrig upp registret eller individuppgifter till GitHub. Hämta latest.json för rätt datum från körningens artefakt. Förbered semikolonseparerad UTF-8 med en rad per utstationering och arbetstagare. Behåll identifierare som text. Utelämna namn.
+Kör lokalt utanför repot i en miljö godkänd för individdata. Ladda aldrig upp registret eller individuppgifter till GitHub. Använd ett behörigt uttag av dagsbilden för rätt datum. För jämförelsen räcker en JSON med date och rows, där varje post bara behöver geo och n. Använd löpnummer som nycklar vid export. Förbered semikolonseparerad UTF-8 med en rad per utstationering och arbetstagare. Behåll identifierare som text. Utelämna namn.
 
 Obligatoriska kolumner är arbetstagar_id, start och slut (ÅÅÅÅ-MM-DD). För geografiskt urval krävs kommun med fyrsiffrig arbetskommunkod. Valfria kolumner är arbetsgivar_id, land, sni och yrkeskod. Kontrollera landets betydelse, SNI-version och yrkeskodernas kvalitet före jämförelse. Förväxla inte arbetsgivarens SNI med tjänstens bransch.
 

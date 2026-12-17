@@ -62,3 +62,17 @@ class TestAV(unittest.TestCase):
         self.assertEqual(m["00"]["bransch"], {"43": 20})
         self.assertEqual(m["25"]["dagar"], 1)
         self.assertEqual(m["2582"]["persondagar"], 20)
+
+    def test_private_fields(self):
+        import json
+        doc = BeautifulSoup("""<main><dl><dt>Kommun</dt><dd>Boden</dd>
+            <dt>Registernummer</dt><dd>000ABC</dd><dt>Land</dt><dd>Finland</dd></dl>
+            <li>20 st inom 43 - Specialiserad verksamhet</li></main>""", "html.parser")
+        data = details(doc, "Boden", 20)
+        self.assertEqual(data["registration"], "000ABC")
+        self.assertEqual(data["labels"], {"43": "Specialiserad verksamhet"})
+        m = {}
+        update(m, "2026-12-17", ["2582"], [
+            dict(n=20, employer="Exempelbolag", place="Testgata", geo="2582", **data)])
+        for value in ("Exempelbolag", "Testgata", "000ABC", "Specialiserad"):
+            self.assertNotIn(value, json.dumps(m))
