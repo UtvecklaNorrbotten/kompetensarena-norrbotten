@@ -1,3 +1,5 @@
+from hashlib import sha256
+from uuid import UUID
 from collections import Counter, defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -38,24 +40,178 @@ def form_data(doc, code):
     return fields
 
 
-def probe():
+def digest(value):
+    return sha256(value.encode()).hexdigest()[:32]
+
+
+def collect(doc, code, method="POST"):
+    fields = form_data(doc, code)
+    result = page(data=fields) if method == "POST" else page(
+        params={k: v for k, v in fields.items() if not k.startswith("_")})
+    rows = {}
+    for number in range(1, 101):
+        main = result.select_one("main")
+        trs = main.select("tbody tr")
+        if not trs:
+            if number == 1 and "Det finns inga filtreringsval för detta sökresultat" in main.get_text(" ", strip=True):
+                return {}
+            raise ValueError(f"{code} saknar verifierbart sökresultat")
+        if [x.get_text(strip=True) for x in main.select("thead th")][:3] != ["Arbetsgivare", "Plats", "Arbetstagare"]:
+            raise ValueError("Tabellformat ändrat")
+        for tr in trs:
+            employer, place, count, *_ = [td.get_text(" ", strip=True) for td in tr.select("td")]
+            url = urljoin(URL, tr.select_one("a[href]")["href"])
+            key = digest(str(UUID(parse_qs(urlsplit(url).query)["id"][0])))
+            if key in rows or not employer or not place:
+                raise ValueError(f"{code} dubblett eller tomt fält")
+            rows[key] = dict(n=int("".join(count.split())), employer=digest(employer),
+                             place=digest(place), url=url, geo=code)
+        link = result.select_one('a[rel=next]')
+        if not link:
+            if any(a.get_text(strip=True) == "Nästa" for a in main.select("a[href]")):
+                raise ValueError("Okänd sidindelning")
+            return rows
+        url = urljoin(URL, link["href"])
+        query = parse_qs(urlsplit(url).query)
+        if query.get("SelectedCounties") != [code] or query.get("page") != [str(number+1)]:
+            raise ValueError("Fel kommun eller sida")
+        result = page(url)
+    raise ValueError("Ofullständig sidindelning")
+
+
+def details(doc, name, count):
+    main = doc.select_one("main")
+    fields = {dt.get_text(strip=True): dt.find_next_sibling("dd").get_text(" ", strip=True)
+              for dt in main.select("dt") if dt.find_next_sibling("dd")}
+    if fields.get("Kommun", "").casefold() != name.casefold():
+        raise ValueError("Kommun avviker")
+    sectors = Counter()
+    for li in main.select("li"):
+        match = re.match(r"^(\d+)\s+st inom\s+(\d{2})\b", li.get_text(" ", strip=True))
+        if match:
+            sectors[match[2]] += int(match[1])
+    return dict(land=fields.get("Land") or None,
+                bransch=dict(sectors) if sum(sectors.values()) == count else None,
+                yrke=fields.get("Yrkeskod") or None)
+
+
+def day_values(rows):
+    result = {"antal": sum(r["n"] for r in rows), "poster": len(rows),
+              "arbetsgivarnamn": len({r["employer"] for r in rows}),
+              "adresser": len({r["place"] for r in rows})}
+    for key in ("land", "bransch", "yrke"):
+        counts = Counter()
+        for row in rows:
+            if key == "bransch" and row.get(key):
+                counts.update(row[key])
+            else:
+                counts[row.get(key) or "Okänt"] += row["n"]
+        if sum(counts.values()) != result["antal"]:
+            raise ValueError("Felaktig fördelning")
+        result[key] = dict(counts)
+    return result
+
+
+def update(month, day, codes, rows):
+    groups = defaultdict(list)
+    for row in rows:
+        for geo in (row["geo"], row["geo"][:2], "00"):
+            groups[geo].append(row)
+    for geo in sorted(set(codes) | {c[:2] for c in codes} | {"00"}):
+        values = day_values(groups[geo])
+        stats = month.setdefault(geo, {"dagar": 0})
+        if stats.get("senast", "") >= day:
+            continue
+        stats["senast"] = day
+        stats["dagar"] += 1
+        n = values.pop("antal")
+        stats["min"] = min(stats.get("min", n), n)
+        stats["max"] = max(stats.get("max", n), n)
+        stats["persondagar"] = stats.get("persondagar", 0) + n
+        stats["medel"] = round(stats["persondagar"] / stats["dagar"], 2)
+        for key, value in values.items():
+            if isinstance(value, dict):
+                counts = Counter(stats.get(key, {}))
+                counts.update(value)
+                stats[key] = dict(counts)
+            else:
+                stats[key + "_summa"] = stats.get(key + "_summa", 0) + value
+
+
+def read(path):
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+
+
+def main():
+    zone = ZoneInfo("Europe/Stockholm")
+    today = datetime.now(zone).date()
+    day = today.isoformat()
     doc = page()
-    print("Kommuner", len(doc.select("#C option")), flush=True)
-    for code in ("2582", "2580"):
-        data = form_data(doc, code)
-        for method in ("POST", "GET"):
+    names = {o["value"]: o.get_text(strip=True) for o in doc.select("#C option[value]")
+             if re.fullmatch(r"\d{4}", o["value"])}
+    if len(names) != 290:
+        raise ValueError("Kontrollera kommunlistan")
+    previous = read(Path("av-cache/latest.json"))
+    old = previous.get("rows", {})
+    rows = {}
+    for code in sorted(names, key=lambda c: (not c.startswith("25"), c)):
+        for attempt in range(4):
             try:
-                result = page(data=data) if method == "POST" else page(
-                    params={k: v for k, v in data.items() if not k.startswith("_")})
-                main = result.select_one("main")
-                print(code, method, len(main.select("tbody tr")),
-                      [x.get_text(strip=True) for x in main.select("thead th")][:6],
-                      [s.strip()[:65] for s in main.stripped_strings if re.search(
-                          r"träff|resultat|visar|sökning gav", s, re.I)][-6:],
-                      bool(result.select_one('a[rel=next]')), flush=True)
-            except Exception as exc:
-                print(method, type(exc).__name__)
+                batch = collect(doc, code)
+                break
+            except requests.HTTPError as error:
+                if error.response.status_code == 429 or attempt == 3:
+                    raise
+            except (requests.RequestException, ValueError):
+                if attempt == 3:
+                    raise
+            print("Nytt formulärförsök", code)
+            doc = page()
+        if rows.keys() & batch.keys():
+            raise ValueError(f"{code} överlappande ID mellan kommuner")
+        rows.update(batch)
+        print(code, len(batch))
+    if not rows or len(rows) < len(old) * 0.6:
+        raise ValueError("Oväntat bortfall")
+    # Hämta nya och ändrade poster först. Uppdatera äldre detaljer successivt.
+    pending = []
+    for key, row in rows.items():
+        prev = old.get(key, {})
+        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
+            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked")})
+            if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
+                continue
+        pending.append(key)
+    pending.sort(key=lambda k: (rows[k].get("checked", ""), not rows[k]["geo"].startswith("25"), -rows[k]["n"]))
+    errors = 0
+    for key in pending[:700]:
+        row = rows[key]
+        try:
+            row.update(details(page(row["url"]), names[row["geo"]], row["n"]))
+            row["checked"] = day
+        except (ValueError, requests.RequestException, AttributeError) as exc:
+            errors += 1
+            if isinstance(exc, requests.HTTPError) and exc.response.status_code == 429:
+                break
+            if errors >= 10:
+                break
+    if datetime.now(zone).date() != today:
+        raise ValueError("Datumbyte under hämtningen")
+    for row in rows.values():
+        del row["url"]
+    print("Poster", len(rows), "kontrollerade", sum("checked" in r for r in rows.values()), "detaljfel", errors)
+    state = {"date": day, "rows": rows}
+    write(Path("av-cache/latest.json"), state)
+    path = Path("data/utstationering") / (day[:7] + ".json")
+    month = read(path)
+    update(month, day, names, rows.values())
+    write(path, month)
 
 
 if __name__ == "__main__":
-    probe()
+    main()

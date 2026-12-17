@@ -1,19 +1,51 @@
 name: Utstationering
 on:
+  schedule:
+    - cron: '35 5 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths: ['scripts/utstationering.py', '.github/workflows/utstationering.yml']
 permissions:
-  contents: read
+  contents: write
 concurrency: utstationering
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 20
       - run: pip install requests beautifulsoup4
+      - uses: actions/cache/restore@v4
+        with:
+          path: av-cache
+          key: av-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av-v1-
+      - run: python -m unittest discover -s scripts -p test_utstationering.py
       - run: python -u scripts/utstationering.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: av-${{ github.run_id }}-${{ github.run_attempt }}
+          path: av-cache/latest.json
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/cache/save@v4
+        with:
+          path: av-cache
+          key: av-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Spara månadssammanställning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/utstationering/*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: uppdatera utstationering per månad"
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main
