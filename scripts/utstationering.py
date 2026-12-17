@@ -90,8 +90,11 @@ def details(doc, name, count):
         match = re.match(r"^(\d+)\s+st inom\s+(\d{2})\b", li.get_text(" ", strip=True))
         if match:
             sectors[match[2]] += int(match[1])
+    missing = sectors.pop("00", 0)
+    if sum(sectors.values()) + missing == count and missing:
+        sectors["Okänt"] = missing
     return dict(land=fields.get("Land") or None,
-                bransch=dict(sectors) if sum(sectors.values()) == count else None,
+                bransch=dict(sectors) if sectors and sum(sectors.values()) == count else None,
                 yrke=fields.get("Yrkeskod") or None)
 
 
