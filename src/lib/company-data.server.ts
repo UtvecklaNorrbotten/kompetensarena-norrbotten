@@ -97,6 +97,14 @@ export async function handleCompanyData(request:Request):Promise<Response> {
     const client=await db();
     if(request.method==='GET') {
       const url=new URL(request.url); const action=url.searchParams.get('action');
+      if(action==='av-postings') {
+        const date=url.searchParams.get('date');
+        if(date && !day.safeParse(date).success) return json({error:'Invalid date'},400);
+        let q=client.from('av_postings').select('observed,records').order('observed',{ascending:false}).limit(1);
+        if(date) q=q.eq('observed',date);
+        const snapshot=checked(await q.maybeSingle());
+        return json({date:snapshot?.observed,rows:snapshot?.records ?? {}},200);
+      }
       if(action==='state') {
         const sync=checked(await client.from('afr_syncs').select('id,status,source_date,fetched_at,je_source_count,ae_source_count')
           .eq('status','succeeded').order('source_date',{ascending:false}).order('created_at',{ascending:false}).limit(1).maybeSingle());
@@ -236,7 +244,26 @@ export async function handleCompanyData(request:Request):Promise<Response> {
     }
     if(request.method!=='POST') return json({error:'Method not allowed'},405);
     const raw=await request.text(); if(new TextEncoder().encode(raw).length>5_800_000) return json({error:'Payload too large'},413);
-    const parsed=postSchema.safeParse(JSON.parse(raw)); if(!parsed.success) return json({error:'Invalid payload',issues:parsed.error.issues.map(i=>({path:i.path,message:i.message})).slice(0,10)},400);
+    const input=JSON.parse(raw);
+    if(input?.action==='av-postings') {
+      const row=z.object({
+        geo:z.string().regex(/^\d{4}$/), n:z.number().int().nonnegative(),
+        employer:z.string().min(1), place:z.string().min(1),
+        registration:z.string().nullable().optional(), land:z.string().nullable().optional(),
+        bransch:z.record(z.string(),z.number().int().nonnegative()).nullable().optional(),
+        labels:z.record(z.string(),z.string()).optional(),
+        yrke:z.string().nullable().optional(), checked:day.optional()
+      }).strict();
+      const parsed=z.object({action:z.literal('av-postings'),date:day,rows:z.record(uuid,row)}).strict().safeParse(input);
+      if(!parsed.success || !Object.keys(parsed.data.rows).length) return json({error:'Invalid snapshot'},400);
+      const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm'}).format(new Date());
+      if(parsed.data.date!==today) return json({error:'Invalid observation day'},400);
+      checked(await client.from('av_postings').upsert({observed:today,records:parsed.data.rows,collected_at:new Date().toISOString()}));
+      const cutoff=new Date(Date.parse(today)-89*86400000).toISOString().slice(0,10);
+      checked(await client.from('av_postings').delete().lt('observed',cutoff));
+      return json({stored:Object.keys(parsed.data.rows).length},200);
+    }
+    const parsed=postSchema.safeParse(input); if(!parsed.success) return json({error:'Invalid payload',issues:parsed.error.issues.map(i=>({path:i.path,message:i.message})).slice(0,10)},400);
     const p=parsed.data;
     if(p.action==='profile-hashes') {
       return json(checked(await client.rpc('afr_profile_hashes',{p_entity:p.entity,p_keys:p.keys})),200);
