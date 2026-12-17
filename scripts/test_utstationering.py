@@ -33,3 +33,23 @@ class TestAV(unittest.TestCase):
             "</tbody></table></main>", "html.parser")
         with self.assertRaisesRegex(ValueError, "dubblett"):
             collect(None, "2580")
+
+    def test_overlap(self):
+        doc = BeautifulSoup("""<main><dl><dt>Kommun</dt><dd>Boden</dd></dl>
+            <li>20 st inom 00 - Bransch saknas</li><li>20 st inom 43 - B</li></main>""",
+            "html.parser")
+        self.assertEqual(details(doc, "Boden", 20)["bransch"], {"43": 20})
+
+    def test_register(self):
+        from jamfor_utstationering import compare
+        row = dict(start="2026-12-17", slut="2026-12-17", arbetstagar_id="X",
+                   kommun="2582", yrkeskod="0010")
+        sample = [row, row, dict(row, arbetstagar_id=""), dict(row, kommun="0180"),
+                  dict(row, slut="2026-12-16")]
+        result = compare(sample, {"date": "2026-12-17", "rows": {}}, "25")
+        self.assertEqual(result["unika_arbetstagar_id"], 1)
+        self.assertEqual(result["register_rader"], 3)
+        self.assertEqual(result["utan_arbetstagar_id"], 1)
+        self.assertEqual(result["ogiltiga_perioder"], 1)
+        self.assertEqual(result["unika_id_per_grupp"]["yrkeskod"], {"0010": 1})
+
