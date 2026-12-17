@@ -34,6 +34,12 @@ class TestAV(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dubblett"):
             collect(None, "2580")
 
+        recovery = {}
+        with self.assertRaisesRegex(ValueError, "dubblett"):
+            collect(None, "2580", recovery=recovery)
+        page.return_value = BeautifulSoup(str(page.return_value).replace("000000000001", "000000000002"), "html.parser")
+        self.assertEqual(len(collect(None, "2580", recovery=recovery)), 2)
+
     def test_overlap(self):
         doc = BeautifulSoup("""<main><dl><dt>Kommun</dt><dd>Boden</dd></dl>
             <li>20 st inom 00 - Bransch saknas</li><li>20 st inom 43 - B</li></main>""",
