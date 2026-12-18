@@ -6,7 +6,7 @@ GitHub Actions startar dagligen 05.35 UTC. Vi läser kommuner och branscher i fo
 
 Varje detalj-ID representerar en visad post som kan omfatta många arbetstagare. Stabilitet över tid är inte säkerställd. Samma arbetstagare kan ingå i flera poster. Försvunna poster är inte bekräftade avslut.
 
-Upp till 700 detaljer hämtas per körning. Nya och ändrade prioriteras före omkontroll efter sju dagar. Norrbotten prioriteras bland nya poster. Saknade eller ej kontrollerade värden ingår i Okänt. Land avser arbetsgivaren. Branschen är tjänstens tvåsiffriga kod. Kod 00 är okänd och räknas bara när summan inklusive 00 stämmer. Om specificerade koder ensamma balanserar används de. Annars bokförs hela posten som okänd. Ingen yrkeskod härleds från bransch. Täckningen kan ändras under uppstart.
+Upp till 3 000 detaljsidor hämtas per körning. Detaljer återanvänds endast för samma post-ID med oförändrad kommun, arbetsgivarnamn, adress och antal. Enbart ändrad bransch upptäcks först vid ny detaljkontroll. Flera branscher kan förekomma inom samma post. Nya och ändrade prioriteras före omkontroll efter sju dagar. Norrbotten prioriteras bland nya poster. Saknade eller ej kontrollerade värden ingår i Okänt. Land avser arbetsgivaren. Branschen är tjänstens tvåsiffriga kod. Kod 00 är okänd och räknas bara när summan inklusive 00 stämmer. Om specificerade koder ensamma balanserar används de. Annars bokförs hela posten som okänd. Ingen yrkeskod härleds från bransch. Täckningen kan ändras under uppstart.
 
 ## Lagring
 

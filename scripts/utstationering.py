@@ -203,6 +203,23 @@ def protected_store(snapshot=None, date=None):
     raise RuntimeError("Skyddad lagring svarade inte")
 
 
+DETAIL_LIMIT = 3000
+
+
+def detail_queue(rows, old, today):
+    # Hämta nya och ändrade poster först. Uppdatera äldre detaljer successivt.
+    pending = []
+    for key, row in rows.items():
+        prev = old.get(key, {})
+        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
+            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "registration", "labels")})
+            if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
+                continue
+        pending.append(key)
+    pending.sort(key=lambda k: (rows[k].get("checked", ""), not rows[k]["geo"].startswith("25"), -rows[k]["n"]))
+    return pending
+
+
 def main():
     zone = ZoneInfo("Europe/Stockholm")
     today = datetime.now(zone).date()
@@ -242,18 +259,10 @@ def main():
         print(code, len(batch))
     if not rows or len(rows) < len(old) * 0.6:
         raise ValueError("Oväntat bortfall")
-    # Hämta nya och ändrade poster först. Uppdatera äldre detaljer successivt.
-    pending = []
-    for key, row in rows.items():
-        prev = old.get(key, {})
-        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
-            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "registration", "labels")})
-            if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
-                continue
-        pending.append(key)
-    pending.sort(key=lambda k: (rows[k].get("checked", ""), not rows[k]["geo"].startswith("25"), -rows[k]["n"]))
+    pending = detail_queue(rows, old, today)
+    print("Detaljer i kö", len(pending), "tak", DETAIL_LIMIT)
     errors = 0
-    for key in pending[:700]:
+    for key in pending[:DETAIL_LIMIT]:
         row = rows[key]
         try:
             row.update(details(page(row["url"]), names[row["geo"]], row["n"]))

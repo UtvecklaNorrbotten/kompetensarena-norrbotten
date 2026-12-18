@@ -82,3 +82,17 @@ class TestAV(unittest.TestCase):
             dict(n=20, employer="Exempelbolag", place="Testgata", geo="2582", **data)])
         for value in ("Exempelbolag", "Testgata", "000ABC", "Specialiserad"):
             self.assertNotIn(value, json.dumps(m))
+
+    def test_details_per_posting(self):
+        from datetime import date
+        from utstationering import detail_queue, DETAIL_LIMIT
+        base = dict(geo="2582", employer="Exempel", place="Plats", n=4)
+        old = {"a": dict(base, checked="2026-12-17", land="Finland",
+                         registration="001", labels={}, yrke=None, bransch={"43": 4})}
+        rows = {"a": base.copy(), "b": base.copy()}
+        self.assertEqual(detail_queue(rows, old, date(2026, 12, 18)), ["b"])
+        self.assertNotIn("bransch", rows["b"])
+        self.assertEqual(rows["a"]["bransch"], {"43": 4})
+        self.assertEqual(detail_queue({"a": dict(base, n=5)}, old, date(2026, 12, 18)), ["a"])
+        self.assertEqual(detail_queue({"a": base.copy()}, old, date(2026, 12, 24)), ["a"])
+        self.assertEqual(DETAIL_LIMIT, 3000)
