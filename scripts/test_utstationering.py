@@ -96,3 +96,21 @@ class TestAV(unittest.TestCase):
         self.assertEqual(detail_queue({"a": dict(base, n=5)}, old, date(2026, 12, 18)), ["a"])
         self.assertEqual(detail_queue({"a": base.copy()}, old, date(2026, 12, 24)), ["a"])
         self.assertEqual(DETAIL_LIMIT, 3000)
+
+    @patch("utstationering.page")
+    def test_page_size_and_next_link(self, page):
+        form = BeautifulSoup('<form id="posting-search-form"><select id="E">'
+                             '<option value="43">Bygg</option></select></form>', "html.parser")
+        def result(i, link=""):
+            return BeautifulSoup(f"""<main><table><thead><th>Arbetsgivare</th>
+                <th>Plats</th><th>Arbetstagare</th></thead><tbody>
+                <tr><td>A</td><td>B</td><td>{i}</td><td>
+                <a href="?id=00000000-0000-0000-0000-00000000000{i}">Mer</a>
+                </td></tr></tbody></table>{link}</main>""", "html.parser")
+        page.side_effect = [result(1, '<a rel="next" href="?page=2&amp;SelectedCounties=2582">Nästa</a>'),
+                            result(2)]
+        rows = collect(form, "2582")
+        self.assertEqual(page.call_args_list[0].kwargs["data"]["SelectedHitsPerPage"], "1000")
+        self.assertEqual(page.call_count, 2)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(sum(r["n"] for r in rows.values()), 3)

@@ -2,7 +2,7 @@
 
 [Arbetsmiljöverkets söktjänst](https://www.av.se/arbetsmiljoarbete-och-inspektioner/e-tjanster-och-blanketter/sok-utstationering/) visar pågående anmälningar. [Luleås lösning](https://github.com/Lulea-statistik/Statistik-utstationering) låg till grund för metodjämförelsen.
 
-GitHub Actions startar dagligen 05.35 UTC. Vi läser kommuner och branscher i formuläret, skickar POST och följer nästa-länkar med GET. collect(doc, code, "GET") testar den äldre frågesträngen. Den 17 december 2026 gav båda samma ID-mängd i Boden, Luleå, Arjeplog och Arvidsjaur efter omhämtning. Vid sidbyte i Luleå återkom ett ID och ett annat saknades. Dubbletter utlöser därför omhämtning. Om försöken tar slut stoppas körningen. Ändringar under hämtningen kan fortfarande ge bortfall.
+GitHub Actions startar dagligen 05.35 UTC. Vi läser kommuner och branscher i formuläret, skickar POST med SelectedHitsPerPage=1000 per kommun och följer nästa-länkar med GET även om svaret innehåller färre rader. Sidstorleken påverkar endast grunduppgifterna. Taket för detaljhämtning är separat. collect(doc, code, "GET") testar den äldre frågesträngen. Den 17 december 2026 gav båda samma ID-mängd i Boden, Luleå, Arjeplog och Arvidsjaur efter omhämtning. Vid sidbyte i Luleå återkom ett ID och ett annat saknades. Dubbletter utlöser därför omhämtning. Om försöken tar slut stoppas körningen. Ändringar under hämtningen kan fortfarande ge bortfall.
 
 Varje detalj-ID representerar en visad post som kan omfatta många arbetstagare. Stabilitet över tid är inte säkerställd. Samma arbetstagare kan ingå i flera poster. Försvunna poster är inte bekräftade avslut.
 

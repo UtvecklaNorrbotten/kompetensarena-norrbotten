@@ -36,7 +36,7 @@ def form_data(doc, code):
     if not codes:
         raise ValueError("Branscher saknas")
     fields.update(SelectedCounties=code, Expertises=" ".join(codes),
-                  C="0", E="0", ContractorName="", SelectedHitsPerPage="50")
+                  C="0", E="0", ContractorName="", SelectedHitsPerPage="1000")
     return fields
 
 
