@@ -1,5 +1,7 @@
 # GLEIF – LEI och redovisningsmässiga koncernrelationer
 
+Utökad matchning och inkommande länkar beskrivs i [den nya registerkontrollen](GLEIF-register-graph.md).
+
 ## Omfattning och semantik
 
 GLEIF används kostnadsfritt under CC0. Källan visar **redovisningsmässigt
