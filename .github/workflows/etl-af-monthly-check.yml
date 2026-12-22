@@ -20,6 +20,10 @@ on:
     # lokala körning och endast när expected_period har nått sitt kontrollfönster.
     - cron: "15 4 * * *"
     - cron: "15 5 * * *"
+  # När det här flödet ändras på main körs bara platsjobbet.
+  push:
+    branches: [main]
+    paths: [".github/workflows/etl-af-monthly-check.yml"]
 
 permissions:
   contents: read
@@ -463,13 +467,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Använd AF-flödets svenska kontrolltid
+      - name: Välj schemat som motsvarar 06.15 svensk tid
         id: window
+        env:
+          AF_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=Europe/Stockholm date +%H)" != "06" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$AF_SCHEDULE" in
+            "15 4 * * *") hour=04 ;;
+            "15 5 * * *") hour=05 ;;
+            *) echo "Okänd schematrigger för AF:s platsdata" >&2; exit 1 ;;
+          esac
+          # Utgå från triggertidens UTC-klockslag, inte när jobbet får en runner.
+          now=$(date -u +%s)
+          day=$(date -u -d "@$now" +%F)
+          nominal=$(date -u -d "${day}T${hour}:15:00Z" +%s)
+          if [ "$nominal" -gt "$now" ]; then
+            nominal=$((nominal - 86400))
+          fi
+          local_time=$(TZ=Europe/Stockholm date -d "@$nominal" +%H:%M)
+          if [ "$local_time" = "06:15" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Den andra UTC-triggern motsvarar 06.15 svensk tid."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v5
         if: steps.window.outputs.ready == 'true'
