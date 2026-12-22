@@ -1,0 +1,18 @@
+{
+ "2026-12-22": {
+  "branch_changes": 0,
+  "checked": 161,
+  "date": "2026-12-22",
+  "disappeared": 49,
+  "due": 0,
+  "eligible": 2240,
+  "errors": 0,
+  "gap": false,
+  "identity_changes": 0,
+  "max_age": 30,
+  "pending": 0,
+  "required": 49,
+  "sample": 112,
+  "sampled": 112
+ }
+}
