@@ -1320,6 +1320,86 @@ export type Database = {
           },
         ]
       }
+      av_posting_checks: {
+        Row: {
+          checked_at: string
+          closed: number | null
+          collected_at: string | null
+          failures: number
+          first_verified_at: string | null
+          interval_count: number | null
+          last_error: string | null
+          live: boolean
+          observed: string
+          opened: number | null
+          original_sha256: string
+          purged_at: string | null
+          record_count: number
+          runs: number
+          verified: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          closed?: number | null
+          collected_at?: string | null
+          failures?: number
+          first_verified_at?: string | null
+          interval_count?: number | null
+          last_error?: string | null
+          live: boolean
+          observed: string
+          opened?: number | null
+          original_sha256: string
+          purged_at?: string | null
+          record_count: number
+          runs?: number
+          verified: boolean
+        }
+        Update: {
+          checked_at?: string
+          closed?: number | null
+          collected_at?: string | null
+          failures?: number
+          first_verified_at?: string | null
+          interval_count?: number | null
+          last_error?: string | null
+          live?: boolean
+          observed?: string
+          opened?: number | null
+          original_sha256?: string
+          purged_at?: string | null
+          record_count?: number
+          runs?: number
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      av_posting_intervals: {
+        Row: {
+          id: number
+          payload: NonNullable<Json>
+          post_id: string
+          valid_from: string
+          valid_to: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          payload: NonNullable<Json>
+          post_id: string
+          valid_from: string
+          valid_to?: string | null
+        }
+        Update: {
+          id?: never
+          payload?: NonNullable<Json>
+          post_id?: string
+          valid_from?: string
+          valid_to?: string | null
+        }
+        Relationships: []
+      }
       av_postings: {
         Row: {
           collected_at: string
@@ -2827,6 +2907,27 @@ export type Database = {
       agg_refresh_due: { Args: Record<PropertyKey, never>; Returns: Json }
       agg_refresh_e3: { Args: Record<PropertyKey, never>; Returns: Json }
       agg_refresh_uka: { Args: Record<PropertyKey, never>; Returns: Json }
+      av_postings_matches: {
+        Args: { p_observed: string; p_records: Json }
+        Returns: boolean
+      }
+      av_postings_mirror_day: {
+        Args: { p_live: boolean; p_observed: string }
+        Returns: undefined
+      }
+      av_postings_purge: {
+        Args: { p_now: string; p_today: string }
+        Returns: number
+      }
+      av_postings_record_failure: {
+        Args: { p_error: string; p_live: boolean; p_observed: string }
+        Returns: undefined
+      }
+      av_postings_sha: { Args: { p: Json }; Returns: string }
+      av_postings_sync: {
+        Args: { p_live: boolean; p_target: string }
+        Returns: boolean
+      }
       company_account_catalog: {
         Args: { p_archive: Json; p_candidates: Json }
         Returns: Json
