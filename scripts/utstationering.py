@@ -1,4 +1,6 @@
 import os
+import random
+from datetime import timedelta
 from uuid import UUID
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -206,18 +208,39 @@ def protected_store(snapshot=None, date=None):
 DETAIL_LIMIT = 3000
 
 
-def detail_queue(rows, old, today):
-    # Hämta nya och ändrade poster först. Uppdatera äldre detaljer successivt.
-    pending = []
+def detail_queue(rows, old, today, max_age=30, audit=None):
+    required, due, candidates = [], [], []
     for key, row in rows.items():
         prev = old.get(key, {})
-        if prev.get("checked") and all(prev[k] == row[k] for k in ("geo", "employer", "place", "n")):
-            row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "registration", "labels")})
-            if (today - datetime.fromisoformat(prev["checked"]).date()).days < 7:
-                continue
-        pending.append(key)
-    pending.sort(key=lambda k: (rows[k].get("checked", ""), not rows[k]["geo"].startswith("25"), -rows[k]["n"]))
-    return pending
+        if not prev.get("checked") or any(prev.get(k) != row[k] for k in ("geo", "employer", "place", "n")):
+            required.append(key)
+            continue
+        age = (today - datetime.fromisoformat(prev["checked"]).date()).days
+        if age >= max_age or age < 0:
+            due.append(key)
+            continue
+        row.update({k: prev[k] for k in ("land", "bransch", "yrke", "checked", "registration", "labels")})
+        candidates.append(key)
+    required.sort(key=lambda k: (not rows[k]["geo"].startswith("25"), -rows[k]["n"]))
+    due.sort(key=lambda k: old[k]["checked"])
+    sample = random.sample(candidates, (len(candidates) + 10) // 20)
+    if audit is not None:
+        audit.update(required=len(required), due=len(due), eligible=len(candidates),
+                     sample=len(sample), max_age=max_age)
+    return required + due + sample
+
+
+def quality(rows, old, pending, audit, day):
+    start = audit["required"] + audit["due"]
+    checked = [k for k in pending if rows[k].get("checked") == day]
+    repeat = [k for k in checked if old.get(k, {}).get("checked") and
+              all(rows[k][f] == old[k][f] for f in ("geo", "employer", "place", "n"))]
+    audit.update(date=day, checked=len(checked), pending=len(pending)-len(checked),
+                 sampled=sum(rows[k].get("checked") == day for k in pending[start:]),
+                 branch_changes=sum(rows[k]["bransch"] != old[k]["bransch"] for k in repeat),
+                 identity_changes=sum(any(old[k].get(f) != row[f] for f in ("geo", "employer", "place"))
+                                      for k, row in rows.items() if k in old),
+                 disappeared=len(old.keys() - rows.keys()))
 
 
 def main():
@@ -227,7 +250,7 @@ def main():
     path = Path("data/utstationering") / (day[:7] + ".json")
     month = read(path)
     national = month.get("00", {})
-    if national.get("senast") == day and national["dagar"] > 1:
+    if national.get("senast") == day:
         print("Dagens observation finns redan i månadssumman")
         return
     doc = page()
@@ -237,6 +260,14 @@ def main():
         raise ValueError("Kontrollera kommunlistan")
     previous = protected_store()
     old = previous.get("rows", {})
+    # Om databasskrivningen lyckades men Git-pushen avbröts, återskapa
+    # månadsvärden från samma uttag utan att ersätta det med ett senare.
+    if previous.get("date") == day and old:
+        update(month, day, names, old.values())
+        write(path, month)
+        print("Återställde dagens månadssummor från skyddat uttag")
+        return
+    consecutive = previous.get("date") == (today - timedelta(days=1)).isoformat()
     rows = {}
     for code in sorted(names, key=lambda c: (not c.startswith("25"), c)):
         recovery = {}
@@ -259,7 +290,14 @@ def main():
         print(code, len(batch))
     if not rows or len(rows) < len(old) * 0.6:
         raise ValueError("Oväntat bortfall")
-    pending = detail_queue(rows, old, today)
+    audit_path = path.parent.parent / "utstationering-kontroller" / (day[:7] + ".json")
+    audit_month = read(audit_path)
+    last_month = (today.replace(day=1) - timedelta(days=1)).isoformat()[:7]
+    history = {**read(audit_path.with_name(last_month + ".json")), **audit_month}
+    recent_change = any(r["branch_changes"] and (today - timedelta(days=30)).isoformat() <= d < day
+                        for d, r in history.items())
+    audit = {"gap": not consecutive}
+    pending = detail_queue(rows, old if consecutive else {}, today, 7 if recent_change else 30, audit)
     print("Detaljer i kö", len(pending), "tak", DETAIL_LIMIT)
     errors = 0
     for key in pending[:DETAIL_LIMIT]:
@@ -278,13 +316,14 @@ def main():
     for row in rows.values():
         del row["url"]
     print("Poster", len(rows), "kontrollerade", sum("checked" in r for r in rows.values()), "detaljfel", errors)
+    quality(rows, old if consecutive else {}, pending, audit, day)
+    audit["errors"] = errors
+    audit_month[day] = audit
+    print("Kontroll", audit)
     state = {"date": day, "rows": rows}
     if protected_store(state).get("stored") != len(rows) or protected_store(date=day) != state:
         raise RuntimeError("Avvikelse vid återläsning av skyddat uttag")
-    # På första mätdagen ska månaden spegla exakt det verifierade uttaget,
-    # även om detaljtäckningen ändrats sedan föregående körning.
-    if national.get("senast") == day:
-        month.clear()
+    write(audit_path, audit_month)
     update(month, day, names, rows.values())
     write(path, month)
 

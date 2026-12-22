@@ -94,7 +94,7 @@ class TestAV(unittest.TestCase):
         self.assertNotIn("bransch", rows["b"])
         self.assertEqual(rows["a"]["bransch"], {"43": 4})
         self.assertEqual(detail_queue({"a": dict(base, n=5)}, old, date(2026, 12, 18)), ["a"])
-        self.assertEqual(detail_queue({"a": base.copy()}, old, date(2026, 12, 24)), ["a"])
+        self.assertEqual(detail_queue({"a": base.copy()}, old, date(2026, 12, 24)), [])
         self.assertEqual(DETAIL_LIMIT, 3000)
 
     @patch("utstationering.page")
@@ -114,3 +114,28 @@ class TestAV(unittest.TestCase):
         self.assertEqual(page.call_count, 2)
         self.assertEqual(len(rows), 2)
         self.assertEqual(sum(r["n"] for r in rows.values()), 3)
+
+    def test_expiry_and_return(self):
+        from datetime import date
+        from utstationering import detail_queue
+        row = dict(geo="2582", employer="A", place="B", n=4)
+        old = {"x": dict(row, checked="2026-12-01", land="Finland",
+                         registration="001", labels={}, yrke=None, bransch={"43": 4})}
+        for days, age in [(30, 30), (7, 7)]:
+            rows = {"x": row.copy()}
+            self.assertEqual(detail_queue(rows, old, date(2026, 12, 1 + days), age), ["x"])
+            self.assertNotIn("bransch", rows["x"])
+        self.assertEqual(detail_queue({"x": row}, {}, date(2026, 12, 2)), ["x"])
+
+    def test_sample(self):
+        from datetime import date
+        from utstationering import detail_queue, quality
+        rows = {str(i): dict(geo="2582", employer="A", place="B", n=4) for i in range(100)}
+        old = {k: dict(v, checked="2026-12-01", land="Finland", registration="001",
+                       labels={}, yrke=None, bransch={"43": 4}) for k, v in rows.items()}
+        audit = {}
+        queue = detail_queue(rows, old, date(2026, 12, 2), audit=audit)
+        self.assertEqual(len(set(queue)), 5)
+        rows[queue[0]].update(checked="2026-12-02", bransch={"41": 4})
+        quality(rows, old, queue, audit, "2026-12-02")
+        self.assertEqual((audit["sampled"], audit["branch_changes"], audit["pending"]), (1, 1, 4))
