@@ -14,5 +14,21 @@
   "required": 49,
   "sample": 112,
   "sampled": 112
+ },
+ "2026-12-29": {
+  "branch_changes": 0,
+  "checked": 2049,
+  "date": "2026-12-29",
+  "disappeared": 0,
+  "due": 0,
+  "eligible": 0,
+  "errors": 0,
+  "gap": true,
+  "identity_changes": 0,
+  "max_age": 30,
+  "pending": 0,
+  "required": 2049,
+  "sample": 0,
+  "sampled": 0
  }
 }
