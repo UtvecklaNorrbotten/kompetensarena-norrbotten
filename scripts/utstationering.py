@@ -56,7 +56,26 @@ def page(url=URL, data=None, params=None):
     if not url.startswith(URL):
         raise ValueError("Oväntad länk")
     time.sleep(0.6)
-    res = session.request("POST" if data else "GET", url, data=data, params=params, timeout=40)
+    method = "POST" if data else "GET"
+    try:
+        res = session.request(method, url, data=data, params=params, timeout=40)
+    except requests.exceptions.SSLError as error:
+        # Undvik URL:er och råa undantag (som kan innehålla detalj-ID:n).
+        stack, seen = [error], set()
+        while stack:
+            cause = stack.pop()
+            if id(cause) in seen:
+                continue
+            seen.add(id(cause))
+            if isinstance(cause, ssl.SSLCertVerificationError):
+                print("AV certifikatverifiering", method, "kod", cause.verify_code)
+                break
+            for value in (cause.__cause__, cause.__context__, getattr(cause, "reason", None), *cause.args):
+                if isinstance(value, BaseException):
+                    stack.append(value)
+        else:
+            print("AV TLS-fel", method)
+        raise
     res.raise_for_status()
     return BeautifulSoup(res.content, "html.parser", from_encoding="utf-8")
 
