@@ -1,0 +1,69 @@
+name: Utstationering – källkontroll (PR)
+on:
+  pull_request:
+    paths:
+      - 'scripts/utstationering.py'
+      - 'scripts/test_utstationering.py'
+      - '.github/workflows/utstationering.yml'
+      - '.github/workflows/utstationering-kallkontroll.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install requests beautifulsoup4
+      - run: python -m unittest discover -s scripts -p test_utstationering.py
+      - name: Läs endast källan (ingen ETL, inga hemligheter)
+        shell: bash
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import sys, ssl, re
+          import requests, certifi, urllib3
+          from utstationering import page, collect
+          print("Python", sys.version.split()[0], ssl.OPENSSL_VERSION)
+          print("Requests", requests.__version__, "urllib3", urllib3.__version__,
+                "certifi", certifi.__version__)
+          def ssl_info(error):
+              # Endast publikt källanrop; skriv inte ut svar, URL eller formulärfält.
+              stack, seen = [error], set()
+              while stack:
+                  err = stack.pop()
+                  if id(err) in seen:
+                      continue
+                  seen.add(id(err))
+                  if isinstance(err, ssl.SSLError):
+                      print(type(err).__name__, "reason", getattr(err, "reason", None),
+                            "verify_code", getattr(err, "verify_code", None))
+                  for attr in ("__cause__", "__context__", "reason"):
+                      value = getattr(err, attr, None)
+                      if isinstance(value, BaseException):
+                          stack.append(value)
+                  stack.extend(v for v in getattr(err, "args", ()) if isinstance(v, BaseException))
+          try:
+              doc = page()
+          except requests.exceptions.SSLError as error:
+              ssl_info(error)
+              raise SystemExit("SSL-fel i första källanropet") from None
+          except requests.RequestException as error:
+              raise SystemExit("Källanrop: " + type(error).__name__) from None
+          codes = {o["value"] for o in doc.select("#C option[value]") if re.fullmatch(r"\d{4}", o["value"])}
+          if len(codes) != 290:
+              raise SystemExit("Källans kommunlista är inte komplett")
+          print("Verifierat formulär:", len(codes), "kommuner")
+          try:
+              rows = collect(doc, "2580")
+          except (requests.RequestException, ValueError) as error:
+              if isinstance(error, requests.exceptions.SSLError):
+                  ssl_info(error)
+              raise SystemExit("Sökning: " + type(error).__name__) from None
+          print("Verifierad sökning för Luleå:", len(rows), "poster")
+          PY
