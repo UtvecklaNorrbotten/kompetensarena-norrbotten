@@ -68,7 +68,7 @@ def page(url=URL, data=None, params=None):
                 continue
             seen.add(id(cause))
             if isinstance(cause, ssl.SSLCertVerificationError):
-                print("AV certifikatverifiering", method, "kod", cause.verify_code)
+                print("AV certifikatverifiering", method, "kod", getattr(cause, "verify_code", None))
                 break
             for value in (cause.__cause__, cause.__context__, getattr(cause, "reason", None), *cause.args):
                 if isinstance(value, BaseException):
