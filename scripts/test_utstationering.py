@@ -4,6 +4,41 @@ from utstationering import BeautifulSoup, collect, details, update
 
 
 class TestAV(unittest.TestCase):
+    def test_av_tls_chain_keeps_normal_verification(self):
+        import hashlib
+        import ssl
+        from utstationering import AVAdapter, AV_INTERMEDIATE, URL, session
+        der = ssl.PEM_cert_to_DER_cert(AV_INTERMEDIATE.read_text())
+        self.assertEqual(hashlib.sha256(der).hexdigest(),
+                         "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2")
+        adapter = session.get_adapter(URL)
+        self.assertIsInstance(adapter, AVAdapter)
+        self.assertNotIsInstance(session.get_adapter("https://example.org/"), AVAdapter)
+        self.assertTrue(session.verify)
+        self.assertEqual(adapter.context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(adapter.context.check_hostname)
+        if hasattr(ssl, "VERIFY_X509_PARTIAL_CHAIN"):
+            self.assertFalse(adapter.context.verify_flags & ssl.VERIFY_X509_PARTIAL_CHAIN)
+        self.assertIs(adapter.poolmanager.connection_pool_kw["ssl_context"], adapter.context)
+
+    @patch("utstationering.time.sleep")
+    @patch("utstationering.session.request")
+    def test_tls_failure_logs_only_method_and_verify_code(self, request, _):
+        import ssl
+        import requests
+        from io import StringIO
+        from contextlib import redirect_stdout
+        from utstationering import page
+        cause = ssl.SSLCertVerificationError("sensitive-example-detail")
+        cause.verify_code = 20
+        error = requests.exceptions.SSLError(cause)
+        request.side_effect = error
+        out = StringIO()
+        with redirect_stdout(out), self.assertRaises(requests.exceptions.SSLError) as raised:
+            page()
+        self.assertIs(raised.exception, error)
+        self.assertEqual(out.getvalue().strip(), "AV certifikatverifiering GET kod 20")
+
     def test_details(self):
         doc = BeautifulSoup("""<main><dl><dt>Kommun</dt><dd>Boden</dd>
         <dt>Land</dt><dd>Finland</dd></dl><ul>

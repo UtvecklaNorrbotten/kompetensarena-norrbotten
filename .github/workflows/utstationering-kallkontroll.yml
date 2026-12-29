@@ -1,0 +1,97 @@
+name: Utstationering – källkontroll (PR)
+on:
+  pull_request:
+    paths:
+      - 'scripts/utstationering.py'
+      - 'scripts/test_utstationering.py'
+      - 'scripts/certificates/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem'
+      - '.github/workflows/utstationering.yml'
+      - '.github/workflows/utstationering-kallkontroll.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install requests beautifulsoup4
+      - run: python -m unittest discover -s scripts -p test_utstationering.py
+      - name: Verifiera mellanliggande CA mot befintliga rötter
+        run: openssl verify -purpose sslserver -CAfile "$(python -c 'import requests; print(requests.certs.where())')" scripts/certificates/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem
+      - name: Läs endast källan (ingen ETL, inga hemligheter)
+        shell: bash
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import sys, ssl, re
+          import requests, certifi, urllib3
+          from utstationering import page, collect, details
+          print("Python", sys.version.split()[0], ssl.OPENSSL_VERSION)
+          print("Requests", requests.__version__, "urllib3", urllib3.__version__,
+                "certifi", certifi.__version__)
+          def ssl_info(error):
+              # Endast publikt källanrop; skriv inte ut svar, URL eller formulärfält.
+              stack, seen = [error], set()
+              while stack:
+                  err = stack.pop()
+                  if id(err) in seen:
+                      continue
+                  seen.add(id(err))
+                  if isinstance(err, ssl.SSLError):
+                      print(type(err).__name__, "reason", getattr(err, "reason", None),
+                            "verify_code", getattr(err, "verify_code", None))
+                  for attr in ("__cause__", "__context__", "reason"):
+                      value = getattr(err, attr, None)
+                      if isinstance(value, BaseException):
+                          stack.append(value)
+                  stack.extend(v for v in getattr(err, "args", ()) if isinstance(v, BaseException))
+          try:
+              doc = page()
+          except requests.exceptions.SSLError as error:
+              ssl_info(error)
+              raise SystemExit("SSL-fel i första källanropet") from None
+          except requests.RequestException as error:
+              raise SystemExit("Källanrop: " + type(error).__name__) from None
+          codes = {o["value"] for o in doc.select("#C option[value]") if re.fullmatch(r"\d{4}", o["value"])}
+          if len(codes) != 290:
+              raise SystemExit("Källans kommunlista är inte komplett")
+          print("Verifierat formulär:", len(codes), "kommuner")
+          try:
+              rows = collect(doc, "2580")
+          except (requests.RequestException, ValueError) as error:
+              if isinstance(error, requests.exceptions.SSLError):
+                  ssl_info(error)
+              raise SystemExit("Sökning: " + type(error).__name__) from None
+          if not rows:
+              raise SystemExit("Luleås sökning gav inga poster att verifiera")
+          print("Verifierad sökning för Luleå:", len(rows), "poster")
+          row = next(iter(rows.values()))
+          try:
+              details(page(row["url"]), "Luleå", row["n"])
+          except (requests.RequestException, ValueError, AttributeError) as error:
+              raise SystemExit("Detaljsida: " + type(error).__name__) from None
+          print("Verifierad detaljsida")
+          PY
+      - name: Inspektera publik certifikatkedja (ingen HTTP-data)
+        if: failure()
+        shell: bash
+        run: |
+          set -eu
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          # Inspektera certifikat som servern faktiskt presenterar, utan HTTP-anrop.
+          # s_client rapporterar verifieringsfel; inga data accepteras som källa här.
+          timeout 25 openssl s_client -connect www.av.se:443 -servername www.av.se \
+            -showcerts -verify_hostname www.av.se </dev/null > "$tmp/chain" 2> "$tmp/errors" || true
+          grep -E 'verify error|Verify return code|Verification error' "$tmp/chain" "$tmp/errors" || true
+          awk '/BEGIN CERTIFICATE/{n++; f=sprintf("%s/cert-%d.pem",dir,n)} f{print > f} /END CERTIFICATE/{close(f); f=""}' dir="$tmp" "$tmp/chain"
+          for cert in "$tmp"/cert-*.pem; do
+            test -f "$cert" || continue
+            openssl x509 -in "$cert" -noout -subject -issuer -dates -fingerprint -sha256 -ext authorityInfoAccess
+          done
