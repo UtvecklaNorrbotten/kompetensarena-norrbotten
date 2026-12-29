@@ -67,3 +67,20 @@ jobs:
               raise SystemExit("Sökning: " + type(error).__name__) from None
           print("Verifierad sökning för Luleå:", len(rows), "poster")
           PY
+      - name: Inspektera publik certifikatkedja (ingen HTTP-data)
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          # Inspektera certifikat som servern faktiskt presenterar, utan HTTP-anrop.
+          # s_client rapporterar verifieringsfel; inga data accepteras som källa här.
+          timeout 25 openssl s_client -connect www.av.se:443 -servername www.av.se \
+            -showcerts -verify_hostname www.av.se </dev/null > "$tmp/chain" 2> "$tmp/errors" || true
+          grep -E 'verify error|Verify return code|Verification error' "$tmp/chain" "$tmp/errors" || true
+          awk '/BEGIN CERTIFICATE/{n++; f=sprintf("%s/cert-%d.pem",dir,n)} f{print > f} /END CERTIFICATE/{close(f); f=""}' dir="$tmp" "$tmp/chain"
+          for cert in "$tmp"/cert-*.pem; do
+            test -f "$cert" || continue
+            openssl x509 -in "$cert" -noout -subject -issuer -dates -fingerprint -sha256 -ext authorityInfoAccess
+          done
