@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/utstationering.py', '.github/workflows/utstationering.yml']
+    paths: ['scripts/utstationering.py', 'scripts/certificates/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem', '.github/workflows/utstationering.yml']
 permissions:
   contents: write
 concurrency: utstationering
