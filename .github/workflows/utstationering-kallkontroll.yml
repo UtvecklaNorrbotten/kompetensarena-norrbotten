@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/utstationering.py'
       - 'scripts/test_utstationering.py'
+      - 'scripts/certificates/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem'
       - '.github/workflows/utstationering.yml'
       - '.github/workflows/utstationering-kallkontroll.yml'
 permissions:
@@ -22,13 +23,15 @@ jobs:
           persist-credentials: false
       - run: pip install requests beautifulsoup4
       - run: python -m unittest discover -s scripts -p test_utstationering.py
+      - name: Verifiera mellanliggande CA mot befintliga rötter
+        run: openssl verify -purpose sslserver -CAfile "$(python -c 'import requests; print(requests.certs.where())')" scripts/certificates/digicert-g5-tls-rsa4096-sha384-2021-ca1.pem
       - name: Läs endast källan (ingen ETL, inga hemligheter)
         shell: bash
         run: |
           PYTHONPATH=scripts python - <<'PY'
           import sys, ssl, re
           import requests, certifi, urllib3
-          from utstationering import page, collect
+          from utstationering import page, collect, details
           print("Python", sys.version.split()[0], ssl.OPENSSL_VERSION)
           print("Requests", requests.__version__, "urllib3", urllib3.__version__,
                 "certifi", certifi.__version__)
@@ -65,10 +68,18 @@ jobs:
               if isinstance(error, requests.exceptions.SSLError):
                   ssl_info(error)
               raise SystemExit("Sökning: " + type(error).__name__) from None
+          if not rows:
+              raise SystemExit("Luleås sökning gav inga poster att verifiera")
           print("Verifierad sökning för Luleå:", len(rows), "poster")
+          row = next(iter(rows.values()))
+          try:
+              details(page(row["url"]), "Luleå", row["n"])
+          except (requests.RequestException, ValueError, AttributeError) as error:
+              raise SystemExit("Detaljsida: " + type(error).__name__) from None
+          print("Verifierad detaljsida")
           PY
       - name: Inspektera publik certifikatkedja (ingen HTTP-data)
-        if: always()
+        if: failure()
         shell: bash
         run: |
           set -eu
