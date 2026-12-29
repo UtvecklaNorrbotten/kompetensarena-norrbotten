@@ -1,4 +1,5 @@
 import os
+import ssl
 import random
 from datetime import timedelta
 from uuid import UUID
@@ -17,8 +18,37 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 URL = "https://www.av.se/arbetsmiljoarbete-och-inspektioner/e-tjanster-och-blanketter/sok-utstationering/"
+# AV:s server skickade endast sitt slutcertifikat i december 2026.
+# Komplettera kedjan lokalt med DigiCerts publicerade mellanliggande certifikat,
+# men kräv fortfarande en betrodd rot, giltig kedja och korrekt värdnamn.
+AV_INTERMEDIATE = Path(__file__).with_name("certificates") / "digicert-g5-tls-rsa4096-sha384-2021-ca1.pem"
+
+
+def av_ssl_context():
+    context = ssl.create_default_context(cafile=requests.certs.where())
+    context.load_verify_locations(cafile=str(AV_INTERMEDIATE))
+    # Python 3.13+ kan annars godta en mellanliggande CA som trust anchor.
+    if hasattr(ssl, "VERIFY_X509_PARTIAL_CHAIN"):
+        context.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+    return context
+
+
+class AVAdapter(HTTPAdapter):
+    def __init__(self, *args, **kwargs):
+        self.context = av_ssl_context()
+        super().__init__(*args, **kwargs)
+
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["ssl_context"] = self.context
+        return super().init_poolmanager(*args, **kwargs)
+
+    def proxy_manager_for(self, proxy, **kwargs):
+        kwargs["ssl_context"] = self.context
+        return super().proxy_manager_for(proxy, **kwargs)
+
+
 session = requests.Session()
-session.mount("https://", HTTPAdapter(max_retries=Retry(
+session.mount("https://www.av.se/", AVAdapter(max_retries=Retry(
     total=2, backoff_factor=2, status_forcelist=[502, 503, 504], allowed_methods=["GET", "POST"])))
 
 
