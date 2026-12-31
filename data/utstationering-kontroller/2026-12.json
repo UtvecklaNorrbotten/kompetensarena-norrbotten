@@ -46,5 +46,21 @@
   "required": 19,
   "sample": 101,
   "sampled": 101
+ },
+ "2026-12-31": {
+  "branch_changes": 0,
+  "checked": 151,
+  "date": "2026-12-31",
+  "disappeared": 25,
+  "due": 0,
+  "eligible": 1967,
+  "errors": 0,
+  "gap": false,
+  "identity_changes": 0,
+  "max_age": 7,
+  "pending": 0,
+  "required": 53,
+  "sample": 98,
+  "sampled": 98
  }
 }
