@@ -1,0 +1,65 @@
+name: 90 · Kontroll · Bolagsverket – bokslutsimport (PR)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/company_accounts/**
+      - tests/test_company_accounts.py
+      - tests/test_company_archive_listing.py
+      - tests/test_company_supplements.py
+      - tests/test_bolagsverket_api.py
+      - tests/company-account-supplement-queue.sql
+      - drizzle/migrations/0061_company_account_supplement_original_reference.sql
+      - .github/workflows/validate-bolagsverket-accounts.yml
+      - .github/workflows/etl-bolagsverket-accounts.yml
+      - .github/workflows/supplement-bolagsverket-accounts.yml
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: company_accounts_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Testa syntetiska bokslut, arkivlistning och kompletteringar
+        run: |
+          python -m unittest discover -s tests -p 'test_company*.py'
+          python -m unittest discover -s tests -p 'test_bolagsverket_api.py'
+          python -m unittest discover -s tests -p 'test_quarantine_audit.py'
+      - name: Verifiera kömigration och åtkomst i tillfällig databas
+        env:
+          PGPASSWORD: fixture-only
+        run: psql -h localhost -U postgres -d company_accounts_fixture -v ON_ERROR_STOP=1 -f tests/company-account-supplement-queue.sql
+  public-listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Läs komplett offentlig arkivlista (inga ZIP-filer eller produktionsuppgifter)
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          from company_accounts.source import archives
+          print({'source_archives': len(list(archives()))})
+          PY

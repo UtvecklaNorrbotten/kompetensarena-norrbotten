@@ -129,3 +129,40 @@ Ingen full täckning är utlovad.
 - GLEIF har byggts i PR #101 och formaträttats i PR #102. Aktuell status finns i
   [GLEIF-kontrollpunkten](GLEIF.md); uppgiften ovan om att ingen integration
   startats beskriver den äldre kontrollpunkten. Inga betaltjänster används.
+
+## Felsökning 2026-12-30/31 (förslag, inte driftsatt)
+
+- Ordinarie bulkflödet avbröts före ZIP-indexeringen när arkivlistningens XML
+  inte gick att tolka. En ny anonym läsning från leverantören gav två giltiga
+  sidor och 1 503 ZIP-referenser. Det förklarar inte varför tidigare svar var
+  felaktiga. Läsningen försöker därför igen med samma sidmarkör vid ogiltiga
+  svar, validerar hela listan innan indexering och avbryter om felet kvarstår.
+  ETag, `If-Match`, range- och pakethashkontroller är oförändrade.
+- Kompletteringsjobbets logg visade bara `KeyError`. Den aktuella köfunktionen
+  saknar `archive_key`, `archive_size` och `member_name` som reservvägen behöver
+  om en signerad lagringslänk ger 403/404. Felet har återskapats med syntetiska
+  data; det är inte säkert att just det utlöste varje verkligt jobbfel.
+  Läsning av produktionsmetadata visade en väntande bulkkandidat med alla tre
+  originalreferenser, men ingen av dem i köresultatet. En jämförelse av den
+  föreslagna SELECT-frågan med befintligt köresultat gav exakt samma tidigare
+  fält och ordning för båda köerna (1 bulk-, 100 API-rader i första sidan).
+- Bulk- och API-komplettering körs nu oberoende i samma jobb. Ett fel kvitterar
+  inte den aktuella raden, blockerar inte den andra kön och ger fortfarande
+  ett misslyckat Actions-resultat. Felstatus anger steg och endast tillåtna
+  fältnamn (inga identiteter, källdokument, hemligheter eller signerade länkar).
+  Reservationer, strikta bokslut, fördelningar och nycklar ändras inte av rättningen.
+
+### Driftsättning efter separat godkännande
+
+1. Applicera den manuella, idempotenta migrationen
+   `0061_company_account_supplement_original_reference.sql` **före merge**,
+   eftersom båda berörda produktionsworkflows annars kan starta på push till main.
+   Den ersätter endast den befintliga läsande köfunktionen (samma behörighet,
+   urval och ordning); inga tabellrader ändras. Kontrollera tjänsterollens åtkomst,
+   att anon/authenticated saknar EXECUTE och att kön returnerar de tre fälten.
+2. Sammanfoga först efter godkännande och verifierade PR-tester, med särskild
+   uppsikt över bulk- och kompletteringskörningarnas första resultat.
+3. Verifiera båda flödenas faktiska status och kvitteringar i databasen. Räkna
+   separata verifierade bokslut, reservationer, källor utan tolkning, återstående
+   bulkarkiv och API-kö; vid fortsatt fel använd de nya stegdiagnoserna. Ingen
+   nollställning, gallring, full återimport eller ändring av nycklar behövs.

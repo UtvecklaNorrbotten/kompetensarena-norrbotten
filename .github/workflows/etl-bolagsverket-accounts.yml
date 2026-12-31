@@ -40,7 +40,9 @@ jobs:
         with:
           python-version: '3.13'
       - name: Testa perioder, enheter och fördelningsregler
-        run: python -m unittest discover -s tests -p test_company_accounts.py
+        run: |
+          python -m unittest discover -s tests -p test_company_accounts.py
+          python -m unittest discover -s tests -p test_company_archive_listing.py
       - name: Importera senaste tillgängliga bokslut
         env:
           ETL_BASE_URL: ${{ secrets.ETL_BASE_URL }}
