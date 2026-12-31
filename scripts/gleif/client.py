@@ -13,6 +13,10 @@ MANIFEST='https://goldencopy.gleif.org/api/v2/golden-copies/publishes/latest'
 LEI=re.compile(r'^[A-Z0-9]{18}[0-9]{2}$')
 ORG=re.compile(r'^([0-9]{6})-?([0-9]{4})$')
 
+# Validated against GLEIF's registration-authority records and live Swedish rows.
+SWEDISH_REGISTRIES = frozenset({'RA000544', 'RA000545', 'RA000546', 'RA000547', 'RA000735'})
+MATCHING_RULE = 'SE-verified-authorities-exact-org-2'
+
 class GleifError(RuntimeError):pass
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -31,6 +35,14 @@ def digest(value):
 def org_number(value):
     m=ORG.fullmatch(value or '')
     return ''.join(m.groups()) if m else None
+
+
+def alternative_registry_identifier(org):
+    if org[2] < '2':
+        return False
+    checksum = sum(sum(divmod(int(digit) * (2 if index % 2 == 0 else 1), 10))
+                   for index, digit in enumerate(org))
+    return checksum % 10 == 0
 
 
 def entity(record):
@@ -98,14 +110,17 @@ class Client:
     def identities(self,orgs):
         spellings=[]
         for o in orgs:
-            if not ORG.fullmatch(o):raise GleifError('Invalid organisation number')
+            if org_number(o) != o:raise GleifError('Invalid organisation number')
             spellings.extend([o,o[:6]+'-'+o[6:]])
         records,published=self.search({'filter[entity.registeredAs]':','.join(spellings),'filter[entity.jurisdiction]':'SE'})
         result={o:[] for o in orgs}
         for raw in records:
             e=entity(raw);o=org_number(e['registered_as'])
             if o not in result:raise GleifError('Search returned an unrelated registry identifier')
-            if e['registry']=='RA000544' and e['jurisdiction']=='SE':result[o].append(e)
+            if e['jurisdiction'] != 'SE' or e['registry'] not in SWEDISH_REGISTRIES:
+                continue
+            if e['registry'] == 'RA000544' or alternative_registry_identifier(o):
+                result[o].append(e)
         return {o:dict(status='matched' if len(es)==1 else 'ambiguous' if es else 'not_found',
                        entities=sorted(es,key=lambda e:e['lei'])) for o,es in result.items()},published
 

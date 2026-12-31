@@ -10,9 +10,9 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from gleif.client import Client,GleifError,org_number,canonical,entity
+from gleif.client import Client,GleifError,org_number,canonical,entity,MATCHING_RULE
 from gleif.bulk import read_csv,FIELDS,bulk_response
-from gleif.import_gleif import relation,reserved_tree,record
+from gleif.import_gleif import relation,reserved_tree,record,reported_children,GRAPH_RULE
 from gleif import import_gleif
 
 A='12340000000000000000';B='12340000000000000100';C='12340000000000000200'
@@ -40,6 +40,31 @@ class Gleif(unittest.TestCase):
         with patch.object(client,'search',return_value=([raw(),raw(B)],'2026-01-01T00:00:00Z')):
             values,pub=client.identities(['0000000000'])
         self.assertEqual(values['0000000000']['status'],'ambiguous')
+
+
+    def test_verified_additional_registries_require_exact_legal_org_identifier(self):
+        client = Client()
+        org = '9920000008'
+        rows = [raw(org='992000-0008', registry='RA000546'), raw(B, org=org, registry='RA000735'),
+                raw(C, org='0001010000', registry='RA000547')]
+        with patch.object(client, 'search', return_value=(rows, '2026-01-01T00:00:00Z')):
+            results, _ = client.identities([org, '0001010000'])
+        self.assertEqual(results[org]['status'], 'ambiguous')
+        self.assertEqual(results['0001010000']['status'], 'not_found')
+
+    def test_reverse_links_resolve_childs_complete_direct_relation_first(self):
+        data = {'children': {B: {A}}, 'rr': {A: [rr(B), rr(C)]}, 'repex': {}}
+        result = reported_children(B, data)
+        self.assertEqual(result['excluded_candidates'], {'conflict': 1})
+        self.assertEqual(result['relations'], [])
+        data['rr'][A] = [rr(B)]
+        self.assertEqual(reported_children(B, data)['relations'][0]['child_lei'], A)
+
+    def test_future_relationship_is_not_current(self):
+        future = rr()
+        future.update({'Relationship.Period.1.periodType': 'RELATIONSHIP_PERIOD',
+                       'Relationship.Period.1.startDate': '2027-01-01T00:00:00Z'})
+        self.assertEqual(relation(A, 'direct', [future], [], date(2026, 12, 9))['state'], 'unreported')
 
     def test_pagination_is_complete_and_pinned(self):
         client=Client()
@@ -102,8 +127,8 @@ class Gleif(unittest.TestCase):
                     self.assertEqual(result['state'],'unreported' if deleted else 'relation' if kind=='rr' else 'exception')
 
     def test_fresh_scheduled_run_reuses_scope_without_source_downloads(self):
-        row={'identity':{'sha256':'a','next_check_at':'2999-01-01T00:00:00Z'},
-             'relations':{'next_check_at':'2999-01-01T00:00:00Z','source':{'identity_sha256':'a','release':'2026-01-01'}}}
+        row={'identity':{'sha256':'a','next_check_at':'2999-01-01T00:00:00Z','source':{'matching_rule':MATCHING_RULE}},
+             'relations':{'next_check_at':'2999-01-01T00:00:00Z','source':{'identity_sha256':'a','release':'2026-01-01','graph_rule':GRAPH_RULE}}}
         with patch.object(import_gleif,'scope',return_value=[row]) as scope, \
              patch.object(import_gleif,'load') as load, \
              patch.object(import_gleif.Client,'identities') as identities, \
