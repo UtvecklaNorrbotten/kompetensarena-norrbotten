@@ -46,6 +46,24 @@ class InvalidListing(ValueError):
     """Fixed diagnostic codes only; never includes source response content."""
 
 
+class ListingAccessBlocked(ValueError):
+    """Stop on an explicit access restriction or human-verification response."""
+
+
+def _reject_non_xml(body, media_type):
+    # Classify only a bounded prefix. Do not retain or print an error page,
+    # support ID, challenge token or other response content.
+    prefix = body[:8192].lower()
+    if media_type == 'text/html' or prefix.lstrip().startswith((b'<!doctype html', b'<html')):
+        if any(marker in prefix for marker in (b'captcha', b'human visitor', b'human verification', b'access denied', b'request blocked', b'bot challenge')):
+            raise ListingAccessBlocked('Bulk listing returned an access restriction; contact supplier')
+        if any(marker in prefix for marker in (b'maintenance', b'underh\xc3\xa5ll', b'service unavailable')):
+            raise InvalidListing('html_maintenance_or_unavailable')
+        raise InvalidListing('unexpected_html_response')
+    if media_type not in ('application/xml','text/xml','text/plain','application/octet-stream'):
+        raise InvalidListing('unexpected_content_type')
+
+
 def _listing_field(node, name, optional=False):
     elements = node.findall(LISTING_NS + name)
     if optional and not elements:
@@ -61,8 +79,6 @@ def _listing_page(url, marker):
         if response.status != 200:
             raise InvalidListing('unexpected_status')
         media_type = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
-        if media_type not in ('application/xml', 'text/xml'):
-            raise InvalidListing('unexpected_content_type')
         declared = response.headers.get('Content-Length')
         if declared is not None and (not declared.isascii() or not declared.isdigit()
                                      or len(declared) > 10 or int(declared) > LISTING_MAX_BYTES):
@@ -70,6 +86,7 @@ def _listing_page(url, marker):
         body = response.read(LISTING_MAX_BYTES + 1)
     if len(body) > LISTING_MAX_BYTES or (declared is not None and len(body) != int(declared)):
         raise InvalidListing('incomplete_or_oversized_response')
+    _reject_non_xml(body, media_type)
     if b'<!DOCTYPE' in body or b'<!ENTITY' in body:
         raise InvalidListing('unexpected_xml_declaration')
     try:

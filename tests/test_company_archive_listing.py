@@ -67,7 +67,7 @@ class ArchiveListing(unittest.TestCase):
         self.assertEqual(log, '')
 
     def test_malformed_xml_retry_recovers_and_never_logs_body(self):
-        malformed = b'<html><p>synthetic-private-response</html>'
+        malformed = b'<ListBucketResult><bad>synthetic-private-response</ListBucketResult>'
         data, request, sleep, log = self.get_archives([Response(malformed), Response(listing())])
         self.assertEqual([x['key'] for x in data], [A])
         self.assertEqual(request.call_count, 2)
@@ -87,7 +87,7 @@ class ArchiveListing(unittest.TestCase):
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[1]).query)
         self.assertEqual(query['marker'], [CURSOR])
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
-        self.assertIn('unexpected_content_type', log)
+        self.assertIn('unexpected_html_response', log)
         self.assertIn('incomplete_or_failed_read', log)
         self.assertNotIn('synthetic-private-response', log)
 
@@ -167,6 +167,21 @@ class ArchiveListing(unittest.TestCase):
              patch.object(source, 'request', return_value=Response(listing(truncated='true'))):
             with self.assertRaisesRegex(ValueError, 'page limit exceeded'):
                 next(source.archives())
+
+    def test_html_access_restriction_stops_without_retries_or_leaking_body(self):
+        body=b'<html>Access denied: synthetic-support-id</html>'
+        with patch.object(source,'request',return_value=Response(body,media='text/html')) as request, \
+             patch.object(source.time,'sleep') as sleep, contextlib.redirect_stdout(io.StringIO()) as log:
+            with self.assertRaisesRegex(source.ListingAccessBlocked,'access restriction'):
+                next(source.archives())
+        request.assert_called_once()
+        sleep.assert_not_called()
+        self.assertNotIn('synthetic-support-id',log.getvalue())
+
+    def test_generic_mime_accepted_only_for_valid_s3_xml(self):
+        for media in ('text/plain','application/octet-stream'):
+            data, _, _, _=self.get_archives([Response(listing(),media=media)])
+            self.assertEqual([x['key'] for x in data],[A])
 
     def test_import_never_catalogs_when_second_page_fails(self):
         first = Response(listing((A,), truncated='true'))

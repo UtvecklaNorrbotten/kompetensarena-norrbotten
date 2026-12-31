@@ -166,3 +166,19 @@ Ingen full täckning är utlovad.
    separata verifierade bokslut, reservationer, källor utan tolkning, återstående
    bulkarkiv och API-kö; vid fortsatt fel använd de nya stegdiagnoserna. Ingen
    nollställning, gallring, full återimport eller ändring av nycklar behövs.
+
+### Uppföljd källstatus 2026-12-31
+
+[Bolagsverkets driftsinformation](https://bolagsverket.se/driftsinformation.232.html)
+publicerade den 22 december kl. 13.00 att tekniskt underhåll kan påverka tjänsterna
+22 december–11 januari. Detta sammanfaller med första misslyckade bulkjobbet,
+men meddelandet pekar inte särskilt ut bulklistningen. Read-only PR-körning
+[52871741497](https://github.com/UtvecklaNorrbotten/kompetensarena-norrbotten/actions/runs/52871741497)
+visade att GitHub-runnern fortfarande får ett svar med oväntad innehållstyp
+på första sidan. Det är inte bevis för att leverantörens faktiska data är fel.
+Listningen förfinades därefter för att skilja HTML-felsvar/underhåll från
+maskinläsbara XML-listor med generisk innehållstyp. Vid uttrycklig åtkomstspärr
+eller krav på mänsklig verifiering stoppas automatiska försök, utan att försöka
+kringgå spärren. Prova först den riktiga publika listningen från GitHub igen;
+om källan inte är tillgänglig där, låt bulkflödet stå kvar och följ upp när
+underhållet är slut. Kompletteringarnas separata kodfel kan åtgärdas oberoende.
