@@ -104,32 +104,59 @@ def process(row,mode,client=None):
     return result
 
 
+# Only known schema field names may appear in diagnostic output. In particular,
+# never print the exception itself: signed URLs, company IDs and raw API
+# responses can occur in exception messages.
+_DIAGNOSTIC_FIELDS = frozenset({
+    'je_id', 'org_nr', 'period_end', 'package_sha256', 'archive_etag',
+    'archive_key', 'archive_size', 'member_name', 'signedUrl', 'dokumentId',
+    'rapporteringsperiodTom', 'registreringstidpunkt', 'issues', 'reason',
+    'ETL_BASE_URL', 'ETL_PUBLISH_KEY',
+})
+
+
 def run_mode(mode,limit):
-    client=Client() if mode=='api' else None
-    counts=Counter();after=None
-    while sum(counts.values())<limit:
-        rows=queue(mode,after)
-        if not rows:break
-        for row in rows[:limit-sum(counts.values())]:
-            result=process(row,mode,client)
-            api.call('supplement-result',{'je_id':row['je_id'],'result':result})
-            counts[result['reason']]+=1
-            after=row['je_id']
-            if sum(counts.values())%25==0:
-                print(json.dumps({'mode':mode,'completed':sum(counts.values()),'counts':counts}),flush=True)
-    print(json.dumps({'mode':mode,'completed':sum(counts.values()),'counts':counts,
-        'api_requests':client.requests if client else 0,'more_due':bool(queue(mode))}),flush=True)
+    counts=Counter();after=None;stage='client'
+    try:
+        client=Client() if mode=='api' else None
+        while sum(counts.values())<limit:
+            stage='queue'
+            rows=queue(mode,after)
+            if not rows:break
+            for row in rows[:limit-sum(counts.values())]:
+                stage='read_and_parse'
+                result=process(row,mode,client)
+                stage='store_checkpoint'
+                api.call('supplement-result',{'je_id':row['je_id'],'result':result})
+                counts[result['reason']]+=1
+                after=row['je_id']
+                if sum(counts.values())%25==0:
+                    print(json.dumps({'mode':mode,'completed':sum(counts.values()),'counts':counts}),flush=True)
+        stage='remaining_queue'
+        print(json.dumps({'mode':mode,'completed':sum(counts.values()),'counts':counts,
+            'api_requests':client.requests if client else 0,'more_due':bool(queue(mode))}),flush=True)
+        return True
+    except Exception as exc:
+        details={'supplement_failed':True,'mode':mode,'stage':stage,
+                 'error_type':type(exc).__name__,'completed':sum(counts.values()),'counts':counts}
+        if isinstance(exc,KeyError) and len(exc.args)==1 and isinstance(exc.args[0],str) and exc.args[0] in _DIAGNOSTIC_FIELDS:
+            details['missing_field']=exc.args[0]
+        print(json.dumps(details),flush=True)
+        # Never acknowledge the failed row. Already completed checkpoints are
+        # durable; the next scheduled run restarts the pending queue.
+        return False
 
 
 def main():
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--api-limit',type=int,default=500);args=p.parse_args()
-    run_mode('bulk',1000)
-    run_mode('api',args.api_limit)
+    bulk_ok=run_mode('bulk',1000)
+    # The queues are disjoint at selection and checked again at storage. A
+    # failed quarantined package must not prevent the absent-company API queue.
+    api_ok=run_mode('api',args.api_limit)
+    if not (bulk_ok and api_ok):
+        raise SystemExit(1)  # Keep a partial failure visible in Actions.
 
 
 if __name__=='__main__':
-    try:main()
-    except Exception as exc:
-        print(json.dumps({'supplement_failed':True,'error_type':type(exc).__name__}),flush=True)
-        raise SystemExit(1)
+    main()
