@@ -1,0 +1,18 @@
+{
+ "2027-01-01": {
+  "branch_changes": 0,
+  "checked": 275,
+  "date": "2027-01-01",
+  "disappeared": 588,
+  "due": 0,
+  "eligible": 1231,
+  "errors": 0,
+  "gap": false,
+  "identity_changes": 0,
+  "max_age": 7,
+  "pending": 0,
+  "required": 213,
+  "sample": 62,
+  "sampled": 62
+ }
+}
