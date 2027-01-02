@@ -14,5 +14,21 @@
   "required": 213,
   "sample": 62,
   "sampled": 62
+ },
+ "2027-01-02": {
+  "branch_changes": 0,
+  "checked": 105,
+  "date": "2027-01-02",
+  "disappeared": 7,
+  "due": 0,
+  "eligible": 1414,
+  "errors": 0,
+  "gap": false,
+  "identity_changes": 0,
+  "max_age": 7,
+  "pending": 0,
+  "required": 34,
+  "sample": 71,
+  "sampled": 71
  }
 }
